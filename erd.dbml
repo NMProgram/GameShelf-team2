@@ -1,0 +1,102 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table Member {
+    id int [pk, increment, not null]
+    name varchar(30) [not null]
+    email varchar [unique, not null]
+    password varchar [not null]
+    image blob
+    roleID int [not null, ref: > Role.id]
+}
+
+Table Role {
+    id int [pk, increment]
+    name varchar(30) [not null, unique]
+    sessionPerms int [not null, ref: > Permission.id]
+    gamePerms int [not null, ref: > Permission.id]
+    offerPerms int [not null, ref: > Permission.id]
+    lendingPerms int [not null, ref: > Permission.id]
+    memberPerms int [not null, ref: > Permission.id]
+}
+
+Table Permission
+{
+  id int [pk, increment]
+  create int [default: 0]
+  read int [default: 0]
+  update int [default: 0]
+  delete int [default: 0]
+}
+
+Table Game {
+    id int [pk, increment]
+    name varchar [not null]
+    publisher varchar [not null]
+    releaseDate date [not null]
+    category varchar [not null]
+    minPlayers int [not null]
+    maxPlayers int [not null]
+    description varchar
+    image blob [not null]
+}
+
+Table MemberBox {
+    id int [pk, increment]
+    ownerID int [not null, ref: > Member.id]
+    gameID int [not null, ref: > Game.id]
+    isPublic boolean [default: true]
+    // available boolean [default: true]
+    plays int [default: 0]
+    note varchar
+}
+
+Table GameSession {
+    id int [pk, increment]
+    hostID int [not null, ref: ?> Member.id]
+    title varchar [not null]
+    startTime datetime [default: `now()`]
+    place varchar [not null]
+    seatCapacity int [not null]
+    status int [default: 0]
+}
+
+Table SessionSignup
+{
+    sessionID int [not null, ref: > GameSession.id]
+    memberBoxID int [not null, ref: > MemberBox.id]
+    creationDate timestamp [default: `now()`]
+}
+
+Table TradeRequest
+{
+    id int [pk, increment]
+    senderID int [not null, ref: > Member.id]
+    offerGameID int [not null, ref: > Game.id]
+    receiveGameID int [not null, ref: > Game.id]
+    timeOffered timestamp [not null]
+}
+
+Table Trade
+{
+    accepterID int [not null, ref: > Member.id]
+    requestID int [not null, ref: > TradeRequest.id]
+    timeAccepted timestamp [not null]
+}
+
+Table LoanRequest
+{
+  id int [pk, increment]
+  lenderID int [not null, ref: > Member.id]
+  loanGameID int [not null, ref: > Game.id]
+}
+
+Table Loan
+{
+  lendeeID int [not null, ref: > Member.id]
+  requestID int [not null, ref: > LoanRequest.id]
+  startTime timestamp [not null]
+  endTime datetime [not null]
+  extendCount int [default: 0]
+  returnTime timestamp
+}
