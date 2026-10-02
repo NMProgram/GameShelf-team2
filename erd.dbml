@@ -1,102 +1,149 @@
-// Use DBML to define your database structure
-// Docs: https://dbml.dbdiagram.io/docs
-
-Table Member {
-    id int [pk, increment, not null]
-    name varchar(30) [not null]
-    email varchar [unique, not null]
-    password varchar [not null]
-    image blob
-    roleID int [not null, ref: > Role.id]
+Table "Member" {
+  "id" UUID [pk]
+  "name" varchar(30) [not null]
+  "email" varchar [unique, not null]
+  "password" varchar [not null]
+  "image" bytea
 }
 
-Table Role {
-    id int [pk, increment]
-    name varchar(30) [not null, unique]
-    sessionPerms int [not null, ref: > Permission.id]
-    gamePerms int [not null, ref: > Permission.id]
-    offerPerms int [not null, ref: > Permission.id]
-    lendingPerms int [not null, ref: > Permission.id]
-    memberPerms int [not null, ref: > Permission.id]
+Table "MemberPermission" {
+  "memberID" UUID
+  "permID" UUID
+  "access" boolean [default: false]
+
+Indexes {
+  (memberID, permID) [pk]
+}
 }
 
-Table Permission
-{
-  id int [pk, increment]
-  create int [default: 0]
-  read int [default: 0]
-  update int [default: 0]
-  delete int [default: 0]
+Table "Permission" {
+  "id" UUID [pk]
+  "type" varchar [unique, not null]
 }
 
-Table Game {
-    id int [pk, increment]
-    name varchar [not null]
-    publisher varchar [not null]
-    releaseDate date [not null]
-    category varchar [not null]
-    minPlayers int [not null]
-    maxPlayers int [not null]
-    description varchar
-    image blob [not null]
+Table "Game" {
+  "id" UUID [pk]
+  "name" varchar [unique, not null]
+  "publisher" varchar [not null]
+  "releaseDate" date [not null]
+  "minPlayers" int [not null]
+  "maxPlayers" int [not null]
+  "description" varchar
+  "image" bytea [not null]
 }
 
-Table MemberBox {
-    id int [pk, increment]
-    ownerID int [not null, ref: > Member.id]
-    gameID int [not null, ref: > Game.id]
-    isPublic boolean [default: true]
-    // available boolean [default: true]
-    plays int [default: 0]
-    note varchar
+Table "GameCategory" {
+  "gameID" UUID
+  "categoryID" UUID
+
+Indexes {
+  (gameID, categoryID) [pk]
+}
 }
 
-Table GameSession {
-    id int [pk, increment]
-    hostID int [not null, ref: ?> Member.id]
-    title varchar [not null]
-    startTime datetime [default: `now()`]
-    place varchar [not null]
-    seatCapacity int [not null]
-    status int [default: 0]
+Table "Category" {
+  "id" UUID [pk]
+  "name" varchar [unique, not null]
 }
 
-Table SessionSignup
-{
-    sessionID int [not null, ref: > GameSession.id]
-    memberBoxID int [not null, ref: > MemberBox.id]
-    creationDate timestamp [default: `now()`]
+Table "MemberBox" {
+  "id" UUID [pk]
+  "ownerID" int [not null]
+  "gameID" int [not null]
+  "isPublic" boolean [default: true]
+  "plays" int [default: 0]
+  "note" varchar
 }
 
-Table TradeRequest
-{
-    id int [pk, increment]
-    senderID int [not null, ref: > Member.id]
-    offerGameID int [not null, ref: > Game.id]
-    receiveGameID int [not null, ref: > Game.id]
-    timeOffered timestamp [not null]
+Table "GameSession" {
+  "id" UUID [pk]
+  "hostID" int [not null]
+  "title" varchar [not null]
+  "startTime" timestamp [default: `now()`]
+  "place" varchar [not null]
+  "seatCapacity" int [not null]
+  "status" int [default: 0]
 }
 
-Table Trade
-{
-    accepterID int [not null, ref: > Member.id]
-    requestID int [not null, ref: > TradeRequest.id]
-    timeAccepted timestamp [not null]
+Table "SessionSignup" {
+  "sessionID" UUID
+  "memberBoxID" UUID
+  "creationDate" timestamp [default: `now()`]
+
+Indexes {
+  (sessionID, memberBoxID) [pk]
+}
 }
 
-Table LoanRequest
-{
-  id int [pk, increment]
-  lenderID int [not null, ref: > Member.id]
-  loanGameID int [not null, ref: > Game.id]
+Table "TradeRequest" {
+  "id" UUID [pk]
+  "senderID" int [not null]
+  "offerGameID" int [not null]
+  "receiveGameID" int [not null]
+  "timeOffered" timestamp [not null]
 }
 
-Table Loan
-{
-  lendeeID int [not null, ref: > Member.id]
-  requestID int [not null, ref: > LoanRequest.id]
-  startTime timestamp [not null]
-  endTime datetime [not null]
-  extendCount int [default: 0]
-  returnTime timestamp
+Table "Trade" {
+  "accepterID" UUID
+  "requestID" UUID
+  "timeAccepted" timestamp [not null]
+
+Indexes {
+  (accepterID, requestID) [pk]
 }
+}
+
+Table "LoanRequest" {
+  "id" UUID [pk]
+  "lenderID" UUID [not null]
+  "loanGameID" UUID [not null]
+}
+
+Table "Loan" {
+  "lendeeID" UUID
+  "requestID" UUID
+  "startTime" timestamp [not null]
+  "endTime" timestamp [not null]
+  "extendCount" int [default: 0]
+  "returnTime" timestamp
+
+Indexes {
+  (lendeeID, requestID) [pk]
+}
+}
+
+Ref:"Member"."id" < "MemberPermission"."memberID"
+
+Ref:"Permission"."id" < "MemberPermission"."permID"
+
+Ref:"Game"."id" < "GameCategory"."gameID"
+
+Ref:"Category"."id" < "GameCategory"."categoryID"
+
+Ref:"Member"."id" < "MemberBox"."ownerID"
+
+Ref:"Game"."id" < "MemberBox"."gameID"
+
+Ref:"Member"."id" < "GameSession"."hostID"
+
+Ref:"GameSession"."id" < "SessionSignup"."sessionID"
+
+Ref:"MemberBox"."id" < "SessionSignup"."memberBoxID"
+
+Ref:"Member"."id" < "TradeRequest"."senderID"
+
+Ref:"Game"."id" < "TradeRequest"."offerGameID"
+
+Ref:"Game"."id" < "TradeRequest"."receiveGameID"
+
+Ref:"Member"."id" < "Trade"."accepterID"
+
+Ref:"TradeRequest"."id" < "Trade"."requestID"
+
+Ref:"Member"."id" < "LoanRequest"."lenderID"
+
+Ref:"Game"."id" < "LoanRequest"."loanGameID"
+
+Ref:"Member"."id" < "Loan"."lendeeID"
+
+Ref:"LoanRequest"."id" < "Loan"."requestID"
