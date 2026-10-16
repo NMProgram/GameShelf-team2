@@ -1,0 +1,39 @@
+namespace Backend;
+
+using Microsoft.EntityFrameworkCore;
+using Data;
+using Repos;
+using Services;
+
+static class Program
+{
+    static void Main(string[] args)
+    {
+        WebApplication app = Initialize(args);
+
+        app.MapControllers();
+
+        app.Run();
+    }
+
+    static WebApplication Initialize(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+
+        builder.Services.AddControllers();
+
+        string conString = builder.Configuration.GetConnectionString("Default") ??
+            throw new InvalidOperationException("Connection string was not found.");
+
+        builder.Services.AddDbContext<NGContext>(options => options.UseNpgsql(conString));
+        HandleServices(builder);
+
+        return builder.Build();
+    }
+
+    static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
+    .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
+    .AddScoped<IUserService, UserService>();
+}
+
+
