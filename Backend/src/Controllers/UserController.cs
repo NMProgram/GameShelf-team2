@@ -1,9 +1,8 @@
-using Backend.DTOs;
-using Backend.Models;
-using Backend.Services;
+namespace Backend.Controllers;
+using DTOs;
+using Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Backend.Controllers;
 
 [ApiController]
 [Route("/api/users")]

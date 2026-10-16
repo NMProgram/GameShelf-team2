@@ -1,8 +1,7 @@
-using Backend.DTOs;
-using Backend.Models;
-using Backend.Repos;
-
 namespace Backend.Services;
+using DTOs;
+using Models;
+using Repos;
 
 public class UserService(IRepository<User> repo) : IUserService
 {

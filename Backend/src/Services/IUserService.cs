@@ -1,7 +1,5 @@
-using Backend.DTOs;
-using Backend.Models;
-
 namespace Backend.Services;
+using DTOs;
 
 public interface IUserService
 {
