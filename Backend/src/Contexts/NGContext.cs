@@ -1,6 +1,6 @@
-namespace Backend.Data;
-using Models;
+namespace Backend.Contexts;
 
+using Models;
 using Microsoft.EntityFrameworkCore;
 
 public class NGContext(DbContextOptions options) : DbContext(options)
