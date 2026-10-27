@@ -1,4 +1,9 @@
-GET http://localhost:5048/api
+POST http://localhost:5048/api/users
+Content-Type: application/json
+
+{
+    "Name": "Name"
+}
 ###
 
 POST http://localhost:5048/api
