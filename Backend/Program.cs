@@ -25,7 +25,7 @@ static class Program
         string conString = builder.Configuration.GetConnectionString("Default") ??
             throw new InvalidOperationException("Connection string was not found.");
 
-        builder.Services.AddDbContext<NGContext>(options => options.UseNpgsql(conString));
+        builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
         HandleServices(builder);
 
         return builder.Build();
