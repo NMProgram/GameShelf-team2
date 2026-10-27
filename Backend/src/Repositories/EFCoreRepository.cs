@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Repos;
 
-public class EFCoreRepository<T>(NGContext context) : IRepository<T> where T : class
+public class EFCoreRepository<T>(GSContext context) : IRepository<T> where T : class
 {
     private readonly DbSet<T> _set = context.Set<T>();
 
