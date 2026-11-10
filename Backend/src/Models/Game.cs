@@ -2,7 +2,7 @@ namespace Backend.Models;
 
 public class Game
 {
-    public Guid ID { get; init; }
+    public Guid ID { get; init; } = Guid.NewGuid();
     public string Name { get; init; } = string.Empty;
     public string Publisher { get; init; } = string.Empty;
     public int ReleaseYear { get; init; } = DateOnly.MinValue.Year;
