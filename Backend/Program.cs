@@ -3,7 +3,6 @@ namespace Backend;
 using Microsoft.EntityFrameworkCore;
 using Contexts;
 using Repos;
-using Services;
 
 static class Program
 {
@@ -25,15 +24,14 @@ static class Program
         string conString = builder.Configuration.GetConnectionString("Default") ??
             throw new InvalidOperationException("Connection string was not found.");
 
-        builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
+        builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
         HandleServices(builder);
 
         return builder.Build();
     }
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
-    .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
-    .AddScoped<IUserService, UserService>();
+    .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>));
 }
 
 
