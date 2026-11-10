@@ -3,11 +3,14 @@ namespace Backend.Models;
 public class Game
 {
     public Guid ID { get; init; }
-    public required string Name { get; init; }
-    public required string Publisher { get; init; }
-    public DateTime ReleaseDate { get; init; }
-    public int MinPlayers { get; init; }
-    public int MaxPlayers { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public string Publisher { get; init; } = string.Empty;
+    public int ReleaseYear { get; init; } = DateOnly.MinValue.Year;
+    public int MinPlayers { get; init; } = 0;
+    public int MaxPlayers { get; init; } = 1;
     public string? Description { get; init; }
     public byte[]? Image { get; init; }
+
+    public List<Genre> Genres { get; } = [];
+    public List<GameGenre> GameGenres { get; } = [];
 }
