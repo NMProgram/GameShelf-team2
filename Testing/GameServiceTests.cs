@@ -24,4 +24,20 @@ public class GameServiceTests
         Assert.NotNull(response);
         Assert.Equal(exp, response.Name, ignoreCase: true);
     }
+
+    [Theory]
+    [InlineData("Test1", "Test2")]
+    [InlineData("Test2", "")]
+    [InlineData("  ", "")]
+    [InlineData(null, "Any")]
+    public async Task FindByName_NoMatch_ReturnsNull(string? exp, string act)
+    {
+        // Given
+        TestRepository<Game> repo = new TestRepository<Game>(new Game() { Name = act });
+        GameService service = new GameService(repo);
+        // When
+        GameResponse? response = await service.FindByName(exp);
+        // Then
+        Assert.Null(response);
+    }
 }

@@ -10,8 +10,9 @@ public class GameService : IGameService
 
     public GameService(IRepository<Game> repo) => _repo = repo;
 
-    public async Task<GameResponse?> FindByName(string name)
+    public async Task<GameResponse?> FindByName(string? name)
     {
+        name ??= string.Empty;
         Game? game = await _repo.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()));
         return game is null ? null : ToResponse(game);
     }
