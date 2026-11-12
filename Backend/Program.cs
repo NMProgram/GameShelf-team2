@@ -3,6 +3,7 @@ namespace Backend;
 using Microsoft.EntityFrameworkCore;
 using Contexts;
 using Repos;
+using Services;
 
 static class Program
 {
@@ -31,7 +32,8 @@ static class Program
     }
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
-    .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>));
+    .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
+    .AddScoped<IGameService, GameService>();
 }
 
 
