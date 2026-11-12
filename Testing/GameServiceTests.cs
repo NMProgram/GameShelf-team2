@@ -7,17 +7,18 @@ namespace Testing;
 
 public class GameServiceTests
 {
-    [Fact]
-    public async Task FindByName_ExactMatch_ReturnsResponse()
+    [Theory]
+    [InlineData("Test", "Test")] // same case
+    [InlineData("Test", "tESt")] // different case
+    public async Task FindByName_ExactMatch_ReturnsResponse(string exp, string act)
     {
         // Given
-        string exp = "Test";
-        TestRepository<Game> repo = new TestRepository<Game>(new Game() { Name = exp });
+        TestRepository<Game> repo = new TestRepository<Game>(new Game() { Name = act });
         GameService service = new GameService(repo);
         // When
-        GameResponse? act = await service.FindByName(exp);
+        GameResponse? response = await service.FindByName(exp);
         // Then
-        Assert.NotNull(act);
-        Assert.Equal(exp, act.Name);
+        Assert.NotNull(response);
+        Assert.Equal(exp, response.Name, ignoreCase: true);
     }
 }

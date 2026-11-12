@@ -12,7 +12,7 @@ public class GameService : IGameService
 
     public async Task<GameResponse?> FindByName(string name)
     {
-        Game? game = await _repo.FirstAsync(g => g.Name == name);
+        Game? game = await _repo.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()));
         return game is null ? null : ToResponse(game);
     }
 
