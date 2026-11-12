@@ -10,8 +10,20 @@ public class GameService : IGameService
 
     public GameService(IRepository<Game> repo) => _repo = repo;
 
-    public Task<GameResponse?> FindByName(string name)
+    public async Task<GameResponse?> FindByName(string name)
     {
-        throw new NotImplementedException();
+        Game? game = await _repo.FirstAsync(g => g.Name == name);
+        return game is null ? null : ToResponse(game);
     }
+
+    private static GameResponse ToResponse(Game game) => new GameResponse
+    {
+        Name = game.Name,
+        Publisher = game.Publisher,
+        ReleaseYear = game.ReleaseYear,
+        Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
+        PlayerRange = game.MinPlayers..game.MaxPlayers,
+        Description = game.Description,
+        Image = game.Image
+    };
 }
