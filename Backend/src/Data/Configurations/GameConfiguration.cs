@@ -1,4 +1,4 @@
-namespace Backend.Contexts;
+namespace Backend.Contexts.Configurations;
 
 using Models;
 using Microsoft.EntityFrameworkCore;
@@ -6,12 +6,19 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 internal class GameConfiguration : IEntityTypeConfiguration<Game>
 {
-    public void Configure(EntityTypeBuilder<Game> table)
+    internal const string Cardguard = "24e55f90-e2c6-11f1-a86e-0800200c9a66";
+    internal const string Viva = "2be891e0-e2c6-11f1-a86e-0800200c9a66";
+
+    public void Configure(EntityTypeBuilder<Game> entity)
     {
-        table.HasData(
+        entity.HasMany(g => g.Genres)
+        .WithMany(g => g.Games)
+        .UsingEntity<GameGenre>();
+
+        entity.HasData(
             new Game
             {
-                ID = Guid.NewGuid(),
+                ID = Guid.Parse(Cardguard),
                 Name = "Cardguard",
                 Publisher = "Wisozk and Sons",
                 ReleaseYear = 1981,
@@ -21,7 +28,7 @@ internal class GameConfiguration : IEntityTypeConfiguration<Game>
             },
             new Game
             {
-                ID = Guid.NewGuid(),
+                ID = Guid.Parse(Viva),
                 Name = "Viva",
                 Publisher = "Huels LLC",
                 ReleaseYear = 1998,
