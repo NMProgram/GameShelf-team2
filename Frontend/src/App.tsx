@@ -1,5 +1,9 @@
+
 import { useState } from 'react'
 import './App.css'
+import {Routes, Route, Link} from 'react-router-dom';
+import Signup from './Signup';
+import Login from './Login';
 
 
 // type Game = {
@@ -40,12 +44,21 @@ function App() {
 	// 	image: new Blob()
 	// })
 
+
 	return (
 		<>
-			<h1>{count}</h1>
-			<button onClick={() => setCount(count + 1)}>Click me</button>
+
+
+				
+			<Routes>
+				<Route path="/" element={<Login />}/>
+				<Route path="/signup" element={<Signup />}/>
+			</Routes>
+		
 		</>
-	)
+		
+
+	);
 }
 
 export default App
