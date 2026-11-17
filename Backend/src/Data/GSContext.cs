@@ -1,6 +1,7 @@
 namespace Backend.Contexts;
 
-using Backend.Models;
+using Models;
+using Configurations;
 using Microsoft.EntityFrameworkCore;
 
 public class GSContext(DbContextOptions options) : DbContext(options)
@@ -11,9 +12,9 @@ public class GSContext(DbContextOptions options) : DbContext(options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Game>()
-        .HasMany(g => g.Genres)
-        .WithMany(g => g.Games)
-        .UsingEntity<GameGenre>();
+        modelBuilder.ApplyConfiguration(new GameConfiguration());
+        modelBuilder.ApplyConfiguration(new GenreConfiguration());
+        modelBuilder.ApplyConfiguration(new GameGenreConfiguration());
+        base.OnModelCreating(modelBuilder);
     }
 }
