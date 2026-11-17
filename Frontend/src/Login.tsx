@@ -5,14 +5,7 @@ import { Link } from 'react-router-dom'
 
 export function Login() {
     const [count, setCount] = useState(0)
-    // const [game, setGame] = useState({
-    // 	name: "",
-    // 	publisher: "",
-    // 	releaseDate: "0001/01/01",
-    // 	playerCount: new Range(1, 2),
-    // 	description: "Some description",
-    // 	image: new Blob()
-    // })
+
 
     return (
         <>
