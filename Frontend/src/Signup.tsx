@@ -17,9 +17,10 @@ export function Signup() {
             <h2 id='borderTitle'>Register</h2>
 
             <form>
-                <input type="text" placeholder="E-mailadres"/><br/>
-                <input type="password" placeholder="Password"/><br/>
-                <input type="password" placeholder="Repeat Password"/><br/>
+                <input type="email" placeholder="E-mailadres" required/><br/>
+                <input type="text" placeholder="Name" required/><br/>
+                <input type="password" placeholder="Password" required/><br/>
+                <input type="password" placeholder="Repeat Password" required/><br/>
                 <input type="submit" value="Sign up"/>
             </form>
         </div>

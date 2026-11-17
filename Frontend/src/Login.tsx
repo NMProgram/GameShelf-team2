@@ -18,8 +18,8 @@ export function Login() {
             <h2 id='borderTitle'>Log in</h2>
 
             <form>
-                <input type="text" placeholder="E-mailadres"/><br/>
-                <input type="password" placeholder="Password"/><br/>
+                <input type="email" placeholder="E-mailadres" required/><br/>
+                <input type="password" placeholder="Password" required/><br/>
                 <input type="submit" value="Log in"/>
             </form>
         </div>
