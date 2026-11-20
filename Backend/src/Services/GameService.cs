@@ -29,8 +29,9 @@ public class GameService : IGameService
         Publisher = game.Publisher,
         ReleaseYear = game.ReleaseYear,
         Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
-        PlayerRange = game.MinPlayers..game.MaxPlayers,
+        MinPlayers = game.MinPlayers,
+        MaxPlayers = game.MaxPlayers,
         Description = game.Description,
-        Image = game.Image
+        ImageURL = game.ImageURL
     };
 }
