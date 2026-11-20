@@ -1,4 +1,4 @@
-export const baseUrl = "http://localhost:5048"
+export const baseUrl = import.meta.env.VITE_API_URL
 
 export async function toError(response: Response): Promise<Error>
 {
@@ -9,6 +9,8 @@ export async function toError(response: Response): Promise<Error>
             return new Error(problem.title)
         }
     }
-    catch { }
+    catch { 
+        return new Error(`Request failed with status ${response.status}`)
+    }
     return new Error(`Request failed with status ${response.status}`)
 }
