@@ -1,5 +1,4 @@
 import type { Game } from "../Types/Game";
-import type { NumRange } from "../Types/NumRange";
 
 import { baseUrl, toError } from "./http";
 
@@ -7,9 +6,10 @@ type GameResponse = {
     name: string,
     publisher: string,
     releaseYear: number,
-    range: NumRange,
+    minPlayers: number,
+    maxPlayers: number,
     description: string,
-    image: Blob
+    imageURL: string | null
 }
 
 function toGame(response: GameResponse): Game
@@ -18,9 +18,10 @@ function toGame(response: GameResponse): Game
         name: response.name,
         publisher: response.publisher,
         releaseYear: response.releaseYear,
-        range: response.range,
+        minPlayers: response.minPlayers,
+        maxPlayers: response.maxPlayers,
         description: response.description,
-        image: response.image
+        imageUrl: response.imageURL
     }
 }
 
