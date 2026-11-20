@@ -8,7 +8,6 @@ import './LentGames.css';
         <p>Date: </p>
         <p>Return Date: </p>
         <p>Extended:</p>
-
       </div>
     );
   }
@@ -21,7 +20,6 @@ import './LentGames.css';
         <p>Date: </p>
         <p>Return Date: </p>
         <p>Extended:</p>
-
       </div>
     );
   }
@@ -30,7 +28,7 @@ function LentGames() {
   return (
     <div className="lent-games">
       
-      <header className="lent-header-games">
+      <header className="lent-games-header">
         <h1>Games Lending</h1>
       </header>
 
@@ -42,15 +40,16 @@ function LentGames() {
   );
 }
 
-
 function BorrowedGames() {
   return (
-    <main className="borrowed-games-info">
-      <h2>Borrowed Games</h2>
-      <GameCardBorrowed />
-    </main>
-  );
+    <div className="borrowed-games">
 
+      <main className="borrowed-games-info">
+        <h2>Borrowed Games</h2>
+        <GameCardBorrowed />
+      </main>
+    </div>
+  );
 }
 
 export {LentGames, BorrowedGames};
