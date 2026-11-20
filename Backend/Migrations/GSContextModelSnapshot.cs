@@ -81,19 +81,49 @@ namespace Backend.Migrations
                     b.ToTable("Genres");
                 });
 
+            modelBuilder.Entity("Backend.Models.Member", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Image")
+                        .HasColumnType("BLOB");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Members");
+                });
+
             modelBuilder.Entity("Backend.Models.GameGenre", b =>
                 {
-                    b.HasOne("Backend.Models.Game", null)
+                    b.HasOne("Backend.Models.Game", "Game")
                         .WithMany("GameGenres")
                         .HasForeignKey("GameID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Backend.Models.Genre", null)
+                    b.HasOne("Backend.Models.Genre", "Genre")
                         .WithMany("GameGenres")
                         .HasForeignKey("GenreID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("Genre");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>

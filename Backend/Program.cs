@@ -33,7 +33,8 @@ static class Program
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
-    .AddScoped<IGameService, GameService>();
+    .AddScoped<IGameService, GameService>()
+    .AddScoped<IMemberService, MemberService>();
 }
 
 
