@@ -9,6 +9,7 @@ using Services;
 [Route("api/[controller]")]
 public class GamesController(IGameService service) : ControllerBase
 {
+    [HttpGet("{name}")]
     public async Task<ActionResult<GameResponse?>> FindByName(string name)
     {
         GameResponse? game = await service.FindByName(name);
