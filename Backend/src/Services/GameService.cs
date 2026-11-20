@@ -17,6 +17,12 @@ public class GameService : IGameService
         return game is null ? null : ToResponse(game);
     }
 
+    public async Task<ICollection<GameResponse>> GetAllGames()
+    {
+        ICollection<Game> games = await _repo.ManyAsync(_ => true);
+        return games.Select(ToResponse).ToArray();
+    }
+
     private static GameResponse ToResponse(Game game) => new GameResponse
     {
         Name = game.Name,
