@@ -44,8 +44,36 @@ public static class SeedData
             new GameGenre { GameID = cardguard.ID, GenreID = family.ID }
         ];
 
+        // Game Sessions
+        Guid qiqi_id = Guid.NewGuid();
+
+        DateTime today = DateTime.Today;
+
+        GameSession[] sessions = [
+            new GameSession {
+                ID = Guid.NewGuid(),
+                HostID = qiqi_id,
+                Title = "Monopoly Night",
+                StartTime = today.AddDays(2),
+                Place = "Room 203",
+                SeatCapacity = 6,
+            },
+
+            new GameSession {
+                ID = Guid.NewGuid(),
+                HostID = qiqi_id,
+                Title = "Catan Night",
+                StartTime = today.AddDays(3),
+                Place = "Room 418",
+                SeatCapacity = 4,
+            }
+        ];
+
         await db.Set<Game>().AddRangeAsync(cardguard, viva);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(combinations);
+        await db.Set<GameSession>().AddRangeAsync(sessions);
+
+        await db.SaveChangesAsync();
     }
 }

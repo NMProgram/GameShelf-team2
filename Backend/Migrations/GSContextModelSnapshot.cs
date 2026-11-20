@@ -66,6 +66,37 @@ namespace Backend.Migrations
                     b.ToTable("GameGenre");
                 });
 
+            modelBuilder.Entity("Backend.Models.GameSession", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Datetime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("HostID")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Place")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SeatCapacity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("isCancelled")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("GameSessions");
+                });
+
             modelBuilder.Entity("Backend.Models.Genre", b =>
                 {
                     b.Property<Guid>("ID")
@@ -83,17 +114,21 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.GameGenre", b =>
                 {
-                    b.HasOne("Backend.Models.Game", null)
+                    b.HasOne("Backend.Models.Game", "Game")
                         .WithMany("GameGenres")
                         .HasForeignKey("GameID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Backend.Models.Genre", null)
+                    b.HasOne("Backend.Models.Genre", "Genre")
                         .WithMany("GameGenres")
                         .HasForeignKey("GenreID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("Genre");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>

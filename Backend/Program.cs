@@ -7,9 +7,10 @@ using Services;
 
 static class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         WebApplication app = Initialize(args);
+        await SeedData.InitializeAsync(app);
 
         app.MapControllers();
 
@@ -33,7 +34,8 @@ static class Program
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
-    .AddScoped<IGameService, GameService>();
+    .AddScoped<IGameService, GameService>()
+    .AddScoped<IGameSessionService, GameSessionService>();
 }
 
 
