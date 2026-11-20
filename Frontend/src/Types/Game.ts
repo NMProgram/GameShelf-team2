@@ -1,10 +1,9 @@
-import type { NumRange } from "./NumRange"
-
 export type Game = {
     name: string,
     publisher: string,
     releaseYear: number,
-    range: NumRange,
+    minPlayers: number,
+    maxPlayers: number,
     description: string
-    image: Blob
+    imageUrl: string | null
 }
