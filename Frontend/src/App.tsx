@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import {LentGames, BorrowedGames} from './LentGames'
 
 
 // type Game = {
@@ -30,7 +31,7 @@ import './App.css'
 
 
 function App() {
-	const [count, setCount] = useState(0)
+	// const [count, setCount] = useState(0)
 	// const [game, setGame] = useState({
 	// 	name: "",
 	// 	publisher: "",
@@ -40,11 +41,16 @@ function App() {
 	// 	image: new Blob()
 	// })
 
+	// return (
+	// 	<>
+	// 		<h1>{count}</h1>
+	// 		<button onClick={() => setCount(count + 1)}>Click me</button>
+	// 	</>
 	return (
-		<>
-			<h1>{count}</h1>
-			<button onClick={() => setCount(count + 1)}>Click me</button>
-		</>
+		<div className="App">
+			<LentGames />
+			<BorrowedGames />
+		</div>
 	)
 }
 
