@@ -5,16 +5,20 @@
 .game {
     margin: auto;
     border: var(--border);
-    width: 60vw;
+    max-width: 30rem;
+    min-width: 60vw;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
     background-color: azure;
     border-bottom: var(--border);
+}
+
+header > h1 {
     text-align: center;
     font-weight: bolder;
-    font-size: 2rem;
+    margin: 0;
 }
 
 .gameCard {

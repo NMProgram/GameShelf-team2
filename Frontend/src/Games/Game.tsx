@@ -38,7 +38,9 @@ export default function Game()
 
     return (
         <article className={styles.game}>
-            <header>{game.name}</header>
+            <header>
+                <h1>{game.name}</h1>
+            </header>
             <div className={styles.gameCard}>
                 <figure>
                     <img src={game.imageUrl ?? undefined} alt={`Image of ${game.name}`}/>
