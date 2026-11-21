@@ -1,22 +1,49 @@
+:root {
+    --border: 0.2rem solid black;
+}
+
 .game {
-    margin: 0 auto;
-    border-color: black;
-    border-style: solid;
-    width: 75vw;
-}
-
-.game img { 
-    height: auto;
-    width: 100%;
-}
-
-.game .name {
-    border-color: black;
-    text-align: center;
-    background-color: green;
-    margin: 0 auto;
-}
-
-* {
+    margin: auto;
+    border: var(--border);
+    width: 60vw;
     font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background-color: azure;
+    border-bottom: var(--border);
+    text-align: center;
+    font-weight: bolder;
+    font-size: 2rem;
+}
+
+.gameCard {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr;
+}
+
+figure {
+    margin: 0;
+    text-align: center;
+    border-right: var(--border);
+}
+
+.gameInfo {
+    text-align: center;
+}
+
+.info {
+    border-bottom: var(--border);
+}
+
+figure > img {
+    width: 100%;
+    height: 100%;
+    font-size: x-large;
+    object-fit: cover;
+}
+
+aside {
+    border-top: solid black;
+    padding-left: 1rem;
 }

@@ -4,6 +4,18 @@ import * as gamesAPI from "../API/games"
 import { useParams } from "react-router";
 import styles from "./Game.module.css"
 
+type Info = {label: string, text: any}
+
+function InfoLabel({ label, text }: Info)
+{
+    return (
+        <div className={styles.info}>
+            <h2>{label}</h2>
+            <p>{text}</p>
+        </div>
+    )
+}
+
 export default function Game()
 {
     const { name } = useParams<string>();
@@ -13,24 +25,34 @@ export default function Game()
         loading: loading 
     } = useFetch<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
     
-    if (!game)
-    {
-        return <p>{error ?? "Game not found."}</p>
-    }
-
     if (loading)
     {
         return <p>Loading Game...</p>
     }
 
+    if (!game)
+    {
+        return <p>{error ?? "Game not found."}</p>
+    }
+
+
     return (
         <article className={styles.game}>
-            <h1 className={styles.name}>{game.name}</h1>
-            <img src={game.imageUrl ?? ""} alt={`Image of ${game.name}`}/>
-            <h2>Publisher: {game.publisher}</h2>
-            <h2>Released in: {game.releaseYear}</h2>
-            <h2>Players: {game.minPlayers} - {game.maxPlayers}</h2>
-            <h2>Description: {game.description}</h2>
+            <header>{game.name}</header>
+            <div className={styles.gameCard}>
+                <figure>
+                    <img src={game.imageUrl ?? undefined} alt={`Image of ${game.name}`}/>
+                </figure>
+                <div className={styles.gameInfo}>
+                    <InfoLabel label="Publisher" text={game.publisher}/>
+                    <InfoLabel label="Released in" text={game.releaseYear}/>
+                    <InfoLabel label="Players" text={`${game.minPlayers} - ${game.maxPlayers}`}/>
+                </div>
+            </div>
+            <aside>
+                <h2>Description</h2>
+                <p>{game.description}</p>
+            </aside>
         </article>
     )
 }
