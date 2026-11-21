@@ -9,7 +9,8 @@ export async function toError(response: Response): Promise<Error>
             return new Error(problem.title)
         }
     }
-    finally { 
-        return new Error(`Request failed with status ${response.status}`)
+    catch { 
+        return new Error(`Catch: Request failed with status ${response.status}`)
     }
+    return new Error(`Request failed with status ${response.status}`)
 }
