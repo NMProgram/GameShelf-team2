@@ -431,3 +431,6 @@ FodyWeavers.xsd
 # SQLite
 *.db-shm
 *.db-wal
+
+# Extra
+.rest
