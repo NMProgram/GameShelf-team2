@@ -4,7 +4,7 @@ import * as gamesAPI from "../API/games"
 import { useParams } from "react-router";
 import styles from "./Game.module.css"
 
-type Info = {label: string, text: any}
+type Info = {label: string, text: string }
 
 function InfoLabel({ label, text }: Info)
 {
@@ -45,7 +45,7 @@ export default function Game()
                 </figure>
                 <div className={styles.gameInfo}>
                     <InfoLabel label="Publisher" text={game.publisher}/>
-                    <InfoLabel label="Released in" text={game.releaseYear}/>
+                    <InfoLabel label="Released in" text={`${game.releaseYear}`}/>
                     <InfoLabel label="Players" text={`${game.minPlayers} - ${game.maxPlayers}`}/>
                 </div>
             </div>
