@@ -7,11 +7,15 @@ using Services;
 
 static class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         WebApplication app = Initialize(args);
+        await SeedData.InitializeAsync(app);
 
         app.MapControllers();
+
+        app.UseCors();
+
 
         app.Run();
     }
@@ -26,6 +30,7 @@ static class Program
             throw new InvalidOperationException("Connection string was not found.");
 
         builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
+        builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:5173")));
         HandleServices(builder);
 
         return builder.Build();

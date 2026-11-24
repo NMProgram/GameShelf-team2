@@ -26,8 +26,8 @@ namespace Backend.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("Image")
-                        .HasColumnType("BLOB");
+                    b.Property<string>("ImageURL")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("INTEGER");
@@ -83,17 +83,21 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.GameGenre", b =>
                 {
-                    b.HasOne("Backend.Models.Game", null)
+                    b.HasOne("Backend.Models.Game", "Game")
                         .WithMany("GameGenres")
                         .HasForeignKey("GameID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Backend.Models.Genre", null)
+                    b.HasOne("Backend.Models.Genre", "Genre")
                         .WithMany("GameGenres")
                         .HasForeignKey("GenreID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("Genre");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>

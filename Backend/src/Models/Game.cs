@@ -9,7 +9,7 @@ public class Game
     public int MinPlayers { get; init; } = 0;
     public int MaxPlayers { get; init; } = 1;
     public string? Description { get; init; }
-    public byte[]? Image { get; init; }
+    public string? ImageURL { get; init; }
 
     public List<Genre> Genres { get; } = [];
     public List<GameGenre> GameGenres { get; } = [];
