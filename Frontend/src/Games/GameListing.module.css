@@ -1,5 +1,4 @@
 .gameBox h2 {
-    text-align: center;
     background-color: white;
     border: 0.1rem solid black;
     border-radius: 1rem;
@@ -37,29 +36,20 @@
     background-color: white;
     width: 100%;
     height: 100%;
-    margin: 0 auto;
     font-size: large;
     object-fit: cover;
 }
 
 .gameBox figure {
-    align-items: flex-end;
-    justify-content: center;
     padding-bottom: 0.5rem;
     margin: 0.2rem;
     text-align: center;
-}
-
-.gameBox aside span {
-    text-align: center;
-    align-self: flex-end;
 }
 
 .gameBox aside {
     margin-top: auto;
     display: flex;
     justify-content: space-between;
-    align-content: center;
     color: white;
     font-size: medium;
 }
