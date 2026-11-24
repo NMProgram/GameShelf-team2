@@ -49,6 +49,7 @@ export default function Game()
                     <InfoLabel label="Publisher" text={game.publisher}/>
                     <InfoLabel label="Released in" text={`${game.releaseYear}`}/>
                     <InfoLabel label="Players" text={`${game.minPlayers} - ${game.maxPlayers}`}/>
+                    <InfoLabel label="Genres" text={`${game.genres.map(g => g.name).join(', ')}`}/>
                 </div>
             </div>
             <aside>
