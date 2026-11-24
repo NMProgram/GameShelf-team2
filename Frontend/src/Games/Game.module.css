@@ -10,44 +10,44 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-header {
+.game header {
     background-color: azure;
     border-bottom: var(--border);
 }
 
-header > h1 {
+.game header > h1 {
     text-align: center;
     font-weight: bolder;
     margin: 0;
 }
 
-.gameCard {
+.game .gameCard {
     display: grid;
     grid-template-columns: 1fr 0.75fr;
 }
 
-figure {
+.game figure {
     margin: 0;
     text-align: center;
     border-right: var(--border);
 }
 
-.gameInfo {
+.game .gameInfo {
     text-align: center;
 }
 
-.info {
+.game .info {
     border-bottom: var(--border);
 }
 
-figure > img {
+.game figure > img {
     width: 100%;
     height: 100%;
     font-size: x-large;
     object-fit: cover;
 }
 
-aside {
+.game aside {
     border-top: solid black;
     padding-left: 1rem;
 }
