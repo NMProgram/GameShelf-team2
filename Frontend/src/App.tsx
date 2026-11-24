@@ -1,4 +1,7 @@
+import { Navigate, Routes, Route, Link } from "react-router";
 import { useState } from 'react'
+import { Sessions } from './pages/Sessions.tsx'
+
 import './App.css'
 
 
@@ -30,21 +33,11 @@ import './App.css'
 
 
 function App() {
-	const [count, setCount] = useState(0)
-	// const [game, setGame] = useState({
-	// 	name: "",
-	// 	publisher: "",
-	// 	releaseDate: "0001/01/01",
-	// 	playerCount: new Range(1, 2),
-	// 	description: "Some description",
-	// 	image: new Blob()
-	// })
-
 	return (
-		<>
-			<h1>{count}</h1>
-			<button onClick={() => setCount(count + 1)}>Click me</button>
-		</>
+		<Routes>
+			<Route path="/sessions" element={<Sessions />} />
+			<Route path="*" element={<p>Page not found</p>} />
+		</Routes>
 	)
 }
 

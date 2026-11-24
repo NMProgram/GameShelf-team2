@@ -46,7 +46,6 @@ public static class SeedData
 
         // Game Sessions
         Guid qiqi_id = Guid.NewGuid();
-
         DateTime today = DateTime.Today;
 
         GameSession[] sessions = [
