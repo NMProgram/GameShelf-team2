@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Backend.DTOs;
 using Backend.Models;
 using Backend.Repos;
@@ -13,9 +14,11 @@ public class GameService : IGameService
     public async Task<GameResponse?> FindByName(string? name)
     {
         name ??= string.Empty;
-        Game? game = await _repo.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()));
+        Game? game = await _repo.FirstAsync(Find(name), g => g.Genres);
         return game is null ? null : ToResponse(game);
     }
+
+    static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
 
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
