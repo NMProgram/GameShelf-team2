@@ -22,7 +22,7 @@ public class GameService : IGameService
 
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
-        ICollection<Game> games = await _repo.ManyAsync(_ => true);
+        ICollection<Game> games = await _repo.ManyAsync(_ => true, g => g.Genres);
         return games.Select(ToResponse).ToArray();
     }
 
