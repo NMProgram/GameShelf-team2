@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router"
-import Game from "./Games/Game.tsx"
+import Game from "./Games/GamePage.tsx"
 
 function App() {
 	return (

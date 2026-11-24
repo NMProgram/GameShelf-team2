@@ -1,7 +1,4 @@
 import type { Game } from "../Types/Game";
-import useFetch from "../Hooks/useFetch";
-import * as gamesAPI from "../API/games"
-import { useParams } from "react-router";
 import styles from "./Game.module.css"
 
 type Info = {label: string, text: string }
@@ -16,26 +13,8 @@ function InfoLabel({ label, text }: Info)
     )
 }
 
-export default function Game()
+export default function GameCard(game: Game)
 {
-    const { name } = useParams<string>();
-    const { 
-        data: game, 
-        error: error, 
-        loading: loading 
-    } = useFetch<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
-    
-    if (loading)
-    {
-        return <p>Loading Game...</p>
-    }
-
-    if (!game)
-    {
-        return <p>{error ?? "Game not found."}</p>
-    }
-
-
     return (
         <article className={styles.game}>
             <header>
