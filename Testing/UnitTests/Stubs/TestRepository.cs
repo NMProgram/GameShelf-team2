@@ -9,9 +9,9 @@ public class TestRepository<T>(params List<T> values) : IRepository<T> where T :
 
     public void Delete(T entity) => throw new NotImplementedException();
 
-    public async Task<T?> FirstAsync(Expression<Func<T, bool>> selector) => values.FirstOrDefault(selector.Compile());
+    public async Task<T?> FirstAsync(Expression<Func<T, bool>> selector, params Expression<Func<T, object>>[] includes) => values.FirstOrDefault(selector.Compile());
 
-    public Task<ICollection<T>> ManyAsync(Expression<Func<T, bool>> selector)
+    public Task<ICollection<T>> ManyAsync(Expression<Func<T, bool>> selector, params Expression<Func<T, object>>[] includes)
     {
         throw new NotImplementedException();
     }

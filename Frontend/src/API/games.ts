@@ -6,10 +6,15 @@ type GameResponse = {
     name: string,
     publisher: string,
     releaseYear: number,
+    genres: GenreResponse[],
     minPlayers: number,
     maxPlayers: number,
     description: string,
     imageURL: string | null
+}
+
+type GenreResponse = {
+    name: string
 }
 
 function toGame(response: GameResponse): Game
@@ -18,6 +23,7 @@ function toGame(response: GameResponse): Game
         name: response.name,
         publisher: response.publisher,
         releaseYear: response.releaseYear,
+        genres: response.genres,
         minPlayers: response.minPlayers,
         maxPlayers: response.maxPlayers,
         description: response.description,
