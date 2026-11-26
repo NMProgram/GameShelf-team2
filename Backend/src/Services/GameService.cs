@@ -1,9 +1,10 @@
-using System.Linq.Expressions;
-using Backend.DTOs;
-using Backend.Models;
-using Backend.Repos;
-
 namespace Backend.Services;
+
+using System.Linq.Expressions;
+using Backend.Exceptions;
+using DTOs;
+using Models;
+using Repos;
 
 public class GameService : IGameService
 {
@@ -11,11 +12,12 @@ public class GameService : IGameService
 
     public GameService(IRepository<Game> repo) => _repo = repo;
 
-    public async Task<GameResponse?> FindByName(string? name)
+    public async Task<GameResponse> FindByName(string? name)
     {
         name ??= string.Empty;
         Game? game = await _repo.FirstAsync(Find(name), g => g.Genres);
-        return game is null ? null : ToResponse(game);
+        NotFoundException.ThrowIfNull(game);
+        return ToResponse(game);
     }
 
     static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
