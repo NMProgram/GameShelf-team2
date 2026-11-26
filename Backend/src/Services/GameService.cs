@@ -49,6 +49,7 @@ public class GameService : IGameService
         };
 
         _games.Add(game);
+        await _games.SaveAsync();
 
         return ToResponse(game);
     }

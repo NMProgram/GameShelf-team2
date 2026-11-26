@@ -1,51 +1,46 @@
 namespace Backend.DTOs;
 
+using Validation;
+using Models;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel;
 
 public record GameRequest : IValidatableObject
 {
     [Required]
     [MaxLength(30)]
-    public string Name { get; } = "";
+    public string Name { get; init; } = string.Empty;
 
     [Required]
     [MaxLength(256)]
-    public string Publisher { get; } = "";
+    public string Publisher { get; init; } = string.Empty;
 
-    [Required]
-    public int ReleaseYear { get; }
+    [ReleaseYear(Min = 1900)]
+    public int ReleaseYear { get; init; }
 
-    [Required]
-    [MinLength(1)]
-    public GenreResponse[] Genres { get; } = [];
+    [MinLength(1, ErrorMessage = "At least one Genre must be provided.")]
+    public Guid[] Genres { get; init; } = [];
 
-    [Required]
-    public int MinPlayers { get; }
+    [AtLeast(1)]
+    [DisplayName("Minimum player count")]
+    public int MinPlayers { get; init; }
 
-    [Required]
-    public int MaxPlayers { get; }
+    [AtLeast(2)]
+    [DisplayName("Maximum player count")]
+    public int MaxPlayers { get; init; }
 
     [MaxLength(1000)]
-    public string? Description { get; }
+    public string? Description { get; init; }
 
-    public string? ImageURL { get; }
+    public string? ImageURL { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext _)
     {
         if (MinPlayers > MaxPlayers)
         {
             yield return new ValidationResult(
-                $"The minimum number of players must be less than the maximum.",
-                [nameof(MinPlayers), nameof(MaxPlayers)]
-            );
-        }
-
-        int currentYear = DateTime.Today.Year;
-        if (ReleaseYear < 0 || ReleaseYear > currentYear)
-        {
-            yield return new ValidationResult(
-                $"The release year must be between 0 and {currentYear}.",
-                [nameof(ReleaseYear)]
+                "The minimum players cannot exceed the maximum players.",
+                [nameof(Game.MinPlayers), nameof(Game.MaxPlayers)]
             );
         }
     }
