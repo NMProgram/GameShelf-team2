@@ -1,5 +1,14 @@
 namespace Backend.DTOs;
 
-public record MemberRequest(string Name, string Email, string Password);
+public record MemberRequest
+{
+    public required string Name {get; init;}
+    public required string Email {get; init;}
+    public required string Password {get; init;}
+}
 
-public record MemberResponse(string Name, string Email);
+public record MemberResponse
+{
+    public string Name {get; init;}
+    public string Email {get; init;}
+}
