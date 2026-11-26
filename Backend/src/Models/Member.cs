@@ -6,8 +6,7 @@ public class Member
     public required string Name {get; set;}
     public required string Email {get;set;}
     public required string Password{get; set;}
-    public byte[]? Image {get; set;}
+    public string Image {get; set;}
 
-    // image? idk
 }
 
