@@ -14,7 +14,7 @@ public class GameServiceTests
     {
         // Given
         TestRepository<Game> repo = new TestRepository<Game>(
-            new Game() { Name = act }, 
+            new Game() { Name = act },
             new Game()
         );
         GameService service = new GameService(repo);
