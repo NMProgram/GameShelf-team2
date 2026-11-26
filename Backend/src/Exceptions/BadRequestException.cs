@@ -4,5 +4,5 @@ public class BadRequestException : StatusException
 {
     public BadRequestException(string message) : base(message) { }
 
-    public override int Code => 400;
+    public override int Code => StatusCodes.Status400BadRequest;
 }
