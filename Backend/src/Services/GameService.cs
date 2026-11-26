@@ -8,14 +8,19 @@ using Repos;
 
 public class GameService : IGameService
 {
-    private readonly IRepository<Game> _repo;
+    private readonly IRepository<Game> _games;
+    private readonly IRepository<Genre> _genres;
 
-    public GameService(IRepository<Game> repo) => _repo = repo;
+    public GameService(IRepository<Game> games, IRepository<Genre> genres)
+    {
+        _games = games;
+        _genres = genres;
+    }
 
     public async Task<GameResponse> FindByName(string? name)
     {
         name ??= string.Empty;
-        Game? game = await _repo.FirstAsync(Find(name), g => g.Genres);
+        Game? game = await _games.FirstAsync(Find(name), g => g.Genres);
         NotFoundException.ThrowIfNull(game);
         return ToResponse(game);
     }
@@ -24,8 +29,28 @@ public class GameService : IGameService
 
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
-        ICollection<Game> games = await _repo.ManyAsync(_ => true, g => g.Genres);
+        ICollection<Game> games = await _games.ManyAsync(_ => true, g => g.Genres);
         return games.Select(ToResponse).ToArray();
+    }
+
+    public async Task<GameResponse> AddGame(GameRequest req)
+    {
+        ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.ID));
+        var game = new Game
+        {
+            Name = req.Name,
+            Publisher = req.Publisher,
+            ReleaseYear = req.ReleaseYear,
+            MinPlayers = req.MinPlayers,
+            MaxPlayers = req.MaxPlayers,
+            Description = req.Description,
+            ImageURL = req.ImageURL,
+            Genres = genres
+        };
+
+        _games.Add(game);
+
+        return ToResponse(game);
     }
 
     private static GameResponse ToResponse(Game game) => new GameResponse
