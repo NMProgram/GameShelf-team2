@@ -25,6 +25,7 @@ public record GameRequest : IValidatableObject
     [Required]
     public int MaxPlayers { get; }
 
+    [MaxLength(1000)]
     public string? Description { get; }
 
     public string? ImageURL { get; }
