@@ -11,5 +11,7 @@ internal class GameConfiguration : IEntityTypeConfiguration<Game>
         entity.HasMany(g => g.Genres)
         .WithMany(g => g.Games)
         .UsingEntity<GameGenre>();
+
+        entity.HasIndex(g => g.Name).IsUnique();
     }
 }
