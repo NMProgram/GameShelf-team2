@@ -1,32 +1,20 @@
 
-import { useState } from 'react'
-import './App.css'
-import {Routes, Route, Link} from 'react-router-dom';
+import { Route, Routes } from "react-router"
+import Game from "./Games/GamePage.tsx"
+import GameListing from "./Games/GameListing.tsx"
 import Signup from './Signup';
 import Login from './Login';
 
-
-
-
 function App() {
-	const [count, setCount] = useState(0)
-
-
-
 	return (
-		<>
-
-
-				
-			<Routes>
-				<Route path="/" element={<Login />}/>
+		<Routes>
+			<Route path="/" element={<Login />}>
 				<Route path="/signup" element={<Signup />}/>
-			</Routes>
-		
-		</>
-		
-
-	);
+				<Route path="games" element={<GameListing />}/>
+				<Route path="games/:name" element={<Game/>}/>
+			</Route>
+		</Routes>
+	)
 }
 
 export default App

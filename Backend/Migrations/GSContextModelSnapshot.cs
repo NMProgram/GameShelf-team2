@@ -26,8 +26,8 @@ namespace Backend.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("Image")
-                        .HasColumnType("BLOB");
+                    b.Property<string>("ImageURL")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("INTEGER");

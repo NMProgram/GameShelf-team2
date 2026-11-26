@@ -35,7 +35,7 @@ public static class SeedData
             MinPlayers = 1,
             MaxPlayers = 2,
             Description = "Lectus in quam fringilla rhoncus mauris enim leo rhoncus sed vestibulum sit amet cursus.",
-            Image = File.ReadAllBytes("src/Data/Media/monopoly.png")
+            ImageURL = "https://picsum.photos/1920/1080"
         };
 
         GameGenre[] combinations = [
@@ -47,5 +47,6 @@ public static class SeedData
         await db.Set<Game>().AddRangeAsync(cardguard, viva);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(combinations);
+        await db.SaveChangesAsync();
     }
 }

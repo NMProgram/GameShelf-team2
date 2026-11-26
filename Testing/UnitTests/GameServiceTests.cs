@@ -1,4 +1,5 @@
 ﻿using Backend.DTOs;
+using Backend.Exceptions;
 using Backend.Models;
 using Backend.Services;
 using Testing.Stubs;
@@ -14,7 +15,7 @@ public class GameServiceTests
     {
         // Given
         TestRepository<Game> repo = new TestRepository<Game>(
-            new Game() { Name = act }, 
+            new Game() { Name = act },
             new Game()
         );
         GameService service = new GameService(repo);
@@ -30,14 +31,14 @@ public class GameServiceTests
     [InlineData("Test2", "")]
     [InlineData("  ", "")]
     [InlineData(null, "Any")]
-    public async Task FindByName_NoMatch_ReturnsNull(string? exp, string act)
+    public async Task FindByName_NoMatch_ThrowsNotFoundException(string? exp, string act)
     {
         // Given
         TestRepository<Game> repo = new TestRepository<Game>(new Game() { Name = act });
         GameService service = new GameService(repo);
         // When
-        GameResponse? response = await service.FindByName(exp);
+        async Task Find() => await service.FindByName(exp);
         // Then
-        Assert.Null(response);
+        await Assert.ThrowsAsync<NotFoundException>(Find);
     }
 }

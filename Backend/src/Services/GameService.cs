@@ -1,8 +1,10 @@
-using Backend.DTOs;
-using Backend.Models;
-using Backend.Repos;
-
 namespace Backend.Services;
+
+using System.Linq.Expressions;
+using Backend.Exceptions;
+using DTOs;
+using Models;
+using Repos;
 
 public class GameService : IGameService
 {
@@ -10,16 +12,19 @@ public class GameService : IGameService
 
     public GameService(IRepository<Game> repo) => _repo = repo;
 
-    public async Task<GameResponse?> FindByName(string? name)
+    public async Task<GameResponse> FindByName(string? name)
     {
         name ??= string.Empty;
-        Game? game = await _repo.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()));
-        return game is null ? null : ToResponse(game);
+        Game? game = await _repo.FirstAsync(Find(name), g => g.Genres);
+        NotFoundException.ThrowIfNull(game);
+        return ToResponse(game);
     }
+
+    static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
 
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
-        ICollection<Game> games = await _repo.ManyAsync(_ => true);
+        ICollection<Game> games = await _repo.ManyAsync(_ => true, g => g.Genres);
         return games.Select(ToResponse).ToArray();
     }
 
@@ -29,8 +34,9 @@ public class GameService : IGameService
         Publisher = game.Publisher,
         ReleaseYear = game.ReleaseYear,
         Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
-        PlayerRange = game.MinPlayers..game.MaxPlayers,
+        MinPlayers = game.MinPlayers,
+        MaxPlayers = game.MaxPlayers,
         Description = game.Description,
-        Image = game.Image
+        ImageURL = game.ImageURL
     };
 }
