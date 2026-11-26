@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Contexts;
 using Repos;
 using Services;
+using Backend.Exceptions;
 
 static class Program
 {
@@ -16,6 +17,7 @@ static class Program
 
         app.UseCors();
 
+        app.UseExceptionHandler();
 
         app.Run();
     }
@@ -38,7 +40,9 @@ static class Program
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
-    .AddScoped<IGameService, GameService>();
+    .AddScoped<IGameService, GameService>()
+    .AddProblemDetails()
+    .AddExceptionHandler<StatusExceptionHandler>();
 }
 
 
