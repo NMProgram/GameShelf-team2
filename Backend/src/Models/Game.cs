@@ -11,6 +11,6 @@ public class Game
     public string? Description { get; init; }
     public string? ImageURL { get; init; }
 
-    public List<Genre> Genres { get; } = [];
-    public List<GameGenre> GameGenres { get; } = [];
+    public ICollection<Genre> Genres { get; init; } = [];
+    public ICollection<GameGenre> GameGenres { get; init; } = [];
 }
