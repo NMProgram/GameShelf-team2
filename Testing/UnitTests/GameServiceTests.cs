@@ -30,6 +30,7 @@ public class GameServiceTests
 
         // Then
         Assert.Equal(game.Name, response.Name);
+        _games.Verify(g => g.SaveAsync(), Times.Once());
     }
 
     [Fact]

@@ -1,10 +1,16 @@
 namespace Backend.Services;
 
 using System.Linq.Expressions;
+
 using Backend.Exceptions;
+
 using DTOs;
+
 using Models;
+
 using Repos;
+
+using static Backend.Contexts.Factories.GameFactory;
 
 public class GameService : IGameService
 {
@@ -17,9 +23,8 @@ public class GameService : IGameService
         _genres = genres;
     }
 
-    public async Task<GameResponse> FindByName(string? name)
+    public async Task<GameResponse> FindByName(string name)
     {
-        name ??= string.Empty;
         Game? game = await _games.FirstAsync(Find(name), g => g.Genres);
         NotFoundException.ThrowIfNull(game);
         return ToResponse(game);
@@ -53,16 +58,4 @@ public class GameService : IGameService
 
         return ToResponse(game);
     }
-
-    private static GameResponse ToResponse(Game game) => new GameResponse
-    {
-        Name = game.Name,
-        Publisher = game.Publisher,
-        ReleaseYear = game.ReleaseYear,
-        Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
-        MinPlayers = game.MinPlayers,
-        MaxPlayers = game.MaxPlayers,
-        Description = game.Description,
-        ImageURL = game.ImageURL
-    };
 }
