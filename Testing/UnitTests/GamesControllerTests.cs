@@ -1,8 +1,10 @@
+using Backend.Controllers;
 using Backend.DTOs;
 using Backend.Services;
-using Moq;
-using Backend.Controllers;
+
 using Microsoft.AspNetCore.Mvc;
+
+using Moq;
 
 
 namespace Testing;
@@ -25,7 +27,7 @@ public class GamesControllerTests
         ActionResult<GameResponse> response = await ctr.FindByName(expResponse.Name);
 
         // Then
-        response = Assert.IsType<OkObjectResult>(response);
-        Assert.Equal(expResponse, response.Value);
+        OkObjectResult result = Assert.IsType<OkObjectResult>(response.Result);
+        Assert.Equal(expResponse, result.Value);
     }
 }

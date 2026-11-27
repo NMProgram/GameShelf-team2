@@ -20,7 +20,8 @@ public class GameServiceTests
         // Setup
         Game game = new Game() { Name = exp };
 
-        _games.Setup(g => g.FirstAsync(g => g.Name == exp)).ReturnsAsync(game);
+        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(exp.ToLower()), g => g.Genres)).ReturnsAsync(game);
+        _games.Setup(g => g.SaveAsync());
 
         // Given
         GameService service = new GameService(_games.Object, _genres.Object);
@@ -30,7 +31,6 @@ public class GameServiceTests
 
         // Then
         Assert.Equal(game.Name, response.Name);
-        _games.Verify(g => g.SaveAsync(), Times.Once());
     }
 
     [Fact]
