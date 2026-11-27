@@ -1,9 +1,11 @@
 namespace Backend.DTOs;
 
-using Validation;
-using Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
+
+using Validation;
+
+using Models;
 
 public record GameRequest : IValidatableObject
 {
@@ -19,7 +21,7 @@ public record GameRequest : IValidatableObject
     public int ReleaseYear { get; init; }
 
     [MinLength(1, ErrorMessage = "At least one Genre must be provided.")]
-    public Guid[] Genres { get; init; } = [];
+    public ICollection<Guid> Genres { get; init; } = [];
 
     [AtLeast(1)]
     [DisplayName("Minimum player count")]
