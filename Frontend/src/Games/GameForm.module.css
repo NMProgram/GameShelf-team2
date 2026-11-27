@@ -1,0 +1,33 @@
+.gameForm {
+    margin: auto;
+    background-color: grey;
+    border: 0.1rem solid black;
+    width: 75vw;
+}
+
+.gameForm form {
+    display: flex;
+    flex-direction: column;
+}
+
+.gameForm h1 {
+    background-image: linear-gradient(45deg, darkcyan, darkcyan, lime);
+    border: inherit;
+    color: white;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.gameForm label
+{
+    background-color: black;
+    border: inherit;
+    color: white;
+    font-size: medium;
+    font-weight: bold;
+    padding: 0.5rem;
+}
+
+.gameForm label > input {
+    width: 25vw;
+}
