@@ -1,10 +1,14 @@
 namespace Backend;
 
-using Microsoft.EntityFrameworkCore;
-using Contexts;
-using Repos;
-using Services;
 using Backend.Exceptions;
+
+using Contexts;
+
+using Microsoft.EntityFrameworkCore;
+
+using Repos;
+
+using Services;
 
 static class Program
 {

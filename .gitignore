@@ -1,8 +1,5 @@
-.*
-!.github
-!.gitignore
 bin/
 obj/
 node_modules/
-*.db
+*.db*
 *.rest

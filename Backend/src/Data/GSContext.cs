@@ -1,8 +1,10 @@
 namespace Backend.Contexts;
 
-using Models;
 using Configurations;
+
 using Microsoft.EntityFrameworkCore;
+
+using Models;
 
 public class GSContext(DbContextOptions options) : DbContext(options)
 {

@@ -1,8 +1,9 @@
 namespace Backend.Contexts.Configurations;
 
-using Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+using Models;
 
 internal class GameGenreConfiguration : IEntityTypeConfiguration<GameGenre>
 {
