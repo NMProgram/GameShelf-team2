@@ -1,5 +1,6 @@
 namespace Backend.Contexts;
 
+using Backend.Migrations;
 using Models;
 
 public static class SeedData
@@ -46,11 +47,13 @@ public static class SeedData
 
         // Game Sessions
         Guid qiqi_id = Guid.NewGuid();
+        Guid monopoly_id = Guid.NewGuid();
+        Guid catan_id = Guid.NewGuid();
         DateTime today = DateTime.Today;
 
         GameSession[] sessions = [
             new GameSession {
-                ID = Guid.NewGuid(),
+                ID = monopoly_id,
                 HostID = qiqi_id,
                 Title = "Monopoly Night",
                 StartTime = today.AddDays(2),
@@ -59,7 +62,7 @@ public static class SeedData
             },
 
             new GameSession {
-                ID = Guid.NewGuid(),
+                ID = catan_id,
                 HostID = qiqi_id,
                 Title = "Catan Night",
                 StartTime = today.AddDays(3),
@@ -68,10 +71,29 @@ public static class SeedData
             }
         ];
 
+        // Session Signups
+        DateTime signupStart = today.AddDays(-2);
+        SessionSignup[] signups = [
+            new SessionSignup { 
+                SessionID = monopoly_id,
+                MemberID = Guid.NewGuid(),
+                CreationDate = signupStart,
+                BroughtGameID = cardguard.ID,
+            },
+
+            new SessionSignup { 
+                SessionID = monopoly_id,
+                MemberID = Guid.NewGuid(),
+                CreationDate = signupStart.AddHours(1),
+            },
+        ];
+
+
         await db.Set<Game>().AddRangeAsync(cardguard, viva);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(combinations);
         await db.Set<GameSession>().AddRangeAsync(sessions);
+        await db.Set<SessionSignup>().AddRangeAsync(signups);
 
         await db.SaveChangesAsync();
     }

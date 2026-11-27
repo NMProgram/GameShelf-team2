@@ -10,3 +10,18 @@ public record GameSessionResponse
     public int SeatCapacity { get; init; }
     public bool isCancelled { get; init; }
 }
+
+public record SignupRequest
+{
+    public Guid MemberID { get; init; }
+    public Guid? BroughtGameID { get; init; }
+}
+
+public enum SignupResult
+{
+    Confirmed,
+    WaitingList,
+    SessionNotFound,
+    SessionClosed,
+    AlreadySignedUp
+}

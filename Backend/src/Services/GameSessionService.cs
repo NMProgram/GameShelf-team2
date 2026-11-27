@@ -7,8 +7,12 @@ namespace Backend.Services;
 public class GameSessionService : IGameSessionService
 {
     private readonly IRepository<GameSession> _repo;
-    public GameSessionService(IRepository<GameSession> repo) => _repo = repo;
-
+    private readonly IRepository<SessionSignup> _signups;
+    public GameSessionService(IRepository<GameSession> repo, IRepository<SessionSignup> signups)
+    {
+        _repo = repo;
+        _signups = signups;
+    }
     public async Task<GameSessionResponse[]> GetUpcoming()
     {
         DateTime now = DateTime.Now;
@@ -21,6 +25,28 @@ public class GameSessionService : IGameSessionService
         GameSession? session = await _repo.FirstAsync(s => s.ID == id);
         return session is null ? null : ToResponse(session);
     }
+
+    public async Task<SignupResult> SignUp(Guid sessionID, SignupRequest request)
+    {
+        GameSession? session = await _repo.FirstAsync(s => s.ID == sessionID);
+        if (session is null) return SignupResult.SessionNotFound;
+        if (session.isCancelled || session.StartTime <= DateTime.Now) return SignupResult.SessionClosed;
+        
+        ICollection<SessionSignup> existing = await _signups.ManyAsync(signup => signup.SessionID == sessionID);
+        if (existing.Any(signup => signup.MemberID == request.MemberID)) return SignupResult.AlreadySignedUp;
+        
+        _signups.Add(new SessionSignup
+        {
+          SessionID = sessionID,
+          MemberID = request.MemberID,
+          BroughtGameID = request.BroughtGameID,  
+        });
+        await _signups.SaveAsync();
+
+        return existing.Count < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
+    }
+
+
 
     private static GameSessionResponse ToResponse(GameSession session) => new GameSessionResponse
     {

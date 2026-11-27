@@ -72,9 +72,6 @@ namespace Backend.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Datetime")
-                        .HasColumnType("TEXT");
-
                     b.Property<Guid>("HostID")
                         .HasColumnType("TEXT");
 
@@ -84,6 +81,9 @@ namespace Backend.Migrations
 
                     b.Property<int>("SeatCapacity")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -110,6 +110,25 @@ namespace Backend.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Genres");
+                });
+
+            modelBuilder.Entity("Backend.Models.SessionSignup", b =>
+                {
+                    b.Property<Guid>("SessionID")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("MemberID")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("BroughtGameID")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("SessionID", "MemberID");
+
+                    b.ToTable("SessionSignups");
                 });
 
             modelBuilder.Entity("Backend.Models.GameGenre", b =>
