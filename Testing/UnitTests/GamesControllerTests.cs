@@ -3,29 +3,29 @@ using Backend.Services;
 using Moq;
 using Backend.Controllers;
 using Microsoft.AspNetCore.Mvc;
-using Backend.Exceptions;
 
 
 namespace Testing;
 
 public class GamesControllerTests
 {
+    private readonly Mock<IGameService> _service = new();
+
     [Fact]
     public async Task FindByName_WhenFound_ReturnsOKResultWithGame()
     {
         // Setup
-        GameResponse exp = new GameResponse() { Name = "Name" };
-        var mock = new Mock<IGameService>();
-        mock.Setup(s => s.FindByName(exp.Name)).ReturnsAsync(exp);
+        GameResponse expResponse = new GameResponse() { Name = "ValidName" };
+        _service.Setup(s => s.FindByName(expResponse.Name)).ReturnsAsync(expResponse);
+
         // Given
-        GamesController ctr = new GamesController(mock.Object);
+        GamesController ctr = new GamesController(_service.Object);
+
         // When
-        ActionResult<GameResponse?> response = await ctr.FindByName(exp.Name);
-        OkObjectResult? result = response.Result as OkObjectResult;
+        ActionResult<GameResponse> response = await ctr.FindByName(expResponse.Name);
+
         // Then
-        Assert.IsType<OkObjectResult>(result);
-        Assert.NotNull(result.Value);
-        Assert.Equal(exp, result.Value);
-        mock.VerifyAll();
+        response = Assert.IsType<OkObjectResult>(response);
+        Assert.Equal(expResponse, response.Value);
     }
 }
