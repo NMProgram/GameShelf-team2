@@ -2,7 +2,7 @@ namespace Backend.Services;
 
 using System.Linq.Expressions;
 
-using Backend.Exceptions;
+using Exceptions;
 
 using DTOs;
 
@@ -10,7 +10,7 @@ using Models;
 
 using Repos;
 
-using static Backend.Contexts.Factories.GameFactory;
+using static Contexts.Factories.GameConverter;
 
 public class GameService : IGameService
 {
@@ -41,17 +41,7 @@ public class GameService : IGameService
     public async Task<GameResponse> AddGame(GameRequest req)
     {
         ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.ID));
-        var game = new Game
-        {
-            Name = req.Name,
-            Publisher = req.Publisher,
-            ReleaseYear = req.ReleaseYear,
-            MinPlayers = req.MinPlayers,
-            MaxPlayers = req.MaxPlayers,
-            Description = req.Description,
-            ImageURL = req.ImageURL,
-            Genres = genres
-        };
+        Game game = FromRequest(req, genres);
 
         _games.Add(game);
         await _games.SaveAsync();

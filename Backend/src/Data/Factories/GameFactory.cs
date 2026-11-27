@@ -1,7 +1,5 @@
 namespace Backend.Contexts.Factories;
 
-using Backend.DTOs;
-
 using Models;
 
 public static class GameFactory
@@ -27,17 +25,5 @@ public static class GameFactory
         MaxPlayers = 2,
         Description = "Lectus in quam fringilla rhoncus mauris enim leo rhoncus sed vestibulum sit amet cursus.",
         ImageURL = "https://picsum.photos/1920/1080"
-    };
-
-    public static GameResponse ToResponse(Game game) => new GameResponse
-    {
-        Name = game.Name,
-        Publisher = game.Publisher,
-        ReleaseYear = game.ReleaseYear,
-        Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
-        MinPlayers = game.MinPlayers,
-        MaxPlayers = game.MaxPlayers,
-        Description = game.Description,
-        ImageURL = game.ImageURL
     };
 }
