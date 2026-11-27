@@ -1,8 +1,10 @@
 namespace Backend.Controllers;
 
 using DTOs;
-using Services;
+
 using Microsoft.AspNetCore.Mvc;
+
+using Services;
 
 [ApiController]
 [Route("api/[controller]")]

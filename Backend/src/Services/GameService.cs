@@ -2,9 +2,9 @@ namespace Backend.Services;
 
 using System.Linq.Expressions;
 
-using Exceptions;
-
 using DTOs;
+
+using Exceptions;
 
 using Models;
 
