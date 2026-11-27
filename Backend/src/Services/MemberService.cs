@@ -11,7 +11,7 @@ public class MemberService(IRepository<Member> repo) : IMemberService
     {
         repo.Add(new Member(){Name = memberRequest.Name, Email = memberRequest.Email, Password = memberRequest.Password});
         await repo.SaveAsync();
-        return new MemberResponse(memberRequest.Name, memberRequest.Email);
+        return new MemberResponse {Name = memberRequest.Name, Email = memberRequest.Email};
     }
 
 }
