@@ -2,7 +2,8 @@
     margin: auto;
     background-color: grey;
     border: 0.1rem solid black;
-    width: 75vw;
+    max-width: 75vw;
+    min-width: 300px;
 }
 
 .gameForm form {
@@ -29,5 +30,6 @@
 }
 
 .gameForm label > input {
-    width: 25vw;
+    max-width: 20rem;
+    margin-left: 1.5rem;
 }
