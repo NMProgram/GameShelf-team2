@@ -1,8 +1,9 @@
-import React, { useState, type SetStateAction } from "react"
+import React, { useState } from "react"
 import { useId } from "react";
 import useLoad from "../Hooks/useLoad";
 import * as genreAPI from "../API/genres";
 import type { Genre } from "../API/genres";
+import { handleNumber, handleText, handleFile } from "../Utils/stateUtils"
 
 export default function GameForm() {
     const [title, setTitle] = useState<string | null>(null);
@@ -16,21 +17,12 @@ export default function GameForm() {
 
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
-    function toNumber(setter: React.Dispatch<SetStateAction<number>>) {
-        return toText(e => setter(Number(e)));
-    }
-
-    function toText(setter: React.Dispatch<SetStateAction<string | null>>) {
-        return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setter(e.target.value);
-    }
-
-    function handleChecked(event: React.ChangeEvent<HTMLInputElement>) {
-        const selected = event.target.value;
-        if (event.target.checked) {
-            setSelectedGenres([...selectedGenres, { name: selected }]);
+    function handleCheckbox(e: React.ChangeEvent<HTMLInputElement>) {
+        if (e.target.checked) {
+            setSelectedGenres([...selectedGenres, { name: e.target.value }])
         }
         else {
-            setSelectedGenres(selectedGenres.filter(g => g.name !== selected));
+            setSelectedGenres(selectedGenres.filter(g => g.name !== e.target.value))
         }
     }
 
@@ -38,14 +30,14 @@ export default function GameForm() {
         <form className="addGame">
             <fieldset>
                 <legend className="header">Add Game</legend>
-                <Title get={title ?? ""} set={toText(setTitle)} />
-                <Publisher get={publisher ?? ""} set={toText(setPublisher)} />
-                <ReleaseYear get={releaseYear} set={toNumber(setReleaseYear)} />
-                <Players label="Min" get={minPlayers} set={toNumber(setMinPlayers)} />
-                <Players label="Max" get={maxPlayers} set={toNumber(setMaxPlayers)} />
-                <Description get={description ?? ""} set={toText(setDescription)} />
-                <Image get={image} set={e => setImage(e.target.files && e.target.files[0])} />
-                <Genres get={genres ?? []} set={handleChecked} />
+                <Title get={title ?? ""} set={handleText(setTitle)} />
+                <Publisher get={publisher ?? ""} set={handleText(setPublisher)} />
+                <ReleaseYear get={releaseYear} set={handleNumber(setReleaseYear)} />
+                <Players label="Min" get={minPlayers} set={handleNumber(setMinPlayers)} />
+                <Players label="Max" get={maxPlayers} set={handleNumber(setMaxPlayers)} />
+                <Description get={description ?? ""} set={handleText(setDescription)} />
+                <Image get={image} set={handleFile(setImage)} />
+                <Genres get={genres ?? []} set={handleCheckbox} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
@@ -54,7 +46,7 @@ export default function GameForm() {
 
 type Property<T> = {
     get: T;
-    set: React.ChangeEventHandler<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>
+    set: React.ChangeEventHandler<HTMLInputElement & HTMLTextAreaElement>
 }
 
 type LabelledProperty<T> = { label: string } & Property<T>
