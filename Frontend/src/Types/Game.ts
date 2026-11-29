@@ -1,3 +1,5 @@
+import type { Genre } from "./Genre"
+
 export type Game = {
     name: string,
     publisher: string,
@@ -9,6 +11,3 @@ export type Game = {
     imageUrl: string | null
 }
 
-type Genre = {
-    name: string
-}

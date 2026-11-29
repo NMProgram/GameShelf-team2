@@ -1,8 +1,5 @@
 import { baseUrl } from "./http";
-
-export type Genre = {
-    name: string
-}
+import type { Genre } from "../Types/Genre";
 
 export async function getAll(): Promise<Genre[]>
 {
