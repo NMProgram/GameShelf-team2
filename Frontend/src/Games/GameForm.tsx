@@ -38,7 +38,7 @@ export default function GameForm() {
             <h1>Add Game</h1>
             <form onSubmit={handleSubmit}>
                 <InputLabel
-                    label="Title"
+                    label="Title: "
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
