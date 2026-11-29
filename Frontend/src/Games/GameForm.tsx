@@ -110,6 +110,7 @@ function Description(prop: Property<string>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
+                maxLength={1000}
             />}
         />
     )
