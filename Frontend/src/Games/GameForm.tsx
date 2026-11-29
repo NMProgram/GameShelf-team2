@@ -20,10 +20,22 @@ export default function GameForm() {
     const [image, setImage] = useState<File | null>(null);
     const [genreNames, setGenreNames] = useState<string[]>([]);
 
+    const [rangeErr, setRangeErr] = useState<string | null>(null);
+
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
+    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>)
+    {
+        event.preventDefault();
+        if (minPlayers > maxPlayers) {
+            setRangeErr("Minimum player count cannot be greater than the maximum.");
+            return;
+        }
+        setRangeErr(null);
+    }
+
     return (
-        <form className="addGame" onSubmit={e => e.preventDefault()}>
+        <form className="addGame" onSubmit={handleSubmit}>
             <fieldset>
                 <legend className="header">Add Game</legend>
                 <Title get={title ?? ""} set={handleText(setTitle)} />
@@ -35,6 +47,7 @@ export default function GameForm() {
                 <Image get={image} set={handleFile(setImage)} />
                 <Genres get={(genres ?? []).map(g => g.name)} set={handleCheckbox(genreNames, setGenreNames)} />
             </fieldset>
+            {rangeErr && <p className="error">Error: {rangeErr}</p>}
             <button type='submit' className="submit">Submit</button>
         </form>
     )
@@ -98,6 +111,7 @@ function Players(prop: LabelledProperty<number>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
+                min={1}
             />}
         />
     )
