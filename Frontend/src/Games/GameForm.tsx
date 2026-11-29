@@ -23,7 +23,7 @@ export default function GameForm() {
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
     return (
-        <form className="addGame">
+        <form className="addGame" onSubmit={e => e.preventDefault()}>
             <fieldset>
                 <legend className="header">Add Game</legend>
                 <Title get={title ?? ""} set={handleText(setTitle)} />
@@ -48,6 +48,9 @@ function Title(prop: Property<string>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
+                minLength={3}
+                maxLength={30}
+                required
             />}
         />
     )
