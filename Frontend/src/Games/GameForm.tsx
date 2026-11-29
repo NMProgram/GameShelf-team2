@@ -75,12 +75,17 @@ function Publisher(prop: Property<string>) {
 function ReleaseYear(prop: Property<number>) {
     return (
         <Field label="Release Year " after={(id) =>
-            <input
-                type="range"
-                id={id}
-                value={prop.get}
-                onChange={prop.set}
-            />}
+            <span>
+                <input
+                    type="range"
+                    id={id}
+                    value={prop.get}
+                    onChange={prop.set}
+                    min={1900}
+                    max={new Date().getFullYear()}
+                />
+                <output>{prop.get}</output>
+            </span>}
         />
     )
 }
