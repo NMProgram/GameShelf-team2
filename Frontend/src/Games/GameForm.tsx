@@ -7,7 +7,7 @@ import type { Property, LabelledProperty } from "./Field"
 import * as genreAPI from "../API/genres";
 import type { Genre } from "../API/genres";
 
-import { handleNumber, handleText, handleFile } from "../Utils/stateUtils"
+import { handleNumber, handleText, handleFile, handleCheckbox } from "../Utils/stateUtils"
 
 export default function GameForm() {
     const [title, setTitle] = useState<string | null>(null);
@@ -21,15 +21,6 @@ export default function GameForm() {
 
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
-    function handleCheckbox(e: React.ChangeEvent<HTMLInputElement>) {
-        if (e.target.checked) {
-            setGenreNames([...genreNames, e.target.value])
-        }
-        else {
-            setGenreNames(genreNames.filter(name => name !== e.target.value))
-        }
-    }
-
     return (
         <form className="addGame">
             <fieldset>
@@ -41,7 +32,7 @@ export default function GameForm() {
                 <Players label="Max" get={maxPlayers} set={handleNumber(setMaxPlayers)} />
                 <Description get={description ?? ""} set={handleText(setDescription)} />
                 <Image get={image} set={handleFile(setImage)} />
-                <Genres get={(genres ?? []).map(g => g.name)} set={handleCheckbox} />
+                <Genres get={(genres ?? []).map(g => g.name)} set={handleCheckbox(genreNames, setGenreNames)} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
