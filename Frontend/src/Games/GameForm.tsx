@@ -1,5 +1,8 @@
 import React, { useState, type SetStateAction } from "react"
 import { useId } from "react";
+import useLoad from "../Hooks/useLoad";
+import * as genreAPI from "../API/genres";
+import type { Genre } from "../API/genres";
 
 export default function GameForm() {
     const [title, setTitle] = useState<string | null>(null);
@@ -9,6 +12,9 @@ export default function GameForm() {
     const [maxPlayers, setMaxPlayers] = useState<number>(0);
     const [description, setDescription] = useState<string | null>(null);
     const [image, setImage] = useState<File | null>(null);
+    const [selectedGenres, setSelectedGenres] = useState<Genre[]>([]);
+
+    const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
     function toNumber(setter: React.Dispatch<SetStateAction<number>>) {
         return toText(e => setter(Number(e)));
@@ -16,6 +22,16 @@ export default function GameForm() {
 
     function toText(setter: React.Dispatch<SetStateAction<string | null>>) {
         return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setter(e.target.value);
+    }
+
+    function handleChecked(event: React.ChangeEvent<HTMLInputElement>) {
+        const selected = event.target.value;
+        if (event.target.checked) {
+            setSelectedGenres([...selectedGenres, { name: selected }]);
+        }
+        else {
+            setSelectedGenres(selectedGenres.filter(g => g.name !== selected));
+        }
     }
 
     return (
@@ -28,7 +44,8 @@ export default function GameForm() {
                 <Players label="Min" get={minPlayers} set={toNumber(setMinPlayers)} />
                 <Players label="Max" get={maxPlayers} set={toNumber(setMaxPlayers)} />
                 <Description get={description ?? ""} set={toText(setDescription)} />
-                <Image get={image} set={e => setImage(e.target.files ? e.target.files[0] : null)} />
+                <Image get={image} set={e => setImage(e.target.files && e.target.files[0])} />
+                <Genres get={genres ?? []} set={handleChecked} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
@@ -37,17 +54,18 @@ export default function GameForm() {
 
 type Property<T> = {
     get: T;
-    set: React.ChangeEventHandler<HTMLInputElement & HTMLTextAreaElement>
+    set: React.ChangeEventHandler<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>
 }
 
 type LabelledProperty<T> = { label: string } & Property<T>
 
-function Field(prop: { label: string, child: (id: string) => React.ReactNode, cls?: string }) {
+function Field(prop: { label: string, before?: (id: string) => React.ReactNode, after?: (id: string) => React.ReactNode, cls?: string }) {
     const id = useId()
     return (
         <p className={prop.cls ?? id}>
+            {prop.before && prop.before(id)}
             <label htmlFor={id}>{prop.label}</label>
-            {prop.child(id)}
+            {prop.after && prop.after(id)}
         </p>
     )
 }
@@ -55,7 +73,7 @@ function Field(prop: { label: string, child: (id: string) => React.ReactNode, cl
 
 function Title(prop: Property<string>) {
     return (
-        <Field label="Title " child={(id) =>
+        <Field label="Title " after={(id) =>
             <input
                 type="text"
                 id={id}
@@ -68,7 +86,7 @@ function Title(prop: Property<string>) {
 
 function Publisher(prop: Property<string>) {
     return (
-        <Field label="Publisher " child={(id) =>
+        <Field label="Publisher " after={(id) =>
             <input
                 type="text"
                 id={id}
@@ -81,7 +99,7 @@ function Publisher(prop: Property<string>) {
 
 function ReleaseYear(prop: Property<number>) {
     return (
-        <Field label="Release Year " child={(id) =>
+        <Field label="Release Year " after={(id) =>
             <input
                 type="range"
                 id={id}
@@ -94,7 +112,7 @@ function ReleaseYear(prop: Property<number>) {
 
 function Players(prop: LabelledProperty<number>) {
     return (
-        <Field label={`${prop.label} Players `} child={(id) =>
+        <Field label={`${prop.label} Players `} after={(id) =>
             <input
                 type="number"
                 id={id}
@@ -107,7 +125,7 @@ function Players(prop: LabelledProperty<number>) {
 
 function Description(prop: Property<string>) {
     return (
-        <Field label="Description " child={(id) =>
+        <Field label="Description " after={(id) =>
             <textarea
                 id={id}
                 value={prop.get}
@@ -119,7 +137,7 @@ function Description(prop: Property<string>) {
 
 function Image(prop: Property<File | null>) {
     return (
-        <Field label="Image " child={(id) =>
+        <Field label="Image " after={(id) =>
             <span>
                 <input
                     type="file"
@@ -131,5 +149,21 @@ function Image(prop: Property<File | null>) {
             </span>
         }
         />
+    )
+}
+
+function Genres(prop: Property<Genre[]>) {
+    return (
+        <fieldset>
+            <legend>Genres</legend>
+            {prop.get.map(g => <Field key={g.name} label={`${g.name} `} before={(id) =>
+                <input
+                    id={id}
+                    type="checkbox"
+                    value={g.name}
+                    onChange={prop.set}
+                />}
+            />)}
+        </fieldset>
     )
 }
