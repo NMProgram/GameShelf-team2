@@ -8,6 +8,7 @@ export default function GameForm() {
     const [minPlayers, setMinPlayers] = useState<number>(0);
     const [maxPlayers, setMaxPlayers] = useState<number>(0);
     const [description, setDescription] = useState<string | null>(null);
+    const [image, setImage] = useState<File | null>(null);
 
     function toNumber(setter: React.Dispatch<SetStateAction<number>>) {
         return toText(e => setter(Number(e)));
@@ -27,6 +28,7 @@ export default function GameForm() {
                 <Players label="Min" get={minPlayers} set={toNumber(setMinPlayers)} />
                 <Players label="Max" get={maxPlayers} set={toNumber(setMaxPlayers)} />
                 <Description get={description ?? ""} set={toText(setDescription)} />
+                <Image get={image} set={e => setImage(e.target.files ? e.target.files[0] : null)} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
@@ -35,7 +37,7 @@ export default function GameForm() {
 
 type Property<T> = {
     get: T;
-    set: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>
+    set: React.ChangeEventHandler<HTMLInputElement & HTMLTextAreaElement>
 }
 
 type LabelledProperty<T> = { label: string } & Property<T>
@@ -109,6 +111,19 @@ function Description(prop: Property<string>) {
             <textarea
                 id={id}
                 value={prop.get}
+                onChange={prop.set}
+            />}
+        />
+    )
+}
+
+function Image(prop: Property<File | null>)
+{
+    return (
+        <Field label="Image " child={(id) =>
+            <input
+                type="file"
+                id={id}
                 onChange={prop.set}
             />}
         />
