@@ -7,6 +7,7 @@ export default function GameForm() {
     const [releaseYear, setReleaseYear] = useState<number>(0);
     const [minPlayers, setMinPlayers] = useState<number>(0);
     const [maxPlayers, setMaxPlayers] = useState<number>(0);
+    const [description, setDescription] = useState<string | null>(null);
 
     return (
         <form className="addGame">
@@ -17,6 +18,7 @@ export default function GameForm() {
                 <Field type="range" label="Release Year " get={() => releaseYear} set={(e) => setReleaseYear(Number(e.target.value))} />
                 <Field type="number" label="Minimum Players " get={() => minPlayers} set={(e) => setMinPlayers(Number(e.target.value))} />
                 <Field type="number" label="Maximum Players " get={() => maxPlayers} set={(e) => setMaxPlayers(Number(e.target.value))} />
+                <Field type="text" label="Description " get={() => description ?? ""} set={(e) => setDescription(e.target.value)} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
