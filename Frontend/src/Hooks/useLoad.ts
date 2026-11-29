@@ -1,8 +1,20 @@
 import { useState, useEffect } from "react";
 
-export default function useLoad<T>(promise: () => Promise<T>, deps: unknown[] = [])
+type LoadResult<T> = {
+    value: T | null, 
+    loading: boolean, 
+    error: string | null 
+}
+
+/**
+ * Hook for fulfilling a promise through a React effect.
+ * @param promise The promise to fulfill.
+ * @param dependencies The dependencies used for triggering a render.
+ * @returns The result of the current promise.
+ */
+export default function useLoad<T>(promise: () => Promise<T>, dependencies: unknown[] = []): LoadResult<T>
 {
-    const [loading, setLoading] = useState<boolean>();
+    const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [value, setValue] = useState<T | null>(null);
 
@@ -28,7 +40,7 @@ export default function useLoad<T>(promise: () => Promise<T>, deps: unknown[] = 
         .finally(stopLoading(ignore))
 
         return () => { ignore = true; }
-    }, deps)
+    }, dependencies)
 
     return {value, loading, error}
 }
