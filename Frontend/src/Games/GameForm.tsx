@@ -1,10 +1,10 @@
 import type { Genre } from "../Types/Genre";
-import type { Property, LabelledProperty } from "./Field"
+import type { Property, LabelledProperty } from "../Wrappers/Field"
 
 import { useState } from "react"
 import useLoad from "../Hooks/useLoad";
 
-import Field from "./Field"
+import Field from "../Wrappers/Field"
 
 import * as genreAPI from "../API/genres";
 
