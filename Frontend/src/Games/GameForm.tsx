@@ -9,8 +9,8 @@ export default function GameForm() {
         <form className="addGame">
             <fieldset>
                 <legend className="header">Add Game</legend>
-                <Title get={() => title} set={setTitle} />
-                <Publisher get={() => publisher} set={setPublisher} />
+                <TextField label="Title " property={{get: () => title, set: setTitle}} />
+                <TextField label="Publisher " property={{get: () => publisher, set: setPublisher}} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
@@ -22,31 +22,17 @@ type Property<T> = {
     set: Dispatch<SetStateAction<T>>
 }
 
-function Title(prop: Property<string>) {
+function TextField(prop: {label: string, property: Property<string>})
+{
     return (
         <>
-            <label htmlFor="title">Title </label>
+            <label htmlFor={prop.label.trim()}>{prop.label}</label>
             <input
                 type="text"
-                id="title"
-                name="title"
-                value={prop.get()}
-                onChange={(e) => prop.set(e.target.value)}
-            />
-        </>
-    )
-}
-
-function Publisher(prop: Property<string>) {
-    return (
-        <>
-            <label htmlFor="publisher">Publisher </label>
-            <input
-                type="text"
-                id="publisher"
-                name="publisher"
-                value={prop.get()}
-                onChange={(e) => prop.set(e.target.value)}
+                id={prop.label.trim()}
+                name={prop.label.trim()}
+                value={prop.property.get()}
+                onChange={(e) => prop.property.set(e.target.value)}
             />
         </>
     )
