@@ -94,7 +94,7 @@ function ReleaseYear(prop: Property<number>) {
 
 function Players(prop: LabelledProperty<number>) {
     return (
-        <Field label={prop.label} child={(id) =>
+        <Field label={`${prop.label} Players `} child={(id) =>
             <input
                 type="number"
                 id={id}
@@ -107,7 +107,7 @@ function Players(prop: LabelledProperty<number>) {
 
 function Description(prop: Property<string>) {
     return (
-        <Field label="Description " child={(id) => 
+        <Field label="Description " child={(id) =>
             <textarea
                 id={id}
                 value={prop.get}
@@ -117,15 +117,19 @@ function Description(prop: Property<string>) {
     )
 }
 
-function Image(prop: Property<File | null>)
-{
+function Image(prop: Property<File | null>) {
     return (
         <Field label="Image " child={(id) =>
-            <input
-                type="file"
-                id={id}
-                onChange={prop.set}
-            />}
+            <span>
+                <input
+                    type="file"
+                    id={id}
+                    onChange={prop.set}
+                    accept="image/*"
+                />
+                <img src={prop.get ? URL.createObjectURL(prop.get) : undefined} width={150} height={100} />
+            </span>
+        }
         />
     )
 }
