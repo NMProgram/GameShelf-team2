@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router"
 import Game from "./Games/GamePage.tsx"
 import GameListing from "./Games/GameListing.tsx"
+import GameForm from "./Games/GameForm.tsx"
 
 function App() {
 	return (
@@ -8,6 +9,7 @@ function App() {
 			<Route path="/">
 				<Route path="games" element={<GameListing />}/>
 				<Route path="games/:name" element={<Game/>}/>
+				<Route path="games/new" element={<GameForm/>}/>
 			</Route>
 		</Routes>
 	)
