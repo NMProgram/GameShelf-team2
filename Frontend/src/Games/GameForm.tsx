@@ -64,6 +64,9 @@ function Publisher(prop: Property<string>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
+                minLength={3}
+                maxLength={256}
+                required
             />}
         />
     )
