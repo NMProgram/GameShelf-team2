@@ -17,16 +17,16 @@ export default function GameForm() {
     const [maxPlayers, setMaxPlayers] = useState<number>(0);
     const [description, setDescription] = useState<string | null>(null);
     const [image, setImage] = useState<File | null>(null);
-    const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
+    const [genreNames, setGenreNames] = useState<string[]>([]);
 
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
     function handleCheckbox(e: React.ChangeEvent<HTMLInputElement>) {
         if (e.target.checked) {
-            setSelectedGenres([...selectedGenres, e.target.value])
+            setGenreNames([...genreNames, e.target.value])
         }
         else {
-            setSelectedGenres(selectedGenres.filter(name => name !== e.target.value))
+            setGenreNames(genreNames.filter(name => name !== e.target.value))
         }
     }
 
