@@ -1,42 +1,116 @@
-import { useState } from "react"
-import type { ChangeEventHandler, HTMLInputTypeAttribute } from "react";
+import React, { useState, type SetStateAction } from "react"
+import { useId } from "react";
 
 export default function GameForm() {
-    const [title, setTitle] = useState<string>("");
-    const [publisher, setPublisher] = useState<string>("");
+    const [title, setTitle] = useState<string | null>(null);
+    const [publisher, setPublisher] = useState<string | null>(null);
     const [releaseYear, setReleaseYear] = useState<number>(0);
     const [minPlayers, setMinPlayers] = useState<number>(0);
     const [maxPlayers, setMaxPlayers] = useState<number>(0);
     const [description, setDescription] = useState<string | null>(null);
 
+    function toNumber(setter: React.Dispatch<SetStateAction<number>>) {
+        return toText(e => setter(Number(e)));
+    }
+
+    function toText(setter: React.Dispatch<SetStateAction<string | null>>) {
+        return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setter(e.target.value);
+    }
+
     return (
         <form className="addGame">
             <fieldset>
                 <legend className="header">Add Game</legend>
-                <Field type="text" label="Title " get={() => title} set={(e) => setTitle(e.target.value)} />
-                <Field type="text" label="Publisher " get={() => publisher} set={(e) => setPublisher(e.target.value)} />
-                <Field type="range" label="Release Year " get={() => releaseYear} set={(e) => setReleaseYear(Number(e.target.value))} />
-                <Field type="number" label="Minimum Players " get={() => minPlayers} set={(e) => setMinPlayers(Number(e.target.value))} />
-                <Field type="number" label="Maximum Players " get={() => maxPlayers} set={(e) => setMaxPlayers(Number(e.target.value))} />
-                <Field type="text" label="Description " get={() => description ?? ""} set={(e) => setDescription(e.target.value)} />
+                <Title get={title ?? ""} set={toText(setTitle)} />
+                <Publisher get={publisher ?? ""} set={toText(setPublisher)} />
+                <ReleaseYear get={releaseYear} set={toNumber(setReleaseYear)} />
+                <Players label="Min" get={minPlayers} set={toNumber(setMinPlayers)} />
+                <Players label="Max" get={maxPlayers} set={toNumber(setMaxPlayers)} />
+                <Description get={description ?? ""} set={toText(setDescription)} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
     )
 }
 
-function Field<T>(prop: {label: string, get: () => T, set: ChangeEventHandler<HTMLInputElement>, type: HTMLInputTypeAttribute})
-{
+type Property<T> = {
+    get: T;
+    set: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>
+}
+
+type LabelledProperty<T> = { label: string } & Property<T>
+
+function Field(prop: { label: string, child: (id: string) => React.ReactNode, cls?: string }) {
+    const id = useId()
     return (
-        <>
-            <label htmlFor={prop.label.trim()}>{prop.label}</label>
+        <p className={prop.cls ?? id}>
+            <label htmlFor={id}>{prop.label}</label>
+            {prop.child(id)}
+        </p>
+    )
+}
+
+
+function Title(prop: Property<string>) {
+    return (
+        <Field label="Title " child={(id) =>
             <input
-                type={prop.type}
-                id={prop.label.trim()}
-                name={prop.label.trim()}
-                value={`${prop.get()}`}
+                type="text"
+                id={id}
+                value={prop.get}
                 onChange={prop.set}
-            />
-        </>
+            />}
+        />
+    )
+}
+
+function Publisher(prop: Property<string>) {
+    return (
+        <Field label="Publisher " child={(id) =>
+            <input
+                type="text"
+                id={id}
+                value={prop.get}
+                onChange={prop.set}
+            />}
+        />
+    )
+}
+
+function ReleaseYear(prop: Property<number>) {
+    return (
+        <Field label="Release Year " child={(id) =>
+            <input
+                type="range"
+                id={id}
+                value={prop.get}
+                onChange={prop.set}
+            />}
+        />
+    )
+}
+
+function Players(prop: LabelledProperty<number>) {
+    return (
+        <Field label={prop.label} child={(id) =>
+            <input
+                type="number"
+                id={id}
+                value={prop.get}
+                onChange={prop.set}
+            />}
+        />
+    )
+}
+
+function Description(prop: Property<string>) {
+    return (
+        <Field label="Description " child={(id) => 
+            <textarea
+                id={id}
+                value={prop.get}
+                onChange={prop.set}
+            />}
+        />
     )
 }
