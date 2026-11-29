@@ -1,7 +1,7 @@
 import type { Game } from "../Types/Game"
 import styles from "./GameListing.module.css"
 import * as GameAPI from "../API/games"
-import useFetch from "../Hooks/useFetch"
+import useLoad from "../Hooks/useLoad"
 import { useNavigate } from "react-router";
 
 function SVG()
@@ -41,10 +41,10 @@ function GameBox(game: Game) {
 
 export default function GameListing() {
     const {
-        data: games,
+        value: games,
         error,
         loading
-    } = useFetch(GameAPI.getAll, [])
+    } = useLoad(GameAPI.getAll, [])
 
 
     if (loading) {
