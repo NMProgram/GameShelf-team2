@@ -1,5 +1,5 @@
 import { useState } from "react"
-import type { Dispatch, SetStateAction } from "react";
+import type { ChangeEventHandler, HTMLInputTypeAttribute } from "react";
 
 export default function GameForm() {
     const [title, setTitle] = useState<string>("");
@@ -10,47 +10,26 @@ export default function GameForm() {
         <form className="addGame">
             <fieldset>
                 <legend className="header">Add Game</legend>
-                <TextField label="Title " property={{get: () => title, set: setTitle}} />
-                <TextField label="Publisher " property={{get: () => publisher, set: setPublisher}} />
-                <ReleaseYear get={() => releaseYear} set={setReleaseYear}/>
+                <Field type="text" label="Title " get={() => title} set={(e) => setTitle(e.target.value)} />
+                <Field type="text" label="Publisher " get={() => publisher} set={(e) => setPublisher(e.target.value)} />
+                <Field type="range" label="Release Year " get={() => releaseYear} set={(e) => setReleaseYear(Number(e.target.value))} />
             </fieldset>
             <button type='submit' className="submit">Submit</button>
         </form>
     )
 }
 
-type Property<T> = {
-    get: () => T;
-    set: Dispatch<SetStateAction<T>>
-}
-
-function TextField(prop: {label: string, property: Property<string>})
+function Field<T>(prop: {label: string, get: () => T, set: ChangeEventHandler<HTMLInputElement>, type: HTMLInputTypeAttribute})
 {
     return (
         <>
             <label htmlFor={prop.label.trim()}>{prop.label}</label>
             <input
-                type="text"
+                type={prop.type}
                 id={prop.label.trim()}
                 name={prop.label.trim()}
-                value={prop.property.get()}
-                onChange={(e) => prop.property.set(e.target.value)}
-            />
-        </>
-    )
-}
-
-function ReleaseYear(prop: Property<number>)
-{
-    return (
-        <>
-            <label htmlFor={'releaseYear'}>{"Release Year "}</label>
-            <input
-                type="range"
-                id="releaseYear"
-                name="release year"
-                value={prop.get()}
-                onChange={(e) => prop.set(Number(e.target.value))}
+                value={`${prop.get()}`}
+                onChange={prop.set}
             />
         </>
     )
