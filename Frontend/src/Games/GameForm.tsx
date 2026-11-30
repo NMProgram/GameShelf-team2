@@ -1,53 +1,73 @@
 import type { Genre } from "../Types/Genre";
-import type { Property, LabelledProperty } from "../Wrappers/Field"
+import type { GameRequest } from "../API/games";
+import type { Property } from "../Wrappers/Field"
 
-import { useState } from "react"
+import React, { useState } from "react"
+import { useNavigate } from "react-router"
 import useLoad from "../Hooks/useLoad";
 
 import Field from "../Wrappers/Field"
 
 import * as genreAPI from "../API/genres";
-
-import { handleNumber, handleText, handleFile, handleCheckbox } from "../Utils/stateUtils"
+import * as gameAPI from "../API/games"
 
 export default function GameForm() {
-    const [title, setTitle] = useState<string | null>(null);
-    const [publisher, setPublisher] = useState<string | null>(null);
-    const [releaseYear, setReleaseYear] = useState<number>(0);
-    const [minPlayers, setMinPlayers] = useState<number>(0);
-    const [maxPlayers, setMaxPlayers] = useState<number>(0);
-    const [description, setDescription] = useState<string | null>(null);
-    const [image, setImage] = useState<File | null>(null);
-    const [genreNames, setGenreNames] = useState<string[]>([]);
-
-    const [rangeErr, setRangeErr] = useState<string | null>(null);
-
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>)
-    {
-        event.preventDefault();
-        if (minPlayers > maxPlayers) {
-            setRangeErr("Minimum player count cannot be greater than the maximum.");
-            return;
+    const toURL = useNavigate();
+
+    const [game, setGame] = useState<GameRequest>({ 
+        name: "", 
+        publisher: "", 
+        releaseYear: 1900, 
+        minPlayers: 1, 
+        maxPlayers: 2, 
+        description: null, 
+        genres: [] 
+    });
+    const [postError, setPostError] = useState<string | null>(null);
+
+    const handleName = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, name: e.target.value });
+    const handlePublisher = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, publisher: e.target.value });
+    const handleReleaseYear = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, releaseYear: Number(e.target.value) });
+    const handleMinPlayers = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, minPlayers: Number(e.target.value) });
+    const handleMaxPlayers = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, maxPlayers: Number(e.target.value) });
+    const handleDescription = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, description: e.target.value });
+
+    function handleGenres(event: React.ChangeEvent<HTMLInputElement>) {
+        if (event.target.checked) {
+            setGame({ ...game, genres: [...game.genres, event.target.value] })
         }
-        setRangeErr(null);
+        else {
+            setGame({ ...game, genres: game.genres.filter(name => name !== event.target.value) })
+        }
     }
+
+    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (game.minPlayers > game.maxPlayers) {
+            setPostError(`Minimum player count cannot be greater than the maximum.`);
+        }
+        else {
+            gameAPI.addGame(game)
+                .then(name => toURL(`/games/view/${name}`))
+                .catch(reason => setPostError(reason instanceof Error ? reason.message : "Failed to add game."))
+        }
+    };
 
     return (
         <form className="addGame" onSubmit={handleSubmit}>
             <fieldset>
                 <legend className="header">Add Game</legend>
-                <Title get={title ?? ""} set={handleText(setTitle)} />
-                <Publisher get={publisher ?? ""} set={handleText(setPublisher)} />
-                <ReleaseYear get={releaseYear} set={handleNumber(setReleaseYear)} />
-                <Players label="Min" get={minPlayers} set={handleNumber(setMinPlayers)} />
-                <Players label="Max" get={maxPlayers} set={handleNumber(setMaxPlayers)} />
-                <Description get={description ?? ""} set={handleText(setDescription)} />
-                <Image get={image} set={handleFile(setImage)} />
-                <Genres get={(genres ?? []).map(g => g.name)} set={handleCheckbox(genreNames, setGenreNames)} />
+                <Title get={game.name} set={handleName} />
+                <Publisher get={game.publisher} set={handlePublisher} />
+                <ReleaseYear get={game.releaseYear} set={handleReleaseYear} />
+                <Players label="Min" get={game.minPlayers} set={handleMinPlayers} />
+                <Players label="Max" get={game.maxPlayers} set={handleMaxPlayers} />
+                <Description get={game.description ?? ""} set={handleDescription} />
+                <Genres get={(genres ?? []).map(g => g.name)} set={handleGenres} />
             </fieldset>
-            {rangeErr && <p className="error">Error: {rangeErr}</p>}
+            {postError && <p className="error">Error: {postError}</p>}
             <button type='submit' className="submit">Submit</button>
         </form>
     )
@@ -103,7 +123,7 @@ function ReleaseYear(prop: Property<number>) {
     )
 }
 
-function Players(prop: LabelledProperty<number>) {
+function Players(prop: { label: string, min?: number } & Property<number>) {
     return (
         <Field label={`${prop.label} Players `} after={(id) =>
             <input
@@ -111,7 +131,7 @@ function Players(prop: LabelledProperty<number>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
-                min={1}
+                min={prop.min ?? 1}
             />}
         />
     )
@@ -126,23 +146,6 @@ function Description(prop: Property<string>) {
                 onChange={prop.set}
                 maxLength={1000}
             />}
-        />
-    )
-}
-
-function Image(prop: Property<File | null>) {
-    return (
-        <Field label="Image " after={(id) =>
-            <span>
-                <input
-                    type="file"
-                    id={id}
-                    onChange={prop.set}
-                    accept="image/*"
-                />
-                <img src={prop.get ? URL.createObjectURL(prop.get) : undefined} width={150} height={100} />
-            </span>
-        }
         />
     )
 }
