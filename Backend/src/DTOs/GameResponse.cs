@@ -9,5 +9,4 @@ public record GameResponse
     public int MinPlayers { get; init; }
     public int MaxPlayers { get; init; }
     public string? Description { get; init; }
-    public string? ImageURL { get; init; }
 }

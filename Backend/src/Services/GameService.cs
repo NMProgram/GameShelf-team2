@@ -40,7 +40,7 @@ public class GameService : IGameService
 
     public async Task<GameResponse> AddGame(GameRequest req)
     {
-        ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.ID));
+        ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.Name));
         Game game = FromRequest(req, genres);
 
         _games.Add(game);

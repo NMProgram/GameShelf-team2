@@ -21,7 +21,7 @@ public record GameRequest : IValidatableObject
     public int ReleaseYear { get; init; }
 
     [MinLength(1, ErrorMessage = "At least one Genre must be provided.")]
-    public ICollection<Guid> Genres { get; init; } = [];
+    public ICollection<string> Genres { get; init; } = [];
 
     [AtLeast(1)]
     [DisplayName("Minimum player count")]
@@ -33,8 +33,6 @@ public record GameRequest : IValidatableObject
 
     [MaxLength(1000)]
     public string? Description { get; init; }
-
-    public string? ImageURL { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext _)
     {
