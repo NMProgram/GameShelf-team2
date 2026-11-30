@@ -1,4 +1,4 @@
-import type { Game } from "../Types/Game"
+import { getImgUrl, type Game } from "../Types/Game"
 import styles from "./GameListing.module.css"
 import * as GameAPI from "../API/games"
 import useLoad from "../Hooks/useLoad"
@@ -22,11 +22,11 @@ function SVG()
 function GameBox(game: Game) {
     const navigate = useNavigate()
     return (
-        <button onClick={() => navigate(`/games/${game.name}`)} className={styles.gameButton}>
+        <button onClick={() => navigate(`/games/view/${game.name}`)} className={styles.gameButton}>
             <div className={styles.gameBox}>
                 <h2>{game.name}</h2>
                 <figure>
-                    <img src={game.imageUrl ?? undefined} alt={game.name} />
+                    <img src={getImgUrl(game)} alt={game.name} />
                 </figure>
                 <aside>
                     <span className={styles.players}>{<SVG />}{game.minPlayers}-{game.maxPlayers}</span>
@@ -59,15 +59,15 @@ export default function GameListing() {
         <div className={styles.gamesContainer}>
             {games.map(g => (
                 <GameBox
-                key={g.name}
-                name={g.name}
-                publisher={g.publisher}
-                releaseYear={g.releaseYear}
-                genres={g.genres}
-                minPlayers={g.minPlayers}
-                maxPlayers={g.maxPlayers}
-                description={g.description}
-                imageUrl={g.imageUrl}/>
+                    key={g.name}
+                    name={g.name}
+                    publisher={g.publisher}
+                    releaseYear={g.releaseYear}
+                    genres={g.genres}
+                    minPlayers={g.minPlayers}
+                    maxPlayers={g.maxPlayers}
+                    description={g.description}
+                />
             ))}
         </div>
     )

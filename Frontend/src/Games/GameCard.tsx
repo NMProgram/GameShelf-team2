@@ -1,4 +1,4 @@
-import type { Game } from "../Types/Game";
+import { getImgUrl, type Game } from "../Types/Game";
 import styles from "./Game.module.css"
 
 type Info = {label: string, text: string }
@@ -22,7 +22,7 @@ export default function GameCard(game: Game)
             </header>
             <div className={styles.gameCard}>
                 <figure>
-                    <img src={game.imageUrl ?? undefined} alt={`Image of ${game.name}`}/>
+                    <img src={getImgUrl(game)} alt={`Image of ${game.name}`}/>
                 </figure>
                 <div className={styles.gameInfo}>
                     <InfoLabel label="Publisher" text={game.publisher}/>
