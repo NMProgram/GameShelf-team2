@@ -12,7 +12,7 @@ import * as genreAPI from "../API/genres";
 import * as gameAPI from "../API/games"
 
 export default function GameForm() {
-    const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
+    const { value: genres, error } = useLoad<Genre[]>(genreAPI.getAll)
 
     const toURL = useNavigate();
 
@@ -27,14 +27,16 @@ export default function GameForm() {
     });
     const [postError, setPostError] = useState<string | null>(null);
 
-    const handleName = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, name: e.target.value });
-    const handlePublisher = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, publisher: e.target.value });
-    const handleReleaseYear = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, releaseYear: Number(e.target.value) });
-    const handleMinPlayers = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, minPlayers: Number(e.target.value) });
-    const handleMaxPlayers = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, maxPlayers: Number(e.target.value) });
-    const handleDescription = (e: React.ChangeEvent<HTMLInputElement>) => setGame({ ...game, description: e.target.value });
+    type InputEvent = React.ChangeEvent<HTMLInputElement>;
 
-    function handleGenres(event: React.ChangeEvent<HTMLInputElement>) {
+    const handleName = (e: InputEvent) => setGame({ ...game, name: e.target.value });
+    const handlePublisher = (e: InputEvent) => setGame({ ...game, publisher: e.target.value });
+    const handleReleaseYear = (e: InputEvent) => setGame({ ...game, releaseYear: Number(e.target.value) });
+    const handleMinPlayers = (e: InputEvent) => setGame({ ...game, minPlayers: Number(e.target.value) });
+    const handleMaxPlayers = (e: InputEvent) => setGame({ ...game, maxPlayers: Number(e.target.value) });
+    const handleDescription = (e: InputEvent) => setGame({ ...game, description: e.target.value });
+
+    function handleGenres(event: InputEvent) {
         if (event.target.checked) {
             setGame({ ...game, genres: [...game.genres, event.target.value] })
         }
@@ -65,7 +67,7 @@ export default function GameForm() {
                 <Players label="Min" get={game.minPlayers} set={handleMinPlayers} />
                 <Players label="Max" get={game.maxPlayers} set={handleMaxPlayers} />
                 <Description get={game.description ?? ""} set={handleDescription} />
-                <Genres get={(genres ?? []).map(g => g.name)} set={handleGenres} />
+                <Genres get={(genres ?? []).map(g => g.name)} set={handleGenres} error={error} />
             </fieldset>
             {postError && <p className="error">Error: {postError}</p>}
             <button type='submit' className="submit">Submit</button>
@@ -150,7 +152,7 @@ function Description(prop: Property<string>) {
     )
 }
 
-function Genres(prop: Property<string[]>) {
+function Genres(prop: {error: string | null} & Property<string[]>) {
     return (
         <fieldset>
             <legend>Genres</legend>
@@ -162,6 +164,7 @@ function Genres(prop: Property<string[]>) {
                     onChange={prop.set}
                 />}
             />)}
+            {prop.error}
         </fieldset>
     )
 }
