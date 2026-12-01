@@ -58,7 +58,7 @@ export async function getByName(name: string): Promise<Game | null>
         throw await toError(response);
     }
     const raw: GameResponse | null = await response.json();
-    return raw === null ? null : toGame(raw)
+    return raw && toGame(raw)
 }
 
 export async function addGame(game: GameRequest): Promise<string>
