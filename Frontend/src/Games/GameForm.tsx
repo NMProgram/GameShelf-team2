@@ -2,7 +2,7 @@ import type { Genre } from "../Types/Genre";
 import type { GameRequest } from "../API/games";
 import type { Property } from "../Wrappers/Field"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import { useNavigate } from "react-router"
 import useLoad from "../Hooks/useLoad";
 
@@ -115,21 +115,23 @@ function Publisher(prop: Property<string>) {
     )
 }
 
-function ReleaseYear(prop: Property<number>) {
+function ReleaseYear(prop: {get: number, set: React.ChangeEventHandler}) {
+    function range(min: number, max: number)
+    {
+        const arr: number[] = [];
+        for (let i = min; i <= max; i++)
+        {
+            arr.push(i);
+        }
+        return arr;
+    }
+
     return (
         <Field label="Release Year " after={(id) =>
-            <span>
-                <input
-                    type="range"
-                    id={id}
-                    value={prop.get}
-                    onChange={prop.set}
-                    min={1900}
-                    max={new Date().getFullYear()}
-                />
-                <output>{prop.get}</output>
-            </span>}
-        />
+            <select id={id} onChange={prop.set} value={prop.get}>
+                {range(1900, new Date().getFullYear()).map(year => <option key={year} value={year}>{year}</option>)}
+            </select>
+        }/>
     )
 }
 
