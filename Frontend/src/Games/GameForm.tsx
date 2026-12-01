@@ -16,14 +16,14 @@ export default function GameForm() {
 
     const toURL = useNavigate();
 
-    const [game, setGame] = useState<GameRequest>({ 
-        name: "", 
-        publisher: "", 
-        releaseYear: 1900, 
-        minPlayers: 1, 
-        maxPlayers: 2, 
-        description: null, 
-        genres: [] 
+    const [game, setGame] = useState<GameRequest>({
+        name: "",
+        publisher: "",
+        releaseYear: 1900,
+        minPlayers: 1,
+        maxPlayers: 2,
+        description: null,
+        genres: []
     });
     const [postError, setPostError] = useState<string | null>(null);
 
@@ -45,16 +45,24 @@ export default function GameForm() {
         }
     }
 
+    function getPostError(game: GameRequest) {
+        if (game.minPlayers > game.maxPlayers) {
+            return `Minimum player count cannot be greater than the maximum.`;
+        }
+        if (game.genres.length === 0) {
+            return 'At least one genre should be selected.'
+        }
+        return null;
+    }
+
+    const post = (game: GameRequest) => gameAPI.addGame(game)
+        .then(name => toURL(`/games/view/${name}`))
+        .catch(reason => setPostError(reason instanceof Error ? reason.message : "Failed to add game."));
+
     function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (game.minPlayers > game.maxPlayers) {
-            setPostError(`Minimum player count cannot be greater than the maximum.`);
-        }
-        else {
-            gameAPI.addGame(game)
-                .then(name => toURL(`/games/view/${name}`))
-                .catch(reason => setPostError(reason instanceof Error ? reason.message : "Failed to add game."))
-        }
+        const err = getPostError(game);
+        err ? setPostError(err) : post(game);
     };
 
     return (
@@ -64,8 +72,8 @@ export default function GameForm() {
                 <Title get={game.name} set={handleName} />
                 <Publisher get={game.publisher} set={handlePublisher} />
                 <ReleaseYear get={game.releaseYear} set={handleReleaseYear} />
-                <Players label="Min" get={game.minPlayers} set={handleMinPlayers} />
-                <Players label="Max" get={game.maxPlayers} set={handleMaxPlayers} />
+                <Players label="Min" get={game.minPlayers} set={handleMinPlayers} min={1} />
+                <Players label="Max" get={game.maxPlayers} set={handleMaxPlayers} min={2} />
                 <Description get={game.description ?? ""} set={handleDescription} />
                 <Genres get={(genres ?? []).map(g => g.name)} set={handleGenres} error={error} />
             </fieldset>
@@ -125,7 +133,7 @@ function ReleaseYear(prop: Property<number>) {
     )
 }
 
-function Players(prop: { label: string, min?: number } & Property<number>) {
+function Players(prop: { label: string, min: number } & Property<number>) {
     return (
         <Field label={`${prop.label} Players `} after={(id) =>
             <input
@@ -133,7 +141,7 @@ function Players(prop: { label: string, min?: number } & Property<number>) {
                 id={id}
                 value={prop.get}
                 onChange={prop.set}
-                min={prop.min ?? 1}
+                min={prop.min}
             />}
         />
     )
@@ -152,7 +160,7 @@ function Description(prop: Property<string>) {
     )
 }
 
-function Genres(prop: {error: string | null} & Property<string[]>) {
+function Genres(prop: { error: string | null } & Property<string[]>) {
     return (
         <fieldset>
             <legend>Genres</legend>
