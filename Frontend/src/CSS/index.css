@@ -1,0 +1,4 @@
+:root {
+    --box-gradient: linear-gradient(45deg, darkcyan, lime);
+    --border: 0.2rem solid black;
+}

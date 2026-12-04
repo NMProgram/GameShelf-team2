@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router"
 import Game from "./Games/GamePage.tsx"
 import GameListing from "./Games/GameListing.tsx"
 import GameForm from "./Games/GameForm.tsx"
+import "./CSS/index.css"
 
 function App() {
 	return (
