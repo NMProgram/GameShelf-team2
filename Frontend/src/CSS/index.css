@@ -1,4 +1,17 @@
 :root {
     --box-gradient: linear-gradient(45deg, darkcyan, lime);
     --border: 0.2rem solid black;
+    --box-bg-gradient: linear-gradient(darkgrey, grey);
+}
+
+legend {
+    font-size: large;
+    border: 0.1rem solid black;
+    border-radius: 1rem;
+    background-image: var(--box-gradient);
+    text-align: center;
+    color: white;
+    width: 100%;
+    min-width: min-content;
+    padding: 0;
 }
