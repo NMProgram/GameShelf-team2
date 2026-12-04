@@ -21,6 +21,7 @@ div.field input {
 div.field input, textarea {
     border-color: lime;
     padding: 0.2rem;
+    width: 14rem;
 }
 
 div.field textarea {

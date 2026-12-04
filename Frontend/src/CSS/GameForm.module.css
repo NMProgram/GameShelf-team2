@@ -1,13 +1,13 @@
 form.addGame {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: space-between;
     border: 0.1rem solid black;
     background-image: var(--box-bg-gradient);
-    width: 25%;
+    width: 35%;
     min-width: min-content;
-    margin: auto;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 form.addGame > fieldset {
