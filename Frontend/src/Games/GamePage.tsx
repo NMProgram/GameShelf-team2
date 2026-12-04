@@ -32,6 +32,5 @@ export default function GamePage()
         minPlayers={game.minPlayers}
         maxPlayers={game.maxPlayers}
         description={game.description}
-        imageUrl={game.imageUrl}
     />
 }
