@@ -20,6 +20,7 @@ div.field input {
 
 div.field input, textarea {
     border-color: lime;
+    padding: 0.2rem;
 }
 
 div.field textarea {
