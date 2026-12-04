@@ -40,7 +40,8 @@ public class GameService : IGameService
 
     public async Task<GameResponse> AddGame(GameRequest req)
     {
-        if (await FindByName(req.Name) is not null)
+        Game? result = await _games.FirstAsync(Find(req.Name));
+        if (result is not null)
         {
             throw new BadRequestException($"Game `{req.Name}` already exists.");
         }
