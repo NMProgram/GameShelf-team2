@@ -1,9 +1,11 @@
 form.addGame {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     border: 0.1rem solid black;
     background-image: linear-gradient(darkgrey, grey);
-    width: 50%;
+    width: 25%;
     min-width: min-content;
     margin: auto;
 }
@@ -17,7 +19,7 @@ form.addGame > fieldset {
 }
 
 form.addGame > fieldset > legend.header {
-    background-image: linear-gradient(45deg, darkcyan, lime);
+    background-image: var(--box-gradient);
     text-align: center;
     font-size: x-large;
     color: white;
