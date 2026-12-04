@@ -14,8 +14,17 @@ div.field label {
     text-align: center;
 }
 
+div.field input {
+    border-radius: 1rem;
+}
+
 div.field input, textarea {
     border-color: lime;
+}
+
+div.field textarea {
+    resize: none;
+    margin-right: 1rem;
 }
 
 div.field input:focus, textarea:focus {
