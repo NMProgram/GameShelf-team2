@@ -1,0 +1,15 @@
+div.field {
+    display: flex;
+    min-width: min-content;
+    background-color: black;
+    color: white;
+    padding: 0.5rem;
+    border: 0.1rem solid white;
+    border-radius: 2rem;
+    margin: 0.5rem;
+}
+
+div.field label {
+    width: 120px;
+    text-align: center;
+}
