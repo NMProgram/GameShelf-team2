@@ -9,8 +9,8 @@ import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import Multiselect from "../FormComponents/Multiselect";
 import SubmitButton from "../FormComponents/SubmitButton";
-import FieldSet from "../FormComponents/FieldSet";
 import Option from "../FormComponents/Option";
+import GameHeader from "./GameHeader";
 
 import * as genreAPI from "../API/genres";
 import * as gameAPI from "../API/games"
@@ -137,7 +137,8 @@ export default function GameForm() {
 
     return (
         <form className={styles.addGame} onSubmit={handleSubmit}>
-            <FieldSet legend="Add Game" style={styles.header}>
+            <fieldset>
+                <GameHeader legend="Add Game"/>
                 <Field label="Title: ">{titleInput}</Field>
                 <Field label="Publisher: ">{publisherInput}</Field>
                 <Field label="Release Year: ">{releaseYearSelect}</Field>
@@ -145,7 +146,7 @@ export default function GameForm() {
                 <Field label="Max. Players: ">{maxPlayersInput}</Field>
                 <Field label="Description: ">{descriptionInput}</Field>
                 <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
-            </FieldSet>
+            </fieldset>
             <ErrorMessage value={runtimeError} />
             <SubmitButton />
         </form>

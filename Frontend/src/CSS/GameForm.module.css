@@ -4,7 +4,7 @@ form.addGame {
     align-items: center;
     justify-content: space-between;
     border: 0.1rem solid black;
-    background-image: linear-gradient(darkgrey, grey);
+    background-image: var(--box-bg-gradient);
     width: 25%;
     min-width: min-content;
     margin: auto;
@@ -16,15 +16,4 @@ form.addGame > fieldset {
     margin-right: 0;
     margin-bottom: 1rem;
     border: none;
-}
-
-form.addGame > fieldset > legend.header {
-    background-image: var(--box-gradient);
-    text-align: center;
-    font-size: x-large;
-    color: white;
-    border-bottom: 0.1rem solid black;
-    width: 100%;
-    min-width: min-content;
-    padding: 0;
 }
