@@ -15,7 +15,7 @@ import Option from "../FormComponents/Option";
 import * as genreAPI from "../API/genres";
 import * as gameAPI from "../API/games"
 
-import { range } from "./ArrayUtils";
+import { range } from "../Utilities/ArrayUtils";
 import styles from "../CSS/GameForm.module.css"
 
 export default function GameForm() {
