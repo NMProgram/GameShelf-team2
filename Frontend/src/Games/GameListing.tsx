@@ -1,5 +1,5 @@
 import { getImgUrl, type Game } from "../Types/Game"
-import styles from "./GameListing.module.css"
+import styles from "../CSS/GameListing.module.css"
 import * as GameAPI from "../API/games"
 import useLoad from "../Hooks/useLoad"
 import { useNavigate } from "react-router";

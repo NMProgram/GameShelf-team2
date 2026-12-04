@@ -1,5 +1,5 @@
 import { getImgUrl, type Game } from "../Types/Game";
-import styles from "./Game.module.css"
+import styles from "../CSS/Game.module.css"
 
 type Info = {label: string, text: string }
 

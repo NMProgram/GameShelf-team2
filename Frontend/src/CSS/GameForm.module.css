@@ -1,0 +1,28 @@
+form.addGame {
+    display: flex;
+    flex-direction: column;
+    border: 0.1rem solid black;
+    background-image: linear-gradient(darkgrey, grey);
+    width: 50%;
+    min-width: min-content;
+    margin: auto;
+}
+
+form.addGame > fieldset {
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 1rem;
+    border: none;
+}
+
+form.addGame > fieldset > legend.header {
+    background-image: linear-gradient(45deg, darkcyan, lime);
+    text-align: center;
+    font-size: x-large;
+    color: white;
+    border-bottom: 0.1rem solid black;
+    width: 100%;
+    min-width: min-content;
+    padding: 0;
+}
