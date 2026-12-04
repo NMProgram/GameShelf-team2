@@ -10,7 +10,16 @@ type GameResponse = {
     minPlayers: number,
     maxPlayers: number,
     description: string,
-    imageURL: string | null
+}
+
+export type GameRequest = {
+    name: string,
+    publisher: string,
+    releaseYear: number,
+    genres: string[]
+    minPlayers: number,
+    maxPlayers: number,
+    description: string | null
 }
 
 type GenreResponse = {
@@ -27,7 +36,6 @@ function toGame(response: GameResponse): Game
         minPlayers: response.minPlayers,
         maxPlayers: response.maxPlayers,
         description: response.description,
-        imageUrl: response.imageURL
     }
 }
 
@@ -50,5 +58,19 @@ export async function getByName(name: string): Promise<Game | null>
         throw await toError(response);
     }
     const raw: GameResponse | null = await response.json();
-    return raw === null ? null : toGame(raw)
+    return raw && toGame(raw)
+}
+
+export async function addGame(game: GameRequest): Promise<string>
+{
+    const response = await fetch(`${baseUrl}/api/games`, {
+        "method": "POST", 
+        headers: { "Content-Type": "application/json"}, 
+        "body": JSON.stringify(game)
+    });
+    if (!response.ok)
+    {
+        throw await toError(response)
+    }
+    return await response.text();
 }

@@ -36,7 +36,7 @@ static class Program
             throw new InvalidOperationException("Connection string was not found.");
 
         builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
-        builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:5173")));
+        builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:5173").WithHeaders("Content-Type")));
         HandleServices(builder);
 
         return builder.Build();
@@ -45,6 +45,7 @@ static class Program
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
     .AddScoped<IGameService, GameService>()
+    .AddScoped<IGenreService, GenreService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
 }

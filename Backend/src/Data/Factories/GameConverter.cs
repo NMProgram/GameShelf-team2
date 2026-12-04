@@ -15,7 +15,6 @@ public static class GameConverter
         MinPlayers = game.MinPlayers,
         MaxPlayers = game.MaxPlayers,
         Description = game.Description,
-        ImageURL = game.ImageURL
     };
 
     public static Game FromRequest(GameRequest req, ICollection<Genre> genres) => new Game
@@ -26,7 +25,6 @@ public static class GameConverter
         MinPlayers = req.MinPlayers,
         MaxPlayers = req.MaxPlayers,
         Description = req.Description,
-        ImageURL = req.ImageURL,
         Genres = genres
     };
 }

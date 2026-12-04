@@ -35,7 +35,6 @@ public static class SeedData
             MinPlayers = 1,
             MaxPlayers = 2,
             Description = "Lectus in quam fringilla rhoncus mauris enim leo rhoncus sed vestibulum sit amet cursus.",
-            ImageURL = "https://picsum.photos/1920/1080"
         };
 
         GameGenre[] combinations = [

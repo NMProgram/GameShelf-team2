@@ -1,5 +1,5 @@
 import type { Game } from "../Types/Game";
-import useFetch from "../Hooks/useFetch";
+import useLoad from "../Hooks/useLoad";
 import * as gamesAPI from "../API/games"
 import { useParams } from "react-router";
 import GameCard from "./GameCard";
@@ -8,10 +8,10 @@ export default function GamePage()
 {
     const { name } = useParams<string>();
     const { 
-        data: game, 
+        value: game, 
         error: error, 
         loading: loading 
-    } = useFetch<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
+    } = useLoad<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
     
     if (loading)
     {
@@ -32,6 +32,5 @@ export default function GamePage()
         minPlayers={game.minPlayers}
         maxPlayers={game.maxPlayers}
         description={game.description}
-        imageUrl={game.imageUrl}
     />
 }
