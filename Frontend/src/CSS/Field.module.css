@@ -13,3 +13,16 @@ div.field label {
     width: 120px;
     text-align: center;
 }
+
+div.field input, textarea {
+    border-color: lime;
+}
+
+div.field input:focus, textarea:focus {
+    outline-color: black;
+    outline-offset: 0.1rem;
+}
+
+div.field input:invalid {
+    border-color: red;
+}
