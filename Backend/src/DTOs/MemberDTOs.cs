@@ -1,14 +1,28 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Backend.DTOs;
 
 public record MemberRequest
 {
-    public required string Name {get; init;}
-    public required string Email {get; init;}
-    public required string Password {get; init;}
+    [MinLength(1)]
+    [MaxLength(32)]
+    [Required]
+    public string Name {get; init;} = string.Empty;
+
+    [MinLength(1)]
+    [MaxLength(50)]
+    [Required]
+    public string Email {get; init;} = string.Empty;  
+
+    [MinLength(8)]
+    [MaxLength(50)]
+    [Required]
+    public string Password {get; init;} = string.Empty;
 }
 
 public record MemberResponse
 {
-    public required string Name {get; init;}
-    public required string Email {get; init;}
+    public string Name {get; init;} = string.Empty;
+    public string Email {get; init;} = string.Empty;
 }
+

@@ -8,11 +8,10 @@ import Login from './Login';
 function App() {
 	return (
 		<Routes>
-			<Route path="/" element={<Login />}>
+				<Route path="/" element={<Login />}/>
 				<Route path="/signup" element={<Signup />}/>
 				<Route path="games" element={<GameListing />}/>
 				<Route path="games/:name" element={<Game/>}/>
-			</Route>
 		</Routes>
 	)
 }

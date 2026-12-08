@@ -24,8 +24,8 @@ export function Login() {
             </form>
         </div>
 
-        <h4>Don't have an account yet?</h4>
-        <Link to="/signup">Sign up!</Link>
+        <h4 id="loginInLink">Don't have an account yet? <Link to="/signup"> Sign up!</Link></h4>
+        
         </>
     )
 }

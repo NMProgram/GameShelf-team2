@@ -30,8 +30,10 @@
 
 .borderA input {
     margin-bottom: 15px;
-
     font-size: 15px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px lightgray;
 
 }
 .borderA input[type=submit] {
@@ -57,4 +59,11 @@ body {
 
 * {
     font-family: nunitoFont;
+
+}
+
+#loginInLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
