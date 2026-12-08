@@ -11,7 +11,7 @@ public static class GameConverter
         Name = game.Name,
         Publisher = game.Publisher,
         ReleaseYear = game.ReleaseYear,
-        Genres = game.Genres.Select(genre => new GenreResponse() { Name = genre.Name }).ToArray(),
+        Genres = [.. game.Genres.Select(GenreConverter.ToResponse)],
         MinPlayers = game.MinPlayers,
         MaxPlayers = game.MaxPlayers,
         Description = game.Description,

@@ -1,10 +1,10 @@
+namespace Backend.Repos;
+
 using System.Linq.Expressions;
 
 using Backend.Contexts;
 
 using Microsoft.EntityFrameworkCore;
-
-namespace Backend.Repos;
 
 public class EFCoreRepository<T>(GSContext context) : IRepository<T> where T : class
 {

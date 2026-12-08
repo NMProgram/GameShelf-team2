@@ -1,38 +1,37 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿#nullable disable
 
-#nullable disable
+namespace Backend.Migrations;
 
-namespace Backend.Migrations
+using Microsoft.EntityFrameworkCore.Migrations;
+
+/// <inheritdoc />
+public partial class FixImage : Migration
 {
     /// <inheritdoc />
-    public partial class FixImage : Migration
+    protected override void Up(MigrationBuilder migrationBuilder)
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.DropColumn(
-                name: "Image",
-                table: "Games");
+        migrationBuilder.DropColumn(
+            name: "Image",
+            table: "Games");
 
-            migrationBuilder.AddColumn<string>(
-                name: "ImageURL",
-                table: "Games",
-                type: "TEXT",
-                nullable: true);
-        }
+        migrationBuilder.AddColumn<string>(
+            name: "ImageURL",
+            table: "Games",
+            type: "TEXT",
+            nullable: true);
+    }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.DropColumn(
-                name: "ImageURL",
-                table: "Games");
+    /// <inheritdoc />
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.DropColumn(
+            name: "ImageURL",
+            table: "Games");
 
-            migrationBuilder.AddColumn<byte[]>(
-                name: "Image",
-                table: "Games",
-                type: "BLOB",
-                nullable: true);
-        }
+        migrationBuilder.AddColumn<byte[]>(
+            name: "Image",
+            table: "Games",
+            type: "BLOB",
+            nullable: true);
     }
 }

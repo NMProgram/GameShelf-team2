@@ -1,7 +1,5 @@
 namespace Backend.Contexts;
 
-using Configurations;
-
 using Microsoft.EntityFrameworkCore;
 
 using Models;
