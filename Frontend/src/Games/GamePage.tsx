@@ -25,6 +25,7 @@ export default function GamePage()
 
 
     return <GameCard 
+        id={game.id}
         name={game.name}
         publisher={game.publisher}
         releaseYear={game.releaseYear}

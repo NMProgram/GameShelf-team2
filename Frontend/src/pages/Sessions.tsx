@@ -24,7 +24,7 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
                     Sign Up
                 </button>
             </div>
-            <p>{formatDate(session.startTime)}</p>
+            <p className={styles.sessionCardDate}>{formatDate(session.startTime)}</p>
         </div>
     )
 }
@@ -35,8 +35,8 @@ export default function Sessions() {
 
     const { 
         data: gameSession, 
-        error: error, 
-        loading: loading 
+        error, 
+        loading, 
     } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [])
     
     if (loading)
@@ -57,7 +57,7 @@ export default function Sessions() {
             </div>
 
             <div className={styles.sessionsContainer}>
-                {gameSession?.map(gameSession => (
+                {gameSession.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
                         session={gameSession}

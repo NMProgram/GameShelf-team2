@@ -1,4 +1,4 @@
-h1, h2, button {
+h1, h2, span, button {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
 }
@@ -102,7 +102,7 @@ h1, h2, button {
 }
 
 
-.gameSelect {
+.selectGame {
     margin-top: 12px;
     width: 100%;
     padding: 10px 40px 10px 14px;
@@ -121,11 +121,11 @@ h1, h2, button {
     background-position: right 14px center;
 }
 
-.gameSelect:hover {
+.selectGame:hover {
     border-color: #FFFFFF;
 }
 
-.gameSelect:focus {
+.selectGame:focus {
     outline: none;
     border-color: #FFFFFF;
     box-shadow: 0 0 0 3px #A8E6B8;

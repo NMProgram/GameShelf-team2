@@ -1,5 +1,4 @@
-    import type { GameSession, Signup } from "../Types/GameSession";
-    import type { GameSessionDetail } from "../Types/GameSession";
+    import type { GameSession, GameSessionDetail } from "../Types/GameSession";
 
     import { baseUrl, toError} from "./http";
 
@@ -14,6 +13,13 @@
         seatCapacity: number,
         isCancelled: boolean,
     }
+
+    type SignupRequest = {
+        memberID: string,
+        broughtGameID: string | null,
+    }
+
+    type SignupStatus = "Confirmed" | "WaitingList"
 
     function toGameSession(response: GameSessionResponse): GameSession
     {
@@ -50,16 +56,17 @@
         }
         return await response.json() as GameSessionDetail;
     }
-    export async function signUp(sessionId: string, memberId: string, broughtGameId: string): Promise<Signup>
+    export async function signUp(sessionId: string, signup: SignupRequest): Promise<SignupStatus>
     {
         const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}/signups`, {
             method: "POST",
-            headers: {" Content-Type": "application/json" },
-            body: JSON.stringify({memberID: memberId, broughtGameID: broughtGameId})
+            headers: {"Content-Type": "application/json" },
+            body: JSON.stringify(signup)
         });
         if (!response.ok)
         {
             throw await toError(response);
         }
-        return await response.json() as Signup;
+        const result: {status: SignupStatus} = await response.json();
+        return result.status
     }

@@ -59,7 +59,8 @@ export default function GameListing() {
         <div className={styles.gamesContainer}>
             {games.map(g => (
                 <GameBox
-                    key={g.name}
+                    key={g.id}
+                    id={g.id}
                     name={g.name}
                     publisher={g.publisher}
                     releaseYear={g.releaseYear}

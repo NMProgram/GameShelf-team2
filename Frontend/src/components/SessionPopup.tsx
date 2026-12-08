@@ -19,9 +19,9 @@ function SignupList({ signups }: { signups: Signup[] }) {
     return (
         <ol className={styles.signupList}>
             {signups.map(signup => (
-                // Needs to ID to MemberName later
+                // memberID needs to change to MemberName later
                 <li key={signup.memberID}>
-                    <span>{signup.memberID.slice(0, 8)}</span>
+                    <span>{signup.memberID}</span>
                     {signup.broughtGame && (
                         <span className={styles.broughtGame}> ({signup.broughtGame})</span>
                     )}
@@ -32,14 +32,13 @@ function SignupList({ signups }: { signups: Signup[] }) {
 }
 
 export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClose: () => void}) {
-    const [reloadKey, setReloadKey] = useState(0)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
 
     const {
         data: session,
         error,
         loading
-    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId, reloadKey])
+    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
     return (
         <div className={styles.overlay} onClick={onClose}>
@@ -60,16 +59,13 @@ export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClos
                         {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
 
                         <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
-                        <p><SignupList signups={session.confirmed} /></p>
+                        <SignupList signups={session.confirmed} />
 
-                        <div>
-
-                            <h3>Waiting list ({session.waitingList.length})</h3>
-                            <p><SignupList signups={session.waitingList} /></p>
-                            <button className={styles.signupButton} onClick={e => setSelectedSignupId(session.id)}>
-                                Sign up
-                            </button>
-                        </div>
+                        <h3>Waiting list ({session.waitingList.length})</h3>
+                        <SignupList signups={session.waitingList} />
+                        <button className={styles.signupButton} onClick={() => setSelectedSignupId(session.id)}>
+                            Sign up
+                        </button>
                     </>
                 )}
 

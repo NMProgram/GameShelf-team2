@@ -3,6 +3,7 @@ import type { Game } from "../Types/Game";
 import { baseUrl, toError } from "./http";
 
 type GameResponse = {
+    id: string,
     name: string,
     publisher: string,
     releaseYear: number,
@@ -29,6 +30,7 @@ type GenreResponse = {
 function toGame(response: GameResponse): Game
 {
     return {
+        id: response.id,
         name: response.name,
         publisher: response.publisher,
         releaseYear: response.releaseYear,

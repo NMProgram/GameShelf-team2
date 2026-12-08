@@ -1,35 +1,39 @@
 import useFetch from "../Hooks/useFetch";
+import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
-import * as gameSessionsAPI from "../API/gameSessions"
+
 import type { GameSessionDetail } from "../Types/GameSession"
-import Sessions from '../pages/Sessions.tsx'
+import type { Game } from "../Types/Game"
+import * as gameSessionsAPI from "../API/gameSessions"
+import * as gameAPI from "../API/games"
+
+import ErrorMessage from "../FormComponents/ErrorMessage";
+
 import styles from "./SessionPopup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
 export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, onClose: () => void }) {
-    const [gameId, setGameId] = useState("")
+    const [broughtGameID, setBroughtGameID] = useState("")
     const [signedUp, setSignedUp] = useState(false)
-    const [postError, setPostError] = useState<string | null>(null)
-    const [reloadKey, setReloadKey] = useState(0)
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
     const {
         data: session,
         error,
         loading
-    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId, reloadKey])
+    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const { value: games } = useLoad<Game[]>(gameAPI.getAll)
+
+    const postSignup = (game: string) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGameID: game || null}).then(() => {
+        setSignedUp(true)
+    }).catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
+
+    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault()
-        setPostError(null)
-
-        try {
-            gameSessionsAPI.signUp(sessionId, TEMP_MEMBER_ID, broughtGameId || undefined)
-            setSignedUp(true)
-        }
-        catch (err) {
-            setPostError(err instanceof Error ? err.message : "Could not sign up.")
-        }
+        setRuntimeError(null)
+        postSignup(broughtGameID)
     }
 
     return (
@@ -43,18 +47,18 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
                 {session && (
                     <>
                         <h2>{session.title} - Signup</h2>
-                        <div className="info">
-                            <form> 
+                        <div className={styles.info}>
+                            <form onSubmit={handleSubmit}> 
                                 <p>What game will you bring?</p>
-                                <select name="game" id="game-select" className={styles.gameSelect}>
+                                <select name="broughtGameID" className={styles.selectGame} value={broughtGameID} onChange={e => setBroughtGameID(e.target.value)}>
                                     <option value="">No Game</option>
-                                    <option value="">Monopoly</option>
-                                    <option value="">Catan</option>
+                                    {(games ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
                                 </select>
 
                                 <div className={styles.signupButtonDiv}>
                                     {signedUp && <p>You've signed up!</p>}
-                                    <button type="submit" className={styles.signupButton} disabled={signedUp}>
+                                    <ErrorMessage value={runtimeError} />
+                                    <button type="submit" className={styles.signupButton}>
                                         Confirm Signup
                                     </button>
                                 </div>

@@ -7,7 +7,6 @@ import FrontPage from "./Pages/Frontpage.tsx"
 import HeaderNav from "./Pages/HeaderNav.tsx"
 import NotFound from "./Pages/NotFound.tsx"
 import "./CSS/index.css"
-import './App.css'
 
 
 // type Game = {
