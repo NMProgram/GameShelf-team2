@@ -29,6 +29,17 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
     )
 }
 
+function CreateSessionCard({ onCreate }: { onCreate: () => void }) {
+    return (
+        <div className={styles.createSessionCard}>
+            <h2>New Session</h2>
+            <button className={styles.createSessionButton} onClick={onCreate}>
+                Create
+            </button>
+        </div>
+    )
+}
+
 export default function Sessions() {
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
@@ -57,6 +68,7 @@ export default function Sessions() {
             </div>
 
             <div className={styles.sessionsContainer}>
+                <CreateSessionCard ></CreateSessionCard>
                 {gameSession.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
