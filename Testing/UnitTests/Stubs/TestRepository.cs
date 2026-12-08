@@ -1,8 +1,8 @@
+namespace Testing.Stubs;
+
 using System.Linq.Expressions;
 
 using Backend.Repos;
-
-namespace Testing.Stubs;
 
 public class TestRepository<T>(params List<T> values) : IRepository<T> where T : class
 {

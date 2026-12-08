@@ -1,6 +1,6 @@
-using System.Linq.Expressions;
-
 namespace Backend.Repos;
+
+using System.Linq.Expressions;
 
 public interface IRepository<TEntity> where TEntity : class
 {

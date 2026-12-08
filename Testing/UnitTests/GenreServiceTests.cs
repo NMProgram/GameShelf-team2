@@ -1,3 +1,5 @@
+namespace Testing;
+
 using Backend.Contexts.Factories;
 using Backend.DTOs;
 using Backend.Models;
@@ -5,8 +7,6 @@ using Backend.Repos;
 using Backend.Services;
 
 using Moq;
-
-namespace Testing;
 
 public class GenreServiceTests
 {

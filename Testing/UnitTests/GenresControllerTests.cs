@@ -1,3 +1,5 @@
+namespace Testing;
+
 using Backend.Contexts.Factories;
 using Backend.Controllers;
 using Backend.DTOs;
@@ -6,8 +8,6 @@ using Backend.Services;
 using Microsoft.AspNetCore.Mvc;
 
 using Moq;
-
-namespace Testing;
 
 public class GenresControllerTests
 {

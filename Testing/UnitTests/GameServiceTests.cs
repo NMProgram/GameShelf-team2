@@ -1,12 +1,12 @@
-﻿using Backend.DTOs;
+﻿namespace Testing;
+
+using Backend.DTOs;
 using Backend.Exceptions;
 using Backend.Models;
 using Backend.Repos;
 using Backend.Services;
 
 using Moq;
-
-namespace Testing;
 
 public class GameServiceTests
 {

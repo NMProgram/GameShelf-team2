@@ -1,3 +1,5 @@
+namespace Testing;
+
 using Backend.Controllers;
 using Backend.DTOs;
 using Backend.Services;
@@ -5,9 +7,6 @@ using Backend.Services;
 using Microsoft.AspNetCore.Mvc;
 
 using Moq;
-
-
-namespace Testing;
 
 public class GamesControllerTests
 {
