@@ -37,3 +37,9 @@
     color: white;
     font-size: medium;
 }
+
+svg#playerIcon {
+    fill: white;
+    width: 1em;
+    height: 1em;
+}
