@@ -1,0 +1,19 @@
+form.addGame {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 0.1rem solid black;
+    background-image: var(--box-bg-gradient);
+    width: 35%;
+    min-width: min-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+form.addGame > fieldset {
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 1rem;
+    border: none;
+}

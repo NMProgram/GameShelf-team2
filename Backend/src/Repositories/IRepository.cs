@@ -1,6 +1,6 @@
-using System.Linq.Expressions;
-
 namespace Backend.Repos;
+
+using System.Linq.Expressions;
 
 public interface IRepository<TEntity> where TEntity : class
 {
@@ -8,6 +8,6 @@ public interface IRepository<TEntity> where TEntity : class
     void Update(TEntity entity);
     void Delete(TEntity entity);
     Task<int> SaveAsync();
-    Task<TEntity?> FirstAsync(Expression<Func<TEntity, bool>> selector);
-    Task<ICollection<TEntity>> ManyAsync(Expression<Func<TEntity, bool>> selector);
+    Task<TEntity?> FirstAsync(Expression<Func<TEntity, bool>> selector, params Expression<Func<TEntity, object>>[] includes);
+    Task<ICollection<TEntity>> ManyAsync(Expression<Func<TEntity, bool>> selector, params Expression<Func<TEntity, object>>[] includes);
 }

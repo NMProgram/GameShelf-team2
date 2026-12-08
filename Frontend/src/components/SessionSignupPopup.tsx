@@ -2,6 +2,7 @@ import useFetch from "../Hooks/useFetch";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSessionDetail } from "../Types/GameSession"
+import Sessions from '../pages/Sessions.tsx'
 import styles from "./SessionPopup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"

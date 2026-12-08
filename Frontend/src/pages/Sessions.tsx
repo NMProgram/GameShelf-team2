@@ -29,7 +29,7 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
     )
 }
 
-export function Sessions() {
+export default function Sessions() {
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
 

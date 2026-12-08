@@ -1,0 +1,10 @@
+div.about {
+    text-align: center;
+}
+
+div.about > section {
+    border: 0.1rem solid black;
+    background-color: lightgoldenrodyellow;
+    border-radius: 1rem;
+    margin: 0.75rem;
+}

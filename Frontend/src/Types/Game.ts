@@ -1,0 +1,14 @@
+import type { Genre } from "./Genre"
+
+export const getImgUrl = (game: Game) => `https://picsum.photos/seed/${game.name}/1920/1080`
+
+export type Game = {
+    name: string,
+    publisher: string,
+    releaseYear: number,
+    genres: Genre[],
+    minPlayers: number,
+    maxPlayers: number,
+    description: string | undefined
+}
+
