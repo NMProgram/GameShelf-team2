@@ -1,6 +1,6 @@
 p, h1, h2, button {
     font-family: 'Open Sans', sans-serif;
-    font-weight: 700; /* bold */
+    font-weight: 700;
 }
 
 .sessionsMain {
@@ -27,6 +27,14 @@ p, h1, h2, button {
     border-radius: 24px;
 }
 
+.sessionCard:hover {
+    background: #5ba97e;
+}
+
+.sessionCard:hover {
+    cursor: pointer;
+}
+
 .sessionCardFooter {
     margin-top: auto;
     box-sizing: border-box;
@@ -45,4 +53,10 @@ p, h1, h2, button {
 	background: #C2DBCD;
     color: black;
 	cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sessionCardSignup:hover {
+    transform: scale(1.15);
+    background: #FFFFFF;
 }

@@ -1,24 +1,26 @@
 import useFetch from "../Hooks/useFetch";
-import { useParams } from "react-router";
+import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
+import { SessionPopup } from "../components/SessionPopup"
+import { SessionSignupPopup } from "../components/SessionSignupPopup"
 import styles from "./Sessions.module.css"
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
 }
 
-function SessionCard({session}: { session: GameSession }) {
+function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
     return (
-        <div className={styles.sessionCard}>
+        <div className={styles.sessionCard} onClick={onOpen} role="button" onKeyDown={e => { if (e.key === "Enter") onOpen()}}>
             <h2>{session.title}</h2>
             <p>{session.place}</p>
 
             <div className={styles.sessionCardFooter}>
                 <span className={styles.sessionCardSeats}>
-                    <p>0/{session.seatCapacity}</p>
+                    <p>{session.confirmedSeats}/{session.seatCapacity}</p>
                 </span>
-                <button className={styles.sessionCardSignup}>
+                <button className={styles.sessionCardSignup} onClick={e => { e.stopPropagation(), onSignup() }}>
                     Sign Up
                 </button>
             </div>
@@ -28,6 +30,9 @@ function SessionCard({session}: { session: GameSession }) {
 }
 
 export function Sessions() {
+    const [selectedId, setSelectedId] = useState<string | null>(null)
+    const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
+
     const { 
         data: gameSession, 
         error: error, 
@@ -53,9 +58,22 @@ export function Sessions() {
 
             <div className={styles.sessionsContainer}>
                 {gameSession?.map(gameSession => (
-                    <SessionCard key={gameSession.id} session={gameSession} />
+                    <SessionCard
+                        key={gameSession.id}
+                        session={gameSession}
+                        onOpen={() => setSelectedId(gameSession.id)}
+                        onSignup={() => setSelectedSignupId(gameSession.id)}
+                    />
                 ))}
             </div>
+
+            {selectedId && (
+                <SessionPopup sessionId={selectedId} onClose={() => setSelectedId(null)} />
+            )}
+
+            {selectedSignupId && (
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} />
+            )}
         </main>
     )
 }
