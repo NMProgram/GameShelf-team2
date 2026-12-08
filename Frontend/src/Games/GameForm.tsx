@@ -9,7 +9,6 @@ import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import Multiselect from "../FormComponents/Multiselect";
 import SubmitButton from "../FormComponents/SubmitButton";
-import Option from "../FormComponents/Option";
 import GameHeader from "./GameHeader";
 
 import * as genreAPI from "../API/genres";
@@ -96,7 +95,7 @@ export default function GameForm() {
 
     const releaseYearSelect = (id: string) =>
         <select id={id} name='releaseYear' value={game.releaseYear} onChange={select}>
-            {range(1900, new Date().getFullYear()).map(year => <Option key={year} value={year}/>)}
+            {range(1900, new Date().getFullYear()).map(year => <option key={year} value={year}>{year}</option>)}
         </select>
 
     const minPlayersInput = (id: string) =>
