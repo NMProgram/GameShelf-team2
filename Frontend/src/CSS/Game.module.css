@@ -3,7 +3,6 @@
     border: var(--border);
     max-width: 30rem;
     min-width: 60vw;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 .game header {

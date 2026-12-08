@@ -4,6 +4,14 @@
     --box-bg-gradient: linear-gradient(darkgrey, grey);
 }
 
+body {
+    background-color: #EBF4EF;
+}
+
+body * {
+    font-family: nunitoFont;
+}
+
 legend {
     font-size: large;
     border: 0.1rem solid black;
@@ -13,10 +21,6 @@ legend {
     width: 100%;
     min-width: min-content;
     padding: 0;
-}
-
-p, h1, h2, h3, h4, h5, h6 {
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 button {
