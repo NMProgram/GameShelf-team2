@@ -10,6 +10,8 @@ public class GSContext(DbContextOptions options) : DbContext(options)
     public DbSet<Genre> Genres { get; init; }
     public DbSet<GameGenre> GameGenre { get; init; }
 
+    public DbSet<Member> Members { get; init; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GSContext).Assembly);

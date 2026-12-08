@@ -45,9 +45,11 @@ static class Program
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
     .AddScoped<IGameService, GameService>()
+    .AddScoped<IMemberService, MemberService>()
     .AddScoped<IGenreService, GenreService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
+
 }
 
 
