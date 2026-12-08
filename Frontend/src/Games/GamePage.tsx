@@ -23,7 +23,6 @@ export default function GamePage()
         return <p>{error ?? "Game not found."}</p>
     }
 
-
     return <GameCard 
         name={game.name}
         publisher={game.publisher}
