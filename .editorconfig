@@ -1,33 +1,14 @@
 root = true
 
 [*]
-indent_style = space
-
-indent_size = 4
-
-tab_width = 4
-
 insert_final_newline = true
 
 [*.cs]
-
-# Prefer namespace & using directive ordering
-csharp_style_namespace_declarations = file_scoped
-csharp_using_directive_placement = inside_namespace
-
-dotnet_separate_import_directive_groups = true
-dotnet_sort_system_directives_first = true
-file_header_template = unset
-
-# Prefer to avoid primary constructors
 csharp_style_prefer_primary_constructors = false
-
-
-dotnet_analyzer_diagnostic.category-Style.severity = suggestion
-
-# Expression not used
-dotnet_diagnostic.IDE0058.severity = silent
-
-# Null reference exceptions should be errors
-dotnet_diagnostic.CS8600.severity = error
-dotnet_diagnostic.CS8602.severity = error
+csharp_style_implicit_object_creation_when_type_is_apparent = false
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+csharp_using_directive_placement = inside_namespace:suggestion
+csharp_style_namespace_declarations = file_scoped:suggestion
+dotnet_diagnostic.IDE0005.severity = suggestion
+dotnet_diagnostic.IDE0130.severity = none
