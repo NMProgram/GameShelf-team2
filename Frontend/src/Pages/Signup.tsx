@@ -84,7 +84,7 @@ export function Signup() {
             </form>
         </div>
 
-        <h4 id={styles.loginInLink}>Already have an account? <Link to="/">Log in</Link> </h4>
+        <h4 id={styles.loginInLink}>Already have an account? <Link to="/login">Log in</Link> </h4>
         </>
     )
 }
