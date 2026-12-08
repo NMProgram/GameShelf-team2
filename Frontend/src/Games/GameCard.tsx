@@ -13,27 +13,27 @@ function InfoLabel({ label, text }: Info)
     )
 }
 
-export default function GameCard(game: Game)
+export default function GameCard(props: {game: Game})
 {
     return (
         <article className={styles.game}>
             <header>
-                <h1>{game.name}</h1>
+                <h1>{props.game.name}</h1>
             </header>
             <div className={styles.gameCard}>
                 <figure>
-                    <img src={getImgUrl(game)} alt={`Image of ${game.name}`}/>
+                    <img src={getImgUrl(props.game)} alt={`Image of ${props.game.name}`}/>
                 </figure>
                 <div className={styles.gameInfo}>
-                    <InfoLabel label="Publisher" text={game.publisher}/>
-                    <InfoLabel label="Released in" text={`${game.releaseYear}`}/>
-                    <InfoLabel label="Players" text={`${game.minPlayers} - ${game.maxPlayers}`}/>
-                    <InfoLabel label="Genres" text={`${game.genres.map(g => g.name).join(', ')}`}/>
+                    <InfoLabel label="Publisher" text={props.game.publisher}/>
+                    <InfoLabel label="Released in" text={`${props.game.releaseYear}`}/>
+                    <InfoLabel label="Players" text={`${props.game.minPlayers} - ${props.game.maxPlayers}`}/>
+                    <InfoLabel label="Genres" text={`${props.game.genres.map(g => g.name).join(', ')}`}/>
                 </div>
             </div>
             <aside>
                 <h2>Description</h2>
-                <p>{game.description}</p>
+                <p>{props.game.description}</p>
             </aside>
         </article>
     )
