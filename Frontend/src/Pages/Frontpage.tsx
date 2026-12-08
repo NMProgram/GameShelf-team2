@@ -20,7 +20,7 @@ export function HeaderNav() {
                     <Link to="games">Games</Link>
                     <Link to="sessions">Sessions</Link>
                     <Link to="trades">Trades</Link>
-                    <Link to="login" className={styles.login}>PJ</Link>
+                    <Link to="login" className={styles.login}>Login</Link>
                 </nav>
             </header>
             <main>
