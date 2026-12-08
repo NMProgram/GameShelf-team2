@@ -8,6 +8,7 @@ public static class GameConverter
 {
     public static GameResponse ToResponse(Game game) => new GameResponse
     {
+        ID = game.ID,
         Name = game.Name,
         Publisher = game.Publisher,
         ReleaseYear = game.ReleaseYear,

@@ -1,6 +1,7 @@
 namespace Backend;
 
 using Backend.Exceptions;
+using Backend.Models;
 
 using Contexts;
 
@@ -46,6 +47,7 @@ static class Program
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
     .AddScoped<IGameService, GameService>()
     .AddScoped<IGenreService, GenreService>()
+    .AddScoped<IGameSessionService, GameSessionService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
 }

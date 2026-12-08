@@ -25,17 +25,18 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
         return session is not null ? Ok(session) : NotFound();
     }
 
+    [HttpPost]
+    public async Task<ActionResult<GameSessionResponse>> Create(CreateGameSessionRequest request)
+    {
+        GameSessionResponse created = await service.Create(request);
+        return CreatedAtAction(nameof(GetByID), new {id = created.ID }, created);
+    }
+
+    [HttpPost("{id:guid}/signups")]
     public async Task<IActionResult> Signup(Guid id, SignupRequest request)
     {
         SignupResult result = await service.SignUp(id, request);
-
-        return result switch
-        {
-            SignupResult.SessionNotFound => NotFound(),
-            SignupResult.SessionClosed => BadRequest("You can no longer signup for this session"),
-            SignupResult.AlreadySignedUp => Conflict("You're already signed up for this session"),
-            _ => Ok(new {status = result.ToString()})
-        };
+        return Ok(new {status = result.ToString()});
     }
 
 }
