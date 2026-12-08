@@ -4,7 +4,7 @@ import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
 import { SessionPopup } from "../components/SessionPopup"
 import { SessionSignupPopup } from "../components/SessionSignupPopup"
-import styles from "./Sessions.module.css"
+import styles from "../CSS/Sessions.module.css"
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })

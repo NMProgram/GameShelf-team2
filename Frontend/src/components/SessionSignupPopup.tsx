@@ -9,7 +9,7 @@ import * as gameAPI from "../API/games"
 
 import ErrorMessage from "../FormComponents/ErrorMessage";
 
-import styles from "./SessionPopup.module.css"
+import styles from "../CSS/SessionPopup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
