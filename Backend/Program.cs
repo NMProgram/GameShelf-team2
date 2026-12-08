@@ -1,5 +1,7 @@
 namespace Backend;
 
+using Microsoft.AspNetCore.Identity;
+
 using Backend.Exceptions;
 
 using Contexts;
@@ -9,6 +11,8 @@ using Microsoft.EntityFrameworkCore;
 using Repos;
 
 using Services;
+
+using Models;
 
 static class Program
 {
@@ -34,9 +38,9 @@ static class Program
 
         string conString = builder.Configuration.GetConnectionString("Default") ??
             throw new InvalidOperationException("Connection string was not found.");
-
         builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
         builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:5173").WithHeaders("Content-Type")));
+        builder.Services.AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>();
         HandleServices(builder);
 
         return builder.Build();
@@ -49,6 +53,8 @@ static class Program
     .AddScoped<IGenreService, GenreService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
+    
+    
 
 }
 
