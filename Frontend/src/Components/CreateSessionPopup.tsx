@@ -1,4 +1,3 @@
-import useFetch from "../Hooks/useFetch";
 import { useState } from "react";
 
 import type { CreateSessionRequest } from "../API/gameSessions";
