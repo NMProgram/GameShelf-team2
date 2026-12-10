@@ -35,4 +35,12 @@ public class GamesController(IGameService service) : ControllerBase
             failure: err => BadRequest(err.Message)
         );
     }
+
+    [HttpDelete("{name}")]
+    public async Task<IActionResult> DeleteByName(string name)
+    {
+        bool exists = await service.DeleteByName(name);
+        return exists ? NoContent() : NotFound($"Game `{name}` does not exist.");
+    }
+
 }

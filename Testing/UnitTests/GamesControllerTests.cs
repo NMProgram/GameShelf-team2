@@ -88,4 +88,38 @@ public class GamesControllerTests
         NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
         Assert.Equal(error, response.Value);
     }
+
+    [Fact]
+    public async Task DeleteByName_Found_ReturnsNoContent()
+    {
+        // Setup
+        string name = "Exists";
+        _service.Setup(s => s.DeleteByName(name)).ReturnsAsync(true);
+
+        // Given
+        GamesController ctr = new GamesController(_service.Object);
+
+        // When
+        IActionResult result = await ctr.DeleteByName(name);
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public async Task DeleteByName_NotFound_ReturnsNotFoundWithError()
+    {
+        // Setup
+        string name = "Does not exist";
+        _service.Setup(s => s.DeleteByName(name)).ReturnsAsync(false);
+
+        // Given
+        GamesController ctr = new GamesController(_service.Object);
+
+        // When
+        IActionResult result = await ctr.DeleteByName(name);
+
+        // Then
+        Assert.IsType<NotFoundObjectResult>(result);
+    }
 }
