@@ -2,6 +2,7 @@ namespace Backend.Contexts;
 
 using Backend.Contexts.Factories;
 using Backend.Migrations;
+
 using Models;
 
 public static class SeedData
@@ -56,14 +57,14 @@ public static class SeedData
         // Session Signups
         DateTime signupStart = today.AddDays(-2);
         SessionSignup[] signups = [
-            new SessionSignup { 
+            new SessionSignup {
                 SessionID = monopoly_id,
                 MemberID = Guid.NewGuid(),
                 CreationDate = signupStart,
                 BroughtGameID = cardguard.ID,
             },
 
-            new SessionSignup { 
+            new SessionSignup {
                 SessionID = monopoly_id,
                 MemberID = Guid.NewGuid(),
                 CreationDate = signupStart.AddHours(1),

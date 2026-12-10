@@ -23,12 +23,12 @@ public record GameSessionResponse
 public record CreateGameSessionRequest : IValidatableObject
 {
     public Guid HostID { get; init; }
-    
+
     [Required]
     [MaxLength(50)]
     public string Title { get; init; } = "";
     public DateTime StartTime { get; init; }
- 
+
     [Required]
     [MaxLength(50)]
     public string Place { get; init; } = "";

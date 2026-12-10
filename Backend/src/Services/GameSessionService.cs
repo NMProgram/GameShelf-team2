@@ -1,7 +1,8 @@
 using Backend.DTOs;
-using Backend.Models;
 using Backend.Exceptions;
+using Backend.Models;
 using Backend.Repos;
+
 using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 namespace Backend.Services;
@@ -92,13 +93,13 @@ public class GameSessionService : IGameSessionService
         {
             throw new BadRequestException("You can no longer signup for this session");
         }
-        
+
         ICollection<SessionSignup> existing = await _signups.ManyAsync(signup => signup.SessionID == sessionID);
         if (existing.Any(signup => signup.MemberID == request.MemberID))
         {
             throw new BadRequestException("You're already signed up!");
         }
-        
+
         if (request.BroughtGameID is not null)
         {
             Game? game = await _games.FirstAsync(g => g.ID == request.BroughtGameID);
@@ -110,9 +111,9 @@ public class GameSessionService : IGameSessionService
 
         _signups.Add(new SessionSignup
         {
-          SessionID = sessionID,
-          MemberID = request.MemberID,
-          BroughtGameID = request.BroughtGameID,
+            SessionID = sessionID,
+            MemberID = request.MemberID,
+            BroughtGameID = request.BroughtGameID,
         });
         await _signups.SaveAsync();
 
@@ -122,15 +123,15 @@ public class GameSessionService : IGameSessionService
 
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
-        ID              = session.ID,
-        HostID          = session.HostID,
-        Title           = session.Title,
-        StartTime       = session.StartTime,
-        Place           = session.Place,
-        ConfirmedSeats  = Math.Min(signupCount, session.SeatCapacity),
-        WaitingSeats    = Math.Max(0, signupCount - session.SeatCapacity),
-        SeatCapacity    = session.SeatCapacity,
-        IsCancelled     = session.IsCancelled,
+        ID = session.ID,
+        HostID = session.HostID,
+        Title = session.Title,
+        StartTime = session.StartTime,
+        Place = session.Place,
+        ConfirmedSeats = Math.Min(signupCount, session.SeatCapacity),
+        WaitingSeats = Math.Max(0, signupCount - session.SeatCapacity),
+        SeatCapacity = session.SeatCapacity,
+        IsCancelled = session.IsCancelled,
     };
 
     private static SignupResponse ToSignup(SessionSignup signup, Game? game) => new SignupResponse

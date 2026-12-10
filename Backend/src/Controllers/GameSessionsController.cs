@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace Backend.Controllers;
 
 using Backend.Models;
+
 using DTOs;
+
 using Services;
 
 [ApiController]
@@ -29,14 +31,14 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
     public async Task<ActionResult<GameSessionResponse>> Create(CreateGameSessionRequest request)
     {
         GameSessionResponse created = await service.Create(request);
-        return CreatedAtAction(nameof(GetByID), new {id = created.ID }, created);
+        return CreatedAtAction(nameof(GetByID), new { id = created.ID }, created);
     }
 
     [HttpPost("{id:guid}/signups")]
     public async Task<IActionResult> Signup(Guid id, SignupRequest request)
     {
         SignupResult result = await service.SignUp(id, request);
-        return Ok(new {status = result.ToString()});
+        return Ok(new { status = result.ToString() });
     }
 
 }
