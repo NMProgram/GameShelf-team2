@@ -13,7 +13,7 @@ import styles from "../CSS/SessionPopup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
-export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, onClose: () => void }) {
+export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId: string, onClose: () => void, onSignup: () => void }) {
     const [broughtGameID, setBroughtGameID] = useState("")
     const [signedUp, setSignedUp] = useState(false)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
@@ -27,7 +27,7 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
     const { value: games } = useLoad<Game[]>(gameAPI.getAll)
 
     const postSignup = (game: string) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGameID: game || null})
-    .then(() => {setSignedUp(true)})
+    .then(() => {setSignedUp(true), onSignup()})
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
     function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {

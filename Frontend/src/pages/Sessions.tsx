@@ -69,7 +69,6 @@ export default function Sessions() {
     }
 
     function handleSignup() {
-        setSelectedSignupId(null)
         setReloadCount(count => count + 1)
     }
 
@@ -102,7 +101,7 @@ export default function Sessions() {
             )}
 
             {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={handleSignup} />
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={handleSignup} onSignup={handleSignup}/>
             )}
 
             {showCreate && (
