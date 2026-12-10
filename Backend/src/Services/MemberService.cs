@@ -21,7 +21,7 @@ public class MemberService : IMemberService
 
     public async Task<MemberResponse?> AddMember(MemberRequest memberRequest)
     {
-        if(await GetMemberByEmail(memberRequest.Email) is not null) return null;
+        if (await GetMemberByEmail(memberRequest.Email) is not null) return null;
         Member member = new Member() { Name = memberRequest.Name, Email = memberRequest.Email, Password = memberRequest.Password };
         member.Password = _hasher.HashPassword(member, memberRequest.Password);
 
@@ -47,7 +47,7 @@ public class MemberService : IMemberService
     {
         Member? member = await _repo.FirstAsync(m => m.Email == loginRequest.Email);
         if (member is null) return null;
-        if(loginRequest.Password is null) return null;
+        if (loginRequest.Password is null) return null;
         var result = _hasher.VerifyHashedPassword(member, member.Password, loginRequest.Password);
         if (result == PasswordVerificationResult.Failed) return null;
         return MemberConverter.ToResponse(member);

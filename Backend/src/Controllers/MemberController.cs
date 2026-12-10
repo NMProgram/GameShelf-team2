@@ -17,7 +17,7 @@ public class MemberController(IMemberService service) : Controller
     public async Task<ActionResult<MemberResponse>> AddMember(MemberRequest memberRequest)
     {
         var member = await service.AddMember(memberRequest);
-        if(member == null) return BadRequest();
+        if (member == null) return BadRequest();
         return CreatedAtAction(nameof(GetMemberByEmail), new { email = member.Email }, member); // should be changed when GET method is defined
     }
 
