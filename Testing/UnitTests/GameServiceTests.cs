@@ -1,7 +1,6 @@
 ﻿namespace Testing;
 
 using Backend.DTOs;
-using Backend.Exceptions;
 using Backend.Models;
 using Backend.Repos;
 using Backend.Services;
@@ -52,5 +51,42 @@ public class GameServiceTests
         // Then
         Assert.True(result.IsFailure);
         Assert.NotNull(result.Error);
+    }
+
+    [Fact]
+    public async Task DeleteByName_Found_ReturnsTrue()
+    {
+        // Setup
+        string name = "Lorem ipsum";
+        Game game = new Game { Name = name };
+        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()))).ReturnsAsync(game);
+
+        // Given
+        GameService service = new GameService(_games.Object, _genres.Object);
+
+        // When
+        bool success = await service.DeleteByName(name);
+
+        // Then
+        Assert.True(success);
+        _games.Verify(g => g.SaveAsync(), Times.Once());
+    }
+
+    [Fact]
+    public async Task DeleteByName_NotFound_ReturnsTrue()
+    {
+        // Setup
+        string name = "Nothing";
+        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()))).ReturnsAsync((Game?)null);
+
+        // Given
+        GameService service = new GameService(_games.Object, _genres.Object);
+
+        // When
+        bool success = await service.DeleteByName(name);
+
+        // Then
+        Assert.False(success);
+        _games.Verify(g => g.SaveAsync(), Times.Never());
     }
 }

@@ -8,6 +8,8 @@ using DTOs;
 
 using Exceptions;
 
+using Microsoft.AspNetCore.Razor.TagHelpers;
+
 using Models;
 
 using Repos;
@@ -28,9 +30,9 @@ public class GameService : IGameService
     public async Task<Result<GameResponse>> FindByName(string name)
     {
         Maybe<Game> game = await _games.FirstAsync(Find(name), g => g.Genres);
-        
+
         return game.Match(
-            some => ToResponse(some), 
+            some => ToResponse(some),
             () => Result.Failure<GameResponse>($"Game `{name}` does not exist.")
         );
     }
@@ -58,5 +60,21 @@ public class GameService : IGameService
         await _games.SaveAsync();
 
         return ToResponse(game);
+    }
+
+    public async Task<bool> DeleteByName(string name)
+    {
+        async Task<bool> HandleDelete(Game game)
+        {
+            _games.Delete(game);
+            await _games.SaveAsync();
+            return true;
+        }
+
+        Maybe<Game> result = await _games.FirstAsync(Find(name));
+        return await result.Match(
+            mapValue: HandleDelete,
+            none: () => false
+        );
     }
 }
