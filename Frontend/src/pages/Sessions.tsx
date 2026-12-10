@@ -49,18 +49,12 @@ export default function Sessions() {
 
     const { 
         data: gameSession, 
-        error, 
         loading, 
     } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
-    if (loading)
+    if (loading && !gameSession)
     {
         return <p>Loading Sessions...</p>
-    }
-
-    if (!gameSession)
-    {
-        return <p>{error ?? "Session not found."}</p>
     }
 
     function handleCreated() {
