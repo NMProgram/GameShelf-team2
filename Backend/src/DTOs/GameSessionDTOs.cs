@@ -33,7 +33,7 @@ public record CreateGameSessionRequest : IValidatableObject
     [MaxLength(50)]
     public string Place { get; init; } = "";
 
-    [Atleast(2)]
+    [AtLeast(2)]
     [DisplayName("Seat Capacity")]
     public int SeatCapacity { get; init; }
 

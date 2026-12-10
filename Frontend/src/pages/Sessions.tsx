@@ -2,8 +2,9 @@ import useFetch from "../Hooks/useFetch";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
-import { SessionPopup } from "../components/SessionPopup"
-import { SessionSignupPopup } from "../components/SessionSignupPopup"
+import { SessionPopup } from "../Components/SessionPopup"
+import { SessionSignupPopup } from "../Components/SessionSignupPopup"
+import { CreateSessionPopup } from "../Components/CreateSessionPopup"
 import styles from "../CSS/Sessions.module.css"
 
 function formatDate(iso: string) {
@@ -43,6 +44,7 @@ function CreateSessionCard({ onCreate }: { onCreate: () => void }) {
 export default function Sessions() {
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
+    const [showCreate, setShowCreate] = useState(false)
 
     const { 
         data: gameSession, 
@@ -68,7 +70,7 @@ export default function Sessions() {
             </div>
 
             <div className={styles.sessionsContainer}>
-                <CreateSessionCard ></CreateSessionCard>
+                <CreateSessionCard onCreate={() => setShowCreate(true)}></CreateSessionCard>
                 {gameSession.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
@@ -85,6 +87,10 @@ export default function Sessions() {
 
             {selectedSignupId && (
                 <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} />
+            )}
+
+            {showCreate && (
+                <CreateSessionPopup onClose={() => setShowCreate(false)} onCreated={() => setShowCreate(false)} />
             )}
         </main>
     )

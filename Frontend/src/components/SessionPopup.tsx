@@ -2,7 +2,7 @@ import useFetch from "../Hooks/useFetch";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
-import { SessionSignupPopup } from "../components/SessionSignupPopup"
+import { SessionSignupPopup } from "./SessionSignupPopup"
 import styles from "../CSS/SessionPopup.module.css"
 
 function formatDateTime(iso: string) {

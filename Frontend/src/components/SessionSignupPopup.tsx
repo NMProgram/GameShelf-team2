@@ -40,10 +40,6 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
         <div className={styles.overlay} onClick={onClose}>
             <div className={styles.popup} onClick={e => e.stopPropagation()}>
                 <button className={styles.close} onClick={onClose}>x</button>
-
-                {loading && <p>Loading session...</p>}
-                {!loading && !session && <p>{error ?? "Session not found"}</p>}
-
                 {session && (
                     <>
                         <h2>{session.title} - Signup</h2>

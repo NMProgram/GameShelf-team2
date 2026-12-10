@@ -1,4 +1,4 @@
-h1, h2, span, button {
+h1, h2, span, label, button {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
 }
@@ -17,12 +17,13 @@ h1, h2, span, button {
 .popup {
     position: relative;
     width: 400px;
-    height: 250px;
+    min-height: 250px;
+    padding: 16px;
+    padding-bottom: 72px;
     background-color: #4B926B;
     border-radius: 20px;
     text-align: left;
-    padding: 16px;
-    color: rgb(165, 165, 165);
+    color: #A5A5A5;
 }
 
 .popup p {
@@ -130,6 +131,40 @@ h1, h2, span, button {
 }
 
 .selectGame:focus {
+    outline: none;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 3px #A8E6B8;
+}
+
+.popup form div {
+    display: block;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.popup form div label {
+    display: block;
+    width: auto;
+    text-align: left;
+    color: #AFCBB5;
+    font-weight: 600;
+}
+
+.popup form div input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 10px 14px;
+    border: 2px solid #C2DBCD;
+    border-radius: 12px;
+    background-color: #EAF1EC;
+    color: #111111;
+    font-size: 16px;
+}
+
+.popup form div input:focus {
     outline: none;
     border-color: #FFFFFF;
     box-shadow: 0 0 0 3px #A8E6B8;
