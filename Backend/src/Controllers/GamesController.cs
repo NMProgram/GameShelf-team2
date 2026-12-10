@@ -1,5 +1,7 @@
 namespace Backend.Controllers;
 
+using Bogoware.Monads;
+
 using DTOs;
 
 using Microsoft.AspNetCore.Mvc;
@@ -13,8 +15,8 @@ public class GamesController(IGameService service) : ControllerBase
     [HttpGet("{name}")]
     public async Task<IActionResult> FindByName(string name)
     {
-        GameResponse game = await service.FindByName(name);
-        return Ok(game);
+        Result<GameResponse> result = await service.FindByName(name);
+        return result.Match<IActionResult>(successful: Ok, failure: err => NotFound(err.Message));
     }
 
     [HttpGet]
@@ -27,7 +29,10 @@ public class GamesController(IGameService service) : ControllerBase
     [HttpPost]
     public async Task<IActionResult> AddGame(GameRequest req)
     {
-        GameResponse created = await service.AddGame(req);
-        return CreatedAtAction(nameof(FindByName), created, created.Name);
+        Result<GameResponse> created = await service.AddGame(req);
+        return created.Match<IActionResult>(
+            succ => CreatedAtAction(nameof(FindByName), succ, succ.Name),
+            failure: err => BadRequest(err.Message)
+        );
     }
 }

@@ -1,10 +1,12 @@
 namespace Backend.Services;
 
+using Bogoware.Monads;
+
 using DTOs;
 
 public interface IGameService
 {
     Task<ICollection<GameResponse>> GetAllGames();
-    Task<GameResponse> FindByName(string name);
-    Task<GameResponse> AddGame(GameRequest req);
+    Task<Result<GameResponse>> FindByName(string name);
+    Task<Result<GameResponse>> AddGame(GameRequest req);
 }

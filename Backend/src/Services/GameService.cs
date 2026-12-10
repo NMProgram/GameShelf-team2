@@ -2,6 +2,8 @@ namespace Backend.Services;
 
 using System.Linq.Expressions;
 
+using Bogoware.Monads;
+
 using DTOs;
 
 using Exceptions;
@@ -23,11 +25,14 @@ public class GameService : IGameService
         _genres = genres;
     }
 
-    public async Task<GameResponse> FindByName(string name)
+    public async Task<Result<GameResponse>> FindByName(string name)
     {
-        Game? game = await _games.FirstAsync(Find(name), g => g.Genres);
-        NotFoundException.ThrowIfNull(game);
-        return ToResponse(game);
+        Maybe<Game> game = await _games.FirstAsync(Find(name), g => g.Genres);
+        
+        return game.Match(
+            some => ToResponse(some), 
+            () => Result.Failure<GameResponse>($"Game `{name}` does not exist.")
+        );
     }
 
     static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
@@ -38,12 +43,12 @@ public class GameService : IGameService
         return games.Select(ToResponse).ToArray();
     }
 
-    public async Task<GameResponse> AddGame(GameRequest req)
+    public async Task<Result<GameResponse>> AddGame(GameRequest req)
     {
-        Game? result = await _games.FirstAsync(Find(req.Name));
-        if (result is not null)
+        Maybe<Game> result = await _games.FirstAsync(Find(req.Name));
+        if (result.IsSome)
         {
-            throw new BadRequestException($"Game `{req.Name}` already exists.");
+            return Result.Failure<GameResponse>($"Game `{req.Name}` already exists.");
         }
 
         ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.Name));

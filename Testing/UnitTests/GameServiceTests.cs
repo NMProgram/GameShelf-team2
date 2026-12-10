@@ -6,6 +6,8 @@ using Backend.Models;
 using Backend.Repos;
 using Backend.Services;
 
+using Bogoware.Monads;
+
 using Moq;
 
 public class GameServiceTests
@@ -27,10 +29,12 @@ public class GameServiceTests
         GameService service = new GameService(_games.Object, _genres.Object);
 
         // When
-        GameResponse? response = await service.FindByName(exp);
+        Result<GameResponse> response = await service.FindByName(exp);
 
         // Then
-        Assert.Equal(game.Name, response.Name);
+        Assert.True(response.IsSuccess);
+        Assert.NotNull(response.Value);
+        Assert.Equal(game.Name, response.Value.Name);
     }
 
     [Fact]
@@ -43,9 +47,10 @@ public class GameServiceTests
         GameService service = new GameService(_games.Object, _genres.Object);
 
         // When
-        async Task Find() => await service.FindByName(It.IsAny<string>());
+        Result<GameResponse> result = await service.FindByName(It.IsAny<string>());
 
         // Then
-        await Assert.ThrowsAsync<NotFoundException>(Find);
+        Assert.True(result.IsFailure);
+        Assert.NotNull(result.Error);
     }
 }

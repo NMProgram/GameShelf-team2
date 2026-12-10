@@ -16,22 +16,15 @@ public class StatusExceptionHandler : IExceptionHandler
     {
         ProblemDetails details = new ProblemDetails
         {
-            Status = GetStatus(exception),
-            Title = GetMessage(exception)
+            Status = StatusCodes.Status500InternalServerError,
+            Title = exception.Message
         };
 
-        if (details.Status.Value == StatusCodes.Status500InternalServerError)
-        {
-            _logger.LogError(exception, "Unhandled exception.");
-        }
+        _logger.LogError(exception, "Unhandled exception.");
 
         ctx.Response.StatusCode = details.Status.Value;
 
         await ctx.Response.WriteAsJsonAsync(details, cancellationToken);
         return true;
     }
-
-    private static int GetStatus(Exception ex) => ex is StatusException statusEx ? statusEx.Code : StatusCodes.Status500InternalServerError;
-
-    private static string GetMessage(Exception ex) => ex is StatusException ? ex.Message : "An unexpected error occurred.";
 }
