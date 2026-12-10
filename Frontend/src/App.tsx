@@ -20,8 +20,6 @@ function App() {
 				<Route path="games/view/:name" element={<Game/>}/>
 				<Route path="games/new" element={<GameForm/>}/>
 				<Route path="*" element={<NotFound />}/>
-				<Route path="games" element={<GameListing />}/>
-				<Route path="games/:name" element={<Game/>}/>
 			</Route>
 		</Routes>
 	)
