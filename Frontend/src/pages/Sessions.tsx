@@ -101,7 +101,7 @@ export default function Sessions() {
             )}
 
             {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={handleSignup} onSignup={handleSignup}/>
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} onSignup={handleSignup}/>
             )}
 
             {showCreate && (
