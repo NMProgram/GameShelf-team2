@@ -1,5 +1,12 @@
 namespace Backend.DTOs;
 
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+
+using Models;
+
+using Validation;
+
 public record GameSessionResponse
 {
     public Guid ID { get; init; }
@@ -10,17 +17,36 @@ public record GameSessionResponse
     public int ConfirmedSeats { get; init; }
     public int WaitingSeats { get; init; }
     public int SeatCapacity { get; init; }
-    public bool isCancelled { get; init; }
+    public bool IsCancelled { get; init; }
 }
 
-public record CreateGameSessionRequest
+public record CreateGameSessionRequest : IValidatableObject
 {
     public Guid HostID { get; init; }
-
-    public required string Title { get; init; }
+    
+    [Required]
+    [MaxLength(50)]
+    public string Title { get; init; } = "";
     public DateTime StartTime { get; init; }
-    public required string Place { get; init; }
+ 
+    [Required]
+    [MaxLength(50)]
+    public string Place { get; init; } = "";
+
+    [Atleast(2)]
+    [DisplayName("Seat Capacity")]
     public int SeatCapacity { get; init; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext _)
+    {
+        if (StartTime <= DateTime.Now)
+        {
+            yield return new ValidationResult(
+                "Sessions must start in the future",
+                [nameof(StartTime)]
+            );
+        }
+    }
 }
 
 public record GameSessionDetailResponse : GameSessionResponse

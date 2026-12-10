@@ -19,6 +19,14 @@
         broughtGameID: string | null,
     }
 
+    export type CreateSessionRequest = {
+        hostID: string,
+        title: string,
+        startTime: string,
+        place: string,
+        seatCapacity: number,
+    }
+
     type SignupStatus = "Confirmed" | "WaitingList"
 
     function toGameSession(response: GameSessionResponse): GameSession
@@ -36,6 +44,21 @@
         }
     }
 
+    export async function create(session: CreateSessionRequest): Promise<GameSession>
+    {
+        const response = await fetch(`${baseUrl}/api/gameSessions`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json" },
+            body: JSON.stringify(session)
+        });
+        if (!response.ok)
+        {
+            throw await toError(response);
+        }
+        const result: GameSessionResponse = await response.json();
+        return toGameSession(result);
+    }
+
     export async function getAll(): Promise<GameSession[]>
     {
         const response = await fetch(`${baseUrl}/api/gameSessions`);
@@ -43,8 +66,8 @@
         {
             throw await toError(response);
         }
-        const raw: GameSessionResponse[] = await response.json();
-        return raw.map(toGameSession);
+        const result: GameSessionResponse[] = await response.json();
+        return result.map(toGameSession);
     }
 
     export async function getById(id: string): Promise<GameSessionDetail>
@@ -54,8 +77,10 @@
         {
             throw await toError(response);
         }
-        return await response.json() as GameSessionDetail;
+        const result: GameSessionDetail = await response.json();
+        return result;
     }
+
     export async function signUp(sessionId: string, signup: SignupRequest): Promise<SignupStatus>
     {
         const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}/signups`, {
@@ -68,5 +93,5 @@
             throw await toError(response);
         }
         const result: {status: SignupStatus} = await response.json();
-        return result.status
+        return result.status;
     }
