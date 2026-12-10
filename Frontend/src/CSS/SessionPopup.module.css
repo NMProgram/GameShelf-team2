@@ -30,6 +30,10 @@ h1, h2, span, button {
     font-weight: 500;
 }
 
+.popup h2 {
+    color: #FFFFFF;
+}
+
 .popup h3 {
     margin: 20px 0 8px;
     font-weight: 500;
