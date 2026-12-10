@@ -1,5 +1,5 @@
 import type { Game } from "../Types/Game";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import useLoad from "../Hooks/useLoad";
 import * as gamesAPI from "../API/games"
 import GameGrid from "./GameGrid";
@@ -8,6 +8,7 @@ import styles from "../CSS/GamePage.module.css"
 
 export default function GamePage() {
     const { name } = useParams<string>();
+    const nav = useNavigate();
     const {
         value: game,
         loading: loading
@@ -21,10 +22,22 @@ export default function GamePage() {
         return <NotFound />
     }
 
+    const handleDelete = async () => {
+        try {
+            await gamesAPI.deleteGame(game.name);
+            alert("Removed game!")
+            nav("/")
+        }
+        catch (err) {
+            console.error(err);
+        }
+    }
+
     return (
         <article className={styles.gamePage}>
             <h1>{game.name}</h1>
             <GameGrid game={game} />
+            <button onClick={handleDelete}>Delete me!</button>
         </article>
     )
 }
