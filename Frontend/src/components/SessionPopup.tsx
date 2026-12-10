@@ -33,8 +33,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClose: () => void}) {
-    const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
+export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
 
     const {
         data: session,
@@ -67,7 +66,7 @@ export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClos
                         <SignupList signups={session.waitingList} />
 
                         <div className={styles.formFooter}>
-                            <button className={styles.signupButton} onClick={() => setSelectedSignupId(session.id)}>
+                            <button className={styles.signupButton} onClick={onSignup}>
                                 Sign up
                             </button>
                         </div>
@@ -75,9 +74,6 @@ export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClos
                 )}
 
             </div>
-            {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} />
-            )}
         </div>
     )
 }

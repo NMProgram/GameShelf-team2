@@ -21,7 +21,7 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
                 <span className={styles.sessionCardSeats}>
                     <p>{session.confirmedSeats}/{session.seatCapacity}</p>
                 </span>
-                <button className={styles.sessionCardSignup} onClick={e => { e.stopPropagation(), onSignup() }}>
+                <button className={styles.sessionCardSignup} onClick={e => { e.stopPropagation(); onSignup() }}>
                     Sign Up
                 </button>
             </div>
@@ -55,17 +55,27 @@ export default function Sessions() {
     
     if (loading)
     {
-        return <p>Loading Game...</p>
+        return <p>Loading Sessions...</p>
     }
 
     if (!gameSession)
     {
-        return <p>{error ?? "Game not found."}</p>
+        return <p>{error ?? "Session not found."}</p>
     }
 
     function handleCreated() {
         setShowCreate(false)
-        setReloadCount(key => key + 1)
+        setReloadCount(count => count + 1)
+    }
+
+    function handleSignup() {
+        setSelectedSignupId(null)
+        setReloadCount(count => count + 1)
+    }
+
+    function openSignupPopup(id: string) {
+        setSelectedId(null)
+        setSelectedSignupId(id)
     }
 
     return (
@@ -88,11 +98,11 @@ export default function Sessions() {
             </div>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onClose={() => setSelectedId(null)} />
+                <SessionPopup sessionId={selectedId} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} />
             )}
 
             {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} />
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={handleSignup} />
             )}
 
             {showCreate && (
