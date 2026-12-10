@@ -49,12 +49,13 @@ export default function Sessions() {
 
     const { 
         data: gameSession, 
+        error, 
         loading, 
     } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
     if (loading && !gameSession)
     {
-        return <p>Loading Sessions...</p>
+        return <p>{error ?? "Sessions not found"}</p>
     }
 
     function handleCreated() {
@@ -80,7 +81,7 @@ export default function Sessions() {
 
             <div className={styles.sessionsContainer}>
                 <CreateSessionCard onCreate={() => setShowCreate(true)}></CreateSessionCard>
-                {gameSession.map(gameSession => (
+                {gameSession?.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
                         session={gameSession}
