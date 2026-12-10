@@ -69,7 +69,7 @@ public class GameSessionService : IGameSessionService
             ConfirmedSeats = response.ConfirmedSeats,
             WaitingSeats = response.WaitingSeats,
             SeatCapacity = response.SeatCapacity,
-            isCancelled = response.isCancelled,
+            IsCancelled = response.IsCancelled,
 
             // The first people who signed up have a confirmed seat, the rest are in the waitinglist
             Confirmed = signups
@@ -130,7 +130,7 @@ public class GameSessionService : IGameSessionService
         ConfirmedSeats  = Math.Min(signupCount, session.SeatCapacity),
         WaitingSeats    = Math.Max(0, signupCount - session.SeatCapacity),
         SeatCapacity    = session.SeatCapacity,
-        isCancelled     = session.isCancelled,
+        IsCancelled     = session.IsCancelled,
     };
 
     private static SignupResponse ToSignup(SessionSignup signup, Game? game) => new SignupResponse
