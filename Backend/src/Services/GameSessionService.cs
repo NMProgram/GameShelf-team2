@@ -55,7 +55,7 @@ public class GameSessionService : IGameSessionService
         .OrderBy(signup => signup.CreationDate)
         .ToList();
 
-        List<Guid> broughtGameIDs = signups.Where(signup => signup.BroughtGameID != null).Select(signup => signup.BroughtGameID.Value).ToList();
+        List<Guid> broughtGameIDs = signups.Where(signup => signup.BroughtGameID != null).Select(signup => signup.BroughtGameID!.Value).ToList();
         ICollection<Game> games = await _games.ManyAsync(g => broughtGameIDs.Contains(g.ID));
 
         GameSessionResponse response = ToResponse(session, signups.Count);
