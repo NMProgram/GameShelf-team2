@@ -1,8 +1,11 @@
 namespace Testing;
 
+using Backend.Contexts.Factories;
 using Backend.Controllers;
 using Backend.DTOs;
 using Backend.Services;
+
+using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,5 +31,61 @@ public class GamesControllerTests
         // Then
         OkObjectResult result = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(expResponse, result.Value);
+    }
+
+    [Fact]
+    public async Task FindAll_NotFound_ReturnsNoContent()
+    {
+        // Setup
+        _service.Setup(s => s.GetAllGames()).ReturnsAsync([]);
+
+        // Given
+        GamesController ctr = new GamesController(_service.Object);
+
+        // When
+        IActionResult result = await ctr.FindAll();
+
+        // Then
+        Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public async Task FindAll_Any_ReturnsOkWithGames()
+    {
+        // Setup
+        GameResponse[] games = [
+            GameConverter.ToResponse(GameFactory.Viva),
+            GameConverter.ToResponse(GameFactory.Cardguard)
+        ];
+        _service.Setup(s => s.GetAllGames()).ReturnsAsync(games);
+
+        // Given
+        GamesController ctr = new GamesController(_service.Object);
+
+        // When
+        IActionResult result = await ctr.FindAll();
+
+        // Then
+        OkObjectResult response = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(games, response.Value);
+    }
+
+    [Fact]
+    public async Task FindByName_NotFound_ReturnsNotFoundWithError()
+    {
+        // Setup
+        string name = "lorem ipsum";
+        string error = "Some error";
+        _service.Setup(s => s.FindByName(name)).ReturnsAsync(Result.Failure<GameResponse>(error));
+
+        // Given
+        GamesController ctr = new GamesController(_service.Object);
+
+        // When
+        IActionResult result = await ctr.FindByName(name);
+
+        // Then
+        NotFoundObjectResult response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Equal(error, response.Value);
     }
 }

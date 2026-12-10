@@ -23,7 +23,7 @@ public class GamesController(IGameService service) : ControllerBase
     public async Task<IActionResult> FindAll()
     {
         ICollection<GameResponse> games = await service.GetAllGames();
-        return games.Count == 0 ? NotFound() : Ok(games);
+        return games.Count == 0 ? NoContent() : Ok(games);
     }
 
     [HttpPost]
