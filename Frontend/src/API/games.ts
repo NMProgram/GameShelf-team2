@@ -74,3 +74,14 @@ export async function addGame(game: GameRequest): Promise<string>
     }
     return await response.text();
 }
+
+export async function deleteGame(name: string): Promise<void>
+{
+    const response = await fetch(`${baseUrl}/api/games/${name}`, {
+        method: "DELETE"
+    });
+    if (!response.ok)
+    {
+        throw await toError(response);
+    }
+}
