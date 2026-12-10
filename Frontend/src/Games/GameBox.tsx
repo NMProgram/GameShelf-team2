@@ -11,7 +11,7 @@ function PlayerIcon() {
 
 export default function GameBox(props: {game: Game}) {
     return (
-        <div className={styles.gameBox}>
+        <div className={styles.box}>
             <h2>{props.game.name}</h2>
             <figure>
                 <img src={getImgUrl(props.game)} alt={props.game.name} />
@@ -21,5 +21,12 @@ export default function GameBox(props: {game: Game}) {
                 {props.game.genres.map(g => g.name).join(', ')}
             </aside>
         </div>
+    )
+}
+
+export function SymbolBox(props: { symbol: string })
+{
+    return (
+        <div className={styles.box} id={styles.symbol}>{props.symbol}</div>
     )
 }

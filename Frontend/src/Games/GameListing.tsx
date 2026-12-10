@@ -3,7 +3,7 @@ import * as GameAPI from "../API/games"
 import useLoad from "../Hooks/useLoad"
 import NotFound from "../Pages/NotFound";
 import NavButton from "./NavButton";
-import GameBox from "./GameBox";
+import GameBox, { SymbolBox } from "./GameBox";
 
 export default function GameListing() {
     const {
@@ -23,9 +23,11 @@ export default function GameListing() {
     return (
         <div className={styles.gameListing}>
             <NavButton to="/games/new">
-                <div className={styles.addGameBox}>
-                    <h2>Add Game</h2>
-                </div>
+                <SymbolBox symbol="+" />
+            </NavButton>
+
+            <NavButton to="/games/remove">
+                <SymbolBox symbol="-" />
             </NavButton>
 
             {games.map(g => (
