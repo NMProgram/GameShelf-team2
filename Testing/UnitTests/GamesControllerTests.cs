@@ -23,10 +23,10 @@ public class GamesControllerTests
         GamesController ctr = new GamesController(_service.Object);
 
         // When
-        ActionResult<GameResponse> response = await ctr.FindByName(expResponse.Name);
+        IActionResult response = await ctr.FindByName(expResponse.Name);
 
         // Then
-        OkObjectResult result = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult result = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(expResponse, result.Value);
     }
 }

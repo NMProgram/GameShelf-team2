@@ -12,7 +12,7 @@ using Services;
 public class MemberController(IMemberService service) : Controller
 {
     [HttpPost]
-    public async Task<ActionResult<MemberRequest>> AddMember(MemberRequest memberRequest)
+    public async Task<IActionResult> AddMember(MemberRequest memberRequest)
     {
         await service.AddMember(memberRequest);
         return Created(); // should be changed when GET method is defined

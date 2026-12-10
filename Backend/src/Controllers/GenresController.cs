@@ -18,7 +18,7 @@ public class GenresController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<ICollection<GenreResponse>>> GetAllGenres()
+    public async Task<IActionResult> GetAllGenres()
     {
         ICollection<GenreResponse> response = await _service.GetAllGenres();
         return response.Count == 0 ? NotFound() : Ok(response);

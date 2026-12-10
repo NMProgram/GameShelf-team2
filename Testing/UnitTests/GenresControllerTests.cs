@@ -23,10 +23,10 @@ public class GenresControllerTests
         GenresController ctr = new(_genres.Object);
 
         // When
-        ActionResult<ICollection<GenreResponse>> response = await ctr.GetAllGenres();
+        IActionResult response = await ctr.GetAllGenres();
 
         // Then
-        OkObjectResult ok = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult ok = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(responses, ok.Value);
     }
 
@@ -39,9 +39,9 @@ public class GenresControllerTests
         GenresController ctr = new(_genres.Object);
 
         // When
-        ActionResult<ICollection<GenreResponse>> response = await ctr.GetAllGenres();
+        IActionResult response = await ctr.GetAllGenres();
 
         // Then
-        NotFoundResult result = Assert.IsType<NotFoundResult>(response.Result);
+        NotFoundResult result = Assert.IsType<NotFoundResult>(response);
     }
 }
