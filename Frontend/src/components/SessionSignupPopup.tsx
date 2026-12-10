@@ -66,7 +66,7 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
 
                             <div className={styles.formFooter}>
                                 <button type="submit" className={styles.signupButton}>
-                                    Create Session
+                                    Sign Up
                                 </button>
                             </div>
 

@@ -1,7 +1,9 @@
 import useFetch from "../Hooks/useFetch";
 import { useState } from "react";
-import * as gameSessionsAPI from "../API/gameSessions"
+
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import * as gameSessionsAPI from "../API/gameSessions"
+
 import { SessionSignupPopup } from "./SessionSignupPopup"
 import styles from "../CSS/SessionPopup.module.css"
 
@@ -63,9 +65,12 @@ export function SessionPopup({ sessionId, onClose }: { sessionId: string, onClos
 
                         <h3>Waiting list ({session.waitingList.length})</h3>
                         <SignupList signups={session.waitingList} />
-                        <button className={styles.signupButton} onClick={() => setSelectedSignupId(session.id)}>
-                            Sign up
-                        </button>
+
+                        <div className={styles.formFooter}>
+                            <button className={styles.signupButton} onClick={() => setSelectedSignupId(session.id)}>
+                                Sign up
+                            </button>
+                        </div>
                     </>
                 )}
 

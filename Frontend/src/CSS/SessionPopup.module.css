@@ -107,7 +107,7 @@ h1, h2, span, label, button {
 }
 
 
-.selectGame {
+.popup form div select {
     margin-top: 12px;
     width: 100%;
     padding: 10px 40px 10px 14px;
@@ -126,11 +126,11 @@ h1, h2, span, label, button {
     background-position: right 14px center;
 }
 
-.selectGame:hover {
+.popup form div select:hover {
     border-color: #FFFFFF;
 }
 
-.selectGame:focus {
+.popup form div select:focus {
     outline: none;
     border-color: #FFFFFF;
     box-shadow: 0 0 0 3px #A8E6B8;
