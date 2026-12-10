@@ -33,7 +33,8 @@ export function CreateSessionPopup({ onClose, onCreated }: { onClose: () => void
         return null
     }
 
-    const postSession = (session: CreateSessionRequest) => gameSessionAPI.create(session).then(() => onCreated())
+    const postSession = (session: CreateSessionRequest) => gameSessionAPI.create(session)
+    .then(() => onCreated())
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to create session"));
 
     function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {

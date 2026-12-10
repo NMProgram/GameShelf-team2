@@ -64,7 +64,7 @@ export default function Sessions() {
     }
 
     function handleCreated() {
-        setShowCreate(true)
+        setShowCreate(false)
         setReloadCount(key => key + 1)
     }
 

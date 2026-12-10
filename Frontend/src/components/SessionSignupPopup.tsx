@@ -7,8 +7,8 @@ import type { Game } from "../Types/Game"
 import * as gameSessionsAPI from "../API/gameSessions"
 import * as gameAPI from "../API/games"
 
+import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
-
 import styles from "../CSS/SessionPopup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
@@ -26,9 +26,9 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
 
     const { value: games } = useLoad<Game[]>(gameAPI.getAll)
 
-    const postSignup = (game: string) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGameID: game || null}).then(() => {
-        setSignedUp(true)
-    }).catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
+    const postSignup = (game: string) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGameID: game || null})
+    .then(() => {setSignedUp(true)})
+    .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
     function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -36,31 +36,41 @@ export function SessionSignupPopup({ sessionId, onClose }: { sessionId: string, 
         postSignup(broughtGameID)
     }
 
+    const gameInput = (id: string) =>
+        <select
+            id={id}
+            name="broughtGameID"
+            value={broughtGameID}
+            onChange={e => setBroughtGameID(e.target.value)}
+        >
+            <option value="">No Game</option>
+            {(games ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
+        </select>
+
     return (
         <div className={styles.overlay} onClick={onClose}>
             <div className={styles.popup} onClick={e => e.stopPropagation()}>
                 <button className={styles.close} onClick={onClose}>x</button>
+
+                {loading && <p>Loading session...</p>}
+                {!loading && !session && <p>{error ?? "Session not found"}</p>}
+
                 {session && (
                     <>
                         <h2>{session.title} - Signup</h2>
-                        <div className={styles.info}>
-                            <form onSubmit={handleSubmit}> 
-                                <p>What game will you bring?</p>
-                                <select name="broughtGameID" className={styles.selectGame} value={broughtGameID} onChange={e => setBroughtGameID(e.target.value)}>
-                                    <option value="">No Game</option>
-                                    {(games ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
-                                </select>
+                        <form onSubmit={handleSubmit}> 
+                            <Field label="What game will you bring?">{gameInput}</Field>
 
-                                <div className={styles.signupButtonDiv}>
-                                    {signedUp && <p>You've signed up!</p>}
-                                    <ErrorMessage value={runtimeError} />
-                                    <button type="submit" className={styles.signupButton}>
-                                        Confirm Signup
-                                    </button>
-                                </div>
-                            </form>
+                            {signedUp && <p>You've signed up!</p>}
+                            <ErrorMessage value={runtimeError} />
 
-                        </div>
+                            <div className={styles.formFooter}>
+                                <button type="submit" className={styles.signupButton}>
+                                    Create Session
+                                </button>
+                            </div>
+
+                        </form>
                     </>
                 )}
 
