@@ -88,7 +88,7 @@ public class GameSessionService : IGameSessionService
         GameSession? session = await _repo.FirstAsync(s => s.ID == sessionID);
         NotFoundException.ThrowIfNull(session);
 
-        if (session.isCancelled || session.StartTime <= DateTime.Now)
+        if (session.IsCancelled || session.StartTime <= DateTime.Now)
         {
             throw new BadRequestException("You can no longer signup for this session");
         }

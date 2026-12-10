@@ -8,6 +8,6 @@ public class GameSession
     public DateTime StartTime { get; init; }
     public string Place { get; init; } = string.Empty;
     public int SeatCapacity { get; init; } = 1;
-    public bool isCancelled { get; init; } = false;
+    public bool IsCancelled { get; init; } = false;
     
 }

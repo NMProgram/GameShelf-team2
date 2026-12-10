@@ -21,7 +21,7 @@ namespace Backend.Migrations
                     Datetime = table.Column<DateTime>(type: "TEXT", nullable: false),
                     Place = table.Column<string>(type: "TEXT", nullable: false),
                     SeatCapacity = table.Column<int>(type: "INTEGER", nullable: false),
-                    isCancelled = table.Column<bool>(type: "INTEGER", nullable: false)
+                    IsCancelled = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
