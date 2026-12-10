@@ -8,6 +8,7 @@ import NotFound from "./Pages/NotFound.tsx"
 import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
+import MembersPage from "./Pages/MembersPage.tsx"
 
 function App() {
 	return (
@@ -22,6 +23,7 @@ function App() {
 				<Route path="*" element={<NotFound />}/>
 				<Route path="games" element={<GameListing />}/>
 				<Route path="games/:name" element={<Game/>}/>
+				<Route path="members" element={<MembersPage/>}/>
 			</Route>
 		</Routes>
 	)
