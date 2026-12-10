@@ -26,9 +26,6 @@ namespace Backend.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("ImageURL")
-                        .HasColumnType("TEXT");
-
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("INTEGER");
 
@@ -47,6 +44,9 @@ namespace Backend.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Games");
                 });
@@ -112,23 +112,30 @@ namespace Backend.Migrations
                     b.ToTable("Genres");
                 });
 
-            modelBuilder.Entity("Backend.Models.SessionSignup", b =>
+            modelBuilder.Entity("Backend.Models.Member", b =>
                 {
-                    b.Property<Guid>("SessionID")
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("MemberID")
+                    b.Property<string>("Image")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("BroughtGameID")
+                    b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("CreationDate")
+                    b.Property<string>("Password")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.HasKey("SessionID", "MemberID");
+                    b.HasKey("ID");
 
-                    b.ToTable("SessionSignups");
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("Backend.Models.GameGenre", b =>

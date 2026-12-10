@@ -12,6 +12,8 @@ public class GSContext(DbContextOptions options) : DbContext(options)
     public DbSet<GameSession> GameSessions { get; init; }
     public DbSet<SessionSignup> SessionSignups { get; set; }
 
+    public DbSet<Member> Members { get; init; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GSContext).Assembly);

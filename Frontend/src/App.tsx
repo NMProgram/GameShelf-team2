@@ -6,6 +6,8 @@ import Sessions from './Pages/Sessions.tsx'
 import FrontPage from "./Pages/Frontpage.tsx"
 import HeaderNav from "./Pages/HeaderNav.tsx"
 import NotFound from "./Pages/NotFound.tsx"
+import Signup from './Pages/Signup';
+import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
 
 
@@ -41,6 +43,8 @@ function App() {
 		<Routes>
 			<Route path="/" element={<HeaderNav />}>
 				<Route index element={<FrontPage />} />
+				<Route path="login" element={<Login />}/>
+				<Route path="signup" element={<Signup />}/>
 				<Route path="games" element={<GameListing />}/>
 				<Route path="games/view/:name" element={<Game/>}/>
 				<Route path="games/new" element={<GameForm/>}/>
