@@ -45,12 +45,13 @@ export default function Sessions() {
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
     const [showCreate, setShowCreate] = useState(false)
+    const [reloadCount, setReloadCount] = useState(0) 
 
     const { 
         data: gameSession, 
         error, 
         loading, 
-    } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [])
+    } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
     if (loading)
     {
@@ -60,6 +61,11 @@ export default function Sessions() {
     if (!gameSession)
     {
         return <p>{error ?? "Game not found."}</p>
+    }
+
+    function handleCreated() {
+        setShowCreate(true)
+        setReloadCount(key => key + 1)
     }
 
     return (
@@ -90,7 +96,7 @@ export default function Sessions() {
             )}
 
             {showCreate && (
-                <CreateSessionPopup onClose={() => setShowCreate(false)} onCreated={() => setShowCreate(false)} />
+                <CreateSessionPopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
             )}
         </main>
     )
