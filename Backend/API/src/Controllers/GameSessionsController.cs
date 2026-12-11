@@ -1,12 +1,11 @@
 namespace Backend.Controllers;
 
-using Microsoft.AspNetCore.Mvc;
+using Backend.DTOs;
+using Backend.Services;
 
 using Bogoware.Monads;
 
-using Backend.DTOs;
-
-using Backend.Services;
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
