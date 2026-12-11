@@ -41,7 +41,7 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
     {
         Result<SignupResult> result = await service.SignUp(sessionID, request);
         return result.Match<IActionResult>(
-            succ => Ok(new { status = succ.ToString() }), 
+            succ => Ok(new { status = succ.ToString() }),
             BadRequest
         );
     }
