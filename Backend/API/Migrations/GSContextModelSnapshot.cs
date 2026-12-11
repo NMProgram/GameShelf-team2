@@ -189,7 +189,8 @@ namespace Backend.Migrations
                 {
                     b.HasOne("Backend.Models.Game", "BroughtGame")
                         .WithMany()
-                        .HasForeignKey("BroughtGameID");
+                        .HasForeignKey("BroughtGameID")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Backend.Models.GameSession", null)
                         .WithMany("Signups")
