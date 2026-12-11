@@ -1,7 +1,8 @@
 namespace Backend.Contexts;
 
 using Backend.Contexts.Factories;
-using Backend.Migrations;
+
+using Microsoft.EntityFrameworkCore;
 
 using Models;
 
@@ -35,7 +36,7 @@ public static class SeedData
         Guid qiqi_id = Guid.NewGuid();
         Guid monopoly_id = Guid.NewGuid();
         Guid catan_id = Guid.NewGuid();
-        DateTime today = DateTime.Today;
+        DateTimeOffset today = DateTimeOffset.UtcNow;
 
         GameSession[] sessions = [
             new GameSession {
@@ -58,7 +59,7 @@ public static class SeedData
         ];
 
         // Session Signups
-        DateTime signupStart = today.AddDays(-2);
+        DateTimeOffset signupStart = today.AddDays(-2);
         SessionSignup[] signups = [
             new SessionSignup {
                 SessionID = monopoly_id,

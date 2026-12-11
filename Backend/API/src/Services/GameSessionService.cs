@@ -37,7 +37,7 @@ public class GameSessionService : IGameSessionService
 
     public async Task<GameSessionResponse[]> GetUpcoming()
     {
-        DateTime now = DateTime.Now;
+        DateTimeOffset now = DateTimeOffset.UtcNow;
         ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups);
 
         return sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count)).ToArray();
@@ -86,7 +86,7 @@ public class GameSessionService : IGameSessionService
 
     private Func<GameSession, Task<Result<SignupResult>>> HandleSignUp(Guid sessionID, SignupRequest request) => async session =>
     {
-        if (session.IsCancelled || session.StartTime <= DateTime.Now)
+        if (session.IsCancelled || session.StartTime <= DateTimeOffset.UtcNow)
         {
             return Result.Failure<SignupResult>("You can no longer signup for this session");
         }

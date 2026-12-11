@@ -12,7 +12,7 @@ public record GameSessionResponse
     public Guid ID { get; init; }
     public Guid HostID { get; init; }
     public string Title { get; init; } = "";
-    public DateTime StartTime { get; init; }
+    public DateTimeOffset StartTime { get; init; }
     public string Place { get; init; } = "";
     public int ConfirmedSeats { get; init; }
     public int WaitingSeats { get; init; }
@@ -27,7 +27,7 @@ public record CreateGameSessionRequest : IValidatableObject
     [Required]
     [MaxLength(50)]
     public string Title { get; init; } = "";
-    public DateTime StartTime { get; init; }
+    public DateTimeOffset StartTime { get; init; }
 
     [Required]
     [MaxLength(50)]
@@ -39,7 +39,7 @@ public record CreateGameSessionRequest : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext _)
     {
-        if (StartTime <= DateTime.Now)
+        if (StartTime <= DateTimeOffset.UtcNow)
         {
             yield return new ValidationResult(
                 "Sessions must start in the future",
@@ -70,6 +70,6 @@ public enum SignupResult
 public record SignupResponse
 {
     public Guid MemberID { get; init; }
-    public DateTime SignedUpAt { get; init; }
+    public DateTimeOffset SignedUpAt { get; init; }
     public GameResponse? BroughtGame { get; init; }
 }
