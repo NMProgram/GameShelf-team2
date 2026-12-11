@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styles from "../CSS/MembersPage.module.css";
 
 export default function MembersPage(){
     const [members, setMembers] = useState(null);
@@ -21,10 +22,12 @@ export default function MembersPage(){
 
     return (
         <>
-            <h1>Members</h1>
-{/* 
-            {members?.map(m => {<h3>m.Name</h3>})} */}
-            <h3>{members?.map(m => m.Name)}</h3>
+            <h1 id={styles.titleM}>Members</h1>
+
+            <div className={styles.members}>
+                {members?.map(m => (<h3 className={styles.perMember} key={m.id}>{m.name}</h3>))}
+            </div>
+            {/* <h3>{members?.map(m => m.name)}</h3> */}
         </>
     )
 }
