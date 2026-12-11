@@ -24,7 +24,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
                 <li key={signup.memberID}>
                     <span>{signup.memberID}</span>
                     {signup.broughtGame && (
-                        <span className={styles.broughtGame}> ({signup.broughtGame})</span>
+                        <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
                     )}
                 </li>
             ))}

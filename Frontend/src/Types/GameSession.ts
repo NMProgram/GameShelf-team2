@@ -1,3 +1,5 @@
+import type { Game } from "./Game"
+
 export type GameSession = {
     id: string
     hostID: string
@@ -13,7 +15,7 @@ export type GameSession = {
 export type Signup = {
     memberID: string
     signedUpAt: string
-    broughtGame: string | null
+    broughtGame: Game | null
 }
 
 export type GameSessionDetail = GameSession & {

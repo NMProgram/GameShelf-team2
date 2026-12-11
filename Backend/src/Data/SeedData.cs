@@ -61,7 +61,7 @@ public static class SeedData
                 SessionID = monopoly_id,
                 MemberID = Guid.NewGuid(),
                 CreationDate = signupStart,
-                BroughtGameID = cardguard.ID,
+                BroughtGame = cardguard,
             },
 
             new SessionSignup {

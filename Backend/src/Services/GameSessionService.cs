@@ -1,9 +1,8 @@
+using Backend.Contexts.Factories;
 using Backend.DTOs;
 using Backend.Exceptions;
 using Backend.Models;
 using Backend.Repos;
-
-using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 namespace Backend.Services;
 
@@ -51,12 +50,9 @@ public class GameSessionService : IGameSessionService
         GameSession? session = await _repo.FirstAsync(s => s.ID == id);
         if (session is null) return null;
 
-        List<SessionSignup> signups = (await _signups.ManyAsync(signup => signup.SessionID == id))
+        List<SessionSignup> signups = (await _signups.ManyAsync(signup => signup.SessionID == id, signup => signup.BroughtGame!))
         .OrderBy(signup => signup.CreationDate)
         .ToList();
-
-        List<Guid> broughtGameIDs = signups.Where(signup => signup.BroughtGameID != null).Select(signup => signup.BroughtGameID!.Value).ToList();
-        ICollection<Game> games = await _games.ManyAsync(g => broughtGameIDs.Contains(g.ID));
 
         GameSessionResponse response = ToResponse(session, signups.Count);
 
@@ -75,11 +71,11 @@ public class GameSessionService : IGameSessionService
             // The first people who signed up have a confirmed seat, the rest are in the waitinglist
             Confirmed = signups
                 .Take(session.SeatCapacity)
-                .Select(signup => ToSignup(signup, games.FirstOrDefault(g => g.ID == signup.BroughtGameID)))
+                .Select(ToSignup)
                 .ToArray(),
             WaitingList = signups
                 .Skip(session.SeatCapacity)
-                .Select(signup => ToSignup(signup, games.FirstOrDefault(g => g.ID == signup.BroughtGameID)))
+                .Select(ToSignup)
                 .ToArray()
         };
     }
@@ -100,12 +96,13 @@ public class GameSessionService : IGameSessionService
             throw new BadRequestException("You're already signed up!");
         }
 
-        if (request.BroughtGameID is not null)
+        Game? game = null;
+        if (request.BroughtGame is not null)
         {
-            Game? game = await _games.FirstAsync(g => g.ID == request.BroughtGameID);
+            game = await _games.FirstAsync(g => g.ID == request.BroughtGame.ID);
             if (game is null)
             {
-                throw new BadRequestException("That game does not exist.");
+                throw new BadRequestException("That game does not exist anymore");
             }
         }
 
@@ -113,7 +110,7 @@ public class GameSessionService : IGameSessionService
         {
             SessionID = sessionID,
             MemberID = request.MemberID,
-            BroughtGameID = request.BroughtGameID,
+            BroughtGame = game,
         });
         await _signups.SaveAsync();
 
@@ -134,10 +131,10 @@ public class GameSessionService : IGameSessionService
         IsCancelled = session.IsCancelled,
     };
 
-    private static SignupResponse ToSignup(SessionSignup signup, Game? game) => new SignupResponse
+    private static SignupResponse ToSignup(SessionSignup signup) => new SignupResponse
     {
         MemberID = signup.MemberID,
         SignedUpAt = signup.CreationDate,
-        BroughtGame = game?.Name
+        BroughtGame = signup.BroughtGame is null ? null : GameConverter.ToResponse(signup.BroughtGame)
     };
 }

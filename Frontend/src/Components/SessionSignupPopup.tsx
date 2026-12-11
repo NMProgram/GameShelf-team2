@@ -14,7 +14,7 @@ import styles from "../CSS/Popup.module.css"
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
 export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId: string, onClose: () => void, onSignup: () => void }) {
-    const [broughtGameID, setBroughtGameID] = useState("")
+    const [broughtGame, setBroughtGame] = useState<Game | null>(null)
     const [signedUp, setSignedUp] = useState(false)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
@@ -24,27 +24,36 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
         loading
     } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
-    const { value: games } = useLoad<Game[]>(gameAPI.getAll)
+    // This should be changed later to only Get games that the member owns.
+    const { value: memberGames } = useLoad<Game[]>(gameAPI.getAll)
 
-    const postSignup = (game: string) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGameID: game || null})
-    .then(() => {setSignedUp(true), onSignup()})
+    const postSignup = (game: Game | null) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGame: game})
+    .then(() => {
+        setSignedUp(true) 
+        onSignup()
+    })
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
     function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault()
         setRuntimeError(null)
-        postSignup(broughtGameID)
+        postSignup(broughtGame)
+    }
+
+    function selectGame(id: string) {
+        const game = (memberGames ?? []).find(g => g.id == id)
+        setBroughtGame(game ?? null)
     }
 
     const gameInput = (id: string) =>
         <select
             id={id}
-            name="broughtGameID"
-            value={broughtGameID}
-            onChange={e => setBroughtGameID(e.target.value)}
+            name="broughtGame"
+            value={broughtGame?.id ?? ""}
+            onChange={e => selectGame(e.target.value)}
         >
             <option value="">No Game</option>
-            {(games ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
+            {(memberGames ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
         </select>
 
     return (

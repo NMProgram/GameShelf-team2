@@ -11,6 +11,8 @@ internal class SessionSignupConfiguration : IEntityTypeConfiguration<SessionSign
     {
         entity.HasKey(signup => new { signup.SessionID, signup.MemberID });
 
+        entity.HasOne(signup => signup.BroughtGame).WithMany();
+
         // Member needs to be built first
         //entity.HasOne<Member>().WithMany().HasForeignKey(signup => signup.MemberID);
     }
