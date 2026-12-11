@@ -1,0 +1,73 @@
+import useLoad from "../Hooks/useLoad";
+
+import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import * as gameSessionsAPI from "../API/gameSessions"
+
+import Popup from "./Popup"
+import styles from "../CSS/Popup.module.css"
+
+function formatDateTime(iso: string) {
+    return new Date(iso).toLocaleString('en-GB', {
+        weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+    })
+}
+
+function SignupList({ signups }: { signups: Signup[] }) {
+    if (signups.length === 0) {
+        return <p>No signups yet</p>
+    }
+
+    return (
+        <ol className={styles.signupList}>
+            {signups.map(signup => (
+                // memberID needs to change to MemberName later
+                <li key={signup.memberID}>
+                    <span>{signup.memberID}</span>
+                    {signup.broughtGame && (
+                        <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
+                    )}
+                </li>
+            ))}
+        </ol>
+    )
+}
+
+export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
+    const {
+        value: session,
+        error,
+        loading
+    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
+
+    return (
+        <Popup onClose={onClose}>
+            {loading && <p>Loading session...</p>}
+            {!loading && !session && <p>{error ?? "Session not found"}</p>}
+
+            {session && (
+                <>
+                    <h2>{session.title}</h2>
+                    <div className={styles.info}>
+                        <p>{session.place}</p>
+                        <p>{formatDateTime(session.startTime)}</p>
+                    </div>
+
+                    {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
+
+                    <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
+                    <SignupList signups={session.confirmed} />
+
+                    <h3>Waiting list ({session.waitingList.length})</h3>
+                    <SignupList signups={session.waitingList} />
+
+                    <div className={styles.formFooter}>
+                        <button className={styles.signupButton} onClick={onSignup}>
+                            Sign up
+                        </button>
+                    </div>
+                </>
+            )}
+
+        </Popup>
+    )
+}
