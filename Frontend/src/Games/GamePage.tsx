@@ -7,10 +7,13 @@ import GameGrid from "./GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
 import Popup, { PopupButtons } from "./Popup";
+import DeleteButton from "./DeleteButton";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import NoContent from "../Pages/NoContent";
 
 export default function GamePage() {
+    const isCommittee: boolean = true; // placeholder until auth is implemented
+
     const { name } = useParams<string>();
     const [pop, setPop] = useState<boolean>(false);
     const [isDeleted, setIsDeleted] = useState<boolean>(false);
@@ -59,9 +62,11 @@ export default function GamePage() {
             <article className={styles.gamePage}>
                 <h1>{game.name}</h1>
                 <GameGrid game={game} />
-                <button onClick={() => setPop(true)}>Delete Game</button>
+                {isCommittee && <DeleteButton onClick={() => setPop(true)}>Delete Game</DeleteButton>}
             </article>
             <ErrorMessage value={runtimeError}/>
         </>
     )
 }
+
+
