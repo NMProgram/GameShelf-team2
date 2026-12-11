@@ -1,5 +1,5 @@
 export const baseUrl = import.meta.env.VITE_API_URL
 
 export const toError = (response: Response): Promise<Error> => response.json()
-    .then((problem) => new Error(problem.title ?? `Request failed with status ${response.status}`))
+    .then((problem) => new Error(problem.message ?? `Request failed with status ${response.status}`))
     .catch((reason) => new Error(`Request failed with status ${response.status}: ${reason}`))
