@@ -9,4 +9,6 @@ public class GameSession
     public string Place { get; init; } = string.Empty;
     public int SeatCapacity { get; init; } = 1;
     public bool IsCancelled { get; init; } = false;
+
+    public ICollection<SessionSignup> Signups = { get; init; } = [];
 }
