@@ -4,6 +4,8 @@ ARG NODE_VERSION=24.14.0-alpine
 # Use node image
 FROM node:${NODE_VERSION} AS dev
 
+ENV VITE_API_URL=http://localhost:5048
+
 # Set PWD
 WORKDIR /app
 
