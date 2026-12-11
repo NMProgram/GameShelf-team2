@@ -1,8 +1,9 @@
 using Backend.Contexts.Factories;
 using Backend.DTOs;
-using Backend.Exceptions;
 using Backend.Models;
 using Backend.Repos;
+
+using Bogoware.Monads;
 
 namespace Backend.Services;
 
@@ -42,7 +43,7 @@ public class GameSessionService : IGameSessionService
         return sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count)).ToArray();
     }
 
-    public async Task<GameSessionDetailResponse?> GetByID(Guid id)
+    public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
     {
         GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups);
         if (session is null) return null;
@@ -74,26 +75,28 @@ public class GameSessionService : IGameSessionService
         };
     }
 
-    public async Task<SignupResult> SignUp(Guid sessionID, SignupRequest request)
+    public async Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request)
     {
-        GameSession? session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
-        NotFoundException.ThrowIfNull(session);
+        Maybe<GameSession> session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
+        return await session.Match(
+            HandleSignUp(sessionID, request),
+            () => Result.Failure<SignupResult>("You can no longer signup for this session")
+        );
+    }
 
+    private Func<GameSession, Task<Result<SignupResult>>> HandleSignUp(Guid sessionID, SignupRequest request) => async session =>
+    {
         if (session.IsCancelled || session.StartTime <= DateTime.Now)
         {
-            throw new BadRequestException("You can no longer signup for this session");
+            return Result.Failure<SignupResult>("You can no longer signup for this session");
         }
 
         if (session.Signups.Any(signup => signup.MemberID == request.MemberID))
         {
-            throw new BadRequestException("You're already signed up!");
+            return Result.Failure<SignupResult>("You're already signed up!");
         }
 
-        Game? game = null;
-        if (request.BroughtGame is not null)
-        {
-            game = await _games.FirstAsync(g => g.ID == request.BroughtGame.ID) ?? throw new BadRequestException("That game does not exist anymore");
-        }
+        Game? game = request.BroughtGame is null ? null : await _games.FirstAsync(g => g.ID == request.BroughtGame.ID);
 
         int signupCount = session.Signups.Count;
 
@@ -106,8 +109,7 @@ public class GameSessionService : IGameSessionService
         await _signups.SaveAsync();
 
         return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
-    }
-
+    };
 
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
