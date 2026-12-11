@@ -1,4 +1,3 @@
-import useFetch from "../Hooks/useFetch";
 import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 
@@ -19,10 +18,10 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
     const {
-        data: session,
+        value: session,
         error,
         loading
-    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
+    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
     const { value: games } = useLoad<Game[]>(gameAPI.getAll)
 

@@ -1,4 +1,4 @@
-import useFetch from "../Hooks/useFetch";
+import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
@@ -48,10 +48,10 @@ export default function Sessions() {
     const [reloadCount, setReloadCount] = useState(0) 
 
     const { 
-        data: gameSession, 
+        value: gameSession, 
         error, 
         loading, 
-    } = useFetch<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
+    } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
     if (loading && !gameSession)
     {

@@ -1,4 +1,4 @@
-import useFetch from "../Hooks/useFetch";
+import useLoad from "../Hooks/useLoad";
 
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
@@ -34,10 +34,10 @@ function SignupList({ signups }: { signups: Signup[] }) {
 export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
 
     const {
-        data: session,
+        value: session,
         error,
         loading
-    } = useFetch<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
+    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
     return (
         <div className={styles.overlay} onClick={onClose}>
