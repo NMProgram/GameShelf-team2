@@ -6,7 +6,7 @@ import * as gamesAPI from "../API/games"
 import GameGrid from "./GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
-import Popup, { PopupButtons } from "./Popup";
+import Popup from "../Components/Popup";
 import DeleteButton from "./DeleteButton";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import NoContent from "../Pages/NoContent";
@@ -46,24 +46,24 @@ export default function GamePage() {
     }
 
     const deletePopup = (
-        <Popup show={pop}>
+        <Popup onClose={() => setPop(false)}>
             <h2>Delete Game</h2>
             <p>
                 Are you sure you want to delete this game?<br/>
                 This cannot be undone.
             </p>
-            <PopupButtons action="Delete" onActivate={handleDelete} onCancel={() => setPop(false)} />
+            <button onClick={handleDelete} className={styles.confirmButton}>Confirm</button>
         </Popup>
     )
 
     return (
         <>
-            {deletePopup}
             <article className={styles.gamePage}>
                 <h1>{game.name}</h1>
                 <GameGrid game={game} />
                 {isCommittee && <DeleteButton onClick={() => setPop(true)}>Delete Game</DeleteButton>}
             </article>
+            {pop && deletePopup}
             <ErrorMessage value={runtimeError}/>
         </>
     )

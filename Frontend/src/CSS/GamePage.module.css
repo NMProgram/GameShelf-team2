@@ -31,3 +31,16 @@
     border-top: solid black;
     padding-left: 1rem;
 }
+
+.confirmButton {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+	padding: 8px 24px;
+	border: none;
+	border-radius: 24px;
+	background: red;
+    color: black;
+	cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
