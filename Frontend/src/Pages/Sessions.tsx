@@ -73,7 +73,7 @@ export default function Sessions() {
     }
 
     return (
-        <main className={styles.sessionsMain}>
+        <div className={styles.sessionsMain}>
             <div className={styles.sessionsHeading}>
                 <h2>Sessions</h2>
                 <p>Date</p>
@@ -102,6 +102,6 @@ export default function Sessions() {
             {showCreate && (
                 <CreateSessionPopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
             )}
-        </main>
+        </div>
     )
 }
