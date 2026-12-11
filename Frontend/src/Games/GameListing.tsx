@@ -22,7 +22,7 @@ export default function GameListing() {
             </NavButton>
 
             {(games ?? []).map(g => (
-                <NavButton to={`/games/view/${g.name}`}>
+                <NavButton to={`/games/view/${encodeURIComponent(g.name)}`}>
                     <GameBox key={g.name} game={g} />
                 </NavButton>
             ))}

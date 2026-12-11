@@ -1,6 +1,6 @@
 import type { Genre } from "./Genre"
 
-export const getImgUrl = (game: Game) => `https://picsum.photos/seed/${game.name}/1920/1080`
+export const getImgUrl = (game: Game) => `https://picsum.photos/seed/${encodeURIComponent(game.name)}/1920/1080`
 
 export type Game = {
     name: string,

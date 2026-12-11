@@ -52,7 +52,7 @@ export async function getAll(): Promise<Game[]>
 
 export async function getByName(name: string): Promise<Game | null>
 {
-    const response = await fetch(`${baseUrl}/api/games/${name}`);
+    const response = await fetch(`${baseUrl}/api/games/${encodeURIComponent(name)}`);
     if (!response.ok)
     {
         throw await toError(response);
@@ -77,7 +77,7 @@ export async function addGame(game: GameRequest): Promise<string>
 
 export async function deleteGame(name: string): Promise<void>
 {
-    const response = await fetch(`${baseUrl}/api/games/${name}`, {
+    const response = await fetch(`${baseUrl}/api/games/${encodeURIComponent(name)}`, {
         method: "DELETE"
     });
     if (!response.ok)
