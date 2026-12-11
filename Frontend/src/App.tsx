@@ -10,34 +10,6 @@ import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
 
-
-// type Game = {
-// 	name: string,
-// 	publisher: string,
-// 	releaseDate: Date,
-// 	playerCount: Range,
-// 	description: string,
-// 	image: Blob
-// };
-
-// class Range 
-// {
-// 	private min: number
-// 	private max: number
-
-// 	constructor(min: number, max: number)
-// 	{
-// 		this.min = min
-// 		this.max = max
-// 	}
-
-// 	public isInRange(num: number)
-// 	{
-// 		return num >= this.min && num <= this.max
-// 	}
-// }
-
-
 function App() {
 	return (
 		<Routes>
