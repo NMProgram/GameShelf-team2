@@ -1,0 +1,28 @@
+# Set version
+ARG NODE_VERSION=24.14.0-alpine
+
+# Use node image
+FROM node:${NODE_VERSION} AS dev
+
+# Set PWD
+WORKDIR /app
+
+# Cache dependencies
+COPY package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+
+# Change ownership of node modules for .vite dirs
+RUN chown node:node /app/node_modules
+
+# Copy necessary frontend files
+COPY index.html vite.config.ts .
+COPY ./src ./src
+
+# Set non-root user
+USER node
+
+# Expose default port
+EXPOSE 5173
+
+# Run frontend application on any host
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
