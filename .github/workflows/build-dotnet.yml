@@ -17,7 +17,7 @@ jobs:
 
       - name: Build Solution
         working-directory: ./Backend
-        run: dotnet build GameShelf.slnx
+        run: dotnet build GameShelf.slnx --no-restore
 
   lint:
     runs-on: ubuntu-latest
@@ -29,6 +29,7 @@ jobs:
         working-directory: ./Backend
         run: >
           dotnet format GameShelf.slnx 
+          --no-restore
           -v diag 
           --verify-no-changes
 
@@ -40,8 +41,8 @@ jobs:
 
       - name: Run Unit Tests
         working-directory: ./Backend/Testing/UnitTests
-        run: dotnet test
+        run: dotnet test --no-build
       
       - name: Run Integration Tests
         working-directory: ./Backend/Testing/IntegrationTests
-        run: dotnet test
+        run: dotnet test --no-build
