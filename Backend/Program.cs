@@ -36,7 +36,7 @@ static class Program
             throw new InvalidOperationException("Connection string was not found.");
 
         builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
-        builder.Services.AddCors(options => options.AddDefaultPolicy(policy => 
+        builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy
             .WithOrigins("http://localhost:5173")
             .WithHeaders("Content-Type")
