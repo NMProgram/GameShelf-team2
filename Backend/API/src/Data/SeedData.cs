@@ -2,6 +2,8 @@ namespace Backend.Contexts;
 
 using Backend.Contexts.Factories;
 
+using Microsoft.EntityFrameworkCore;
+
 using Models;
 
 public static class SeedData
@@ -11,7 +13,7 @@ public static class SeedData
         using var scope = app.Services.CreateAsyncScope();
         GSContext db = scope.ServiceProvider.GetRequiredService<GSContext>();
         await db.Database.EnsureDeletedAsync();
-        await db.Database.EnsureCreatedAsync();
+        await db.Database.MigrateAsync();
 
         Genre strategy = GenreFactory.Strategy;
         Genre action = GenreFactory.Action;
