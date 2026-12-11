@@ -1,6 +1,7 @@
 namespace Backend;
 
 using Backend.Exceptions;
+using Backend.Models;
 
 using Contexts;
 
@@ -47,6 +48,7 @@ static class Program
     .AddScoped<IGameService, GameService>()
     .AddScoped<IMemberService, MemberService>()
     .AddScoped<IGenreService, GenreService>()
+    .AddScoped<IGameSessionService, GameSessionService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
 

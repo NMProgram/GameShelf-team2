@@ -2,6 +2,7 @@ namespace Backend.DTOs;
 
 public record GameResponse
 {
+    public Guid ID { get; init; }
     public string Name { get; init; } = "";
     public string Publisher { get; init; } = "";
     public int ReleaseYear { get; init; }
