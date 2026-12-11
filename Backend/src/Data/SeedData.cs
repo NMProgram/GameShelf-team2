@@ -19,15 +19,18 @@ public static class SeedData
 
         Game cardguard = GameFactory.Cardguard;
 
+        Game tresZap = GameFactory.TresZap;
+
         Game viva = GameFactory.Viva;
 
         GameGenre[] combinations = [
             new GameGenre { GameID = cardguard.ID, GenreID = action.ID },
             new GameGenre { GameID = viva.ID, GenreID = action.ID },
-            new GameGenre { GameID = cardguard.ID, GenreID = family.ID }
+            new GameGenre { GameID = cardguard.ID, GenreID = family.ID },
+            new GameGenre { GameID = tresZap.ID, GenreID = strategy.ID }
         ];
 
-        await db.Set<Game>().AddRangeAsync(cardguard, viva);
+        await db.Set<Game>().AddRangeAsync(cardguard, viva, tresZap);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(combinations);
         await db.SaveChangesAsync();
