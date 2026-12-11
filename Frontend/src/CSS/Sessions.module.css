@@ -1,7 +1,21 @@
-p, h1, h2, button {
+:root {
+    --session-green: #4B926B;
+    --session-green-highlight: #5ba97e;
+    --session-light: #C2DBCD;
+    
+    --session-spacing: 16px;
+
+    --session-border-radius: 24px;
+}
+
+p, h1, h2, h3, button {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
     margin: 0;
+}
+
+p {
+    font-size: 14px;
 }
 
 .sessionsMain {
@@ -13,28 +27,29 @@ p, h1, h2, button {
     justify-content: space-between;
 }
 
+.sessionCardDescription {
+    color: var(--session-light);
+}
+
 .sessionsContainer {
     display: grid;
     grid-template-columns: repeat(auto-fill, 180px);
     flex-direction: row;
-    gap: 16px;
+    gap: var(--session-spacing);
 }
 
 .sessionCard {
-    background-color: #4B926B;
+    background-color: var(--session-green);
     display: flex;
     flex-direction: column;
-    padding: 12px;
+    padding: var(--session-spacing);
     width: 150px;
     height: 150px;
-    border-radius: 24px;
+    border-radius: var(--session-border-radius);
 }
 
 .sessionCard:hover {
-    background: #5ba97e;
-}
-
-.sessionCard:hover {
+    background: var(--session-green-highlight);
     cursor: pointer;
 }
 
@@ -51,10 +66,10 @@ p, h1, h2, button {
 }
 
 .sessionCardSignup {
-	padding: 8px 12px;
+	padding: 8px var(--session-spacing);;
 	border: none;
-	border-radius: 24px;
-	background: #C2DBCD;
+	border-radius: var(--session-border-radius);
+	background: var(--session-light);
     color: black;
 	cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
@@ -66,7 +81,7 @@ p, h1, h2, button {
 }
 
 .sessionCardDate {
-    margin-top: 12px;
+    margin-top: var(--session-spacing);
     text-align: center;
 }
 
@@ -76,22 +91,22 @@ p, h1, h2, button {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 12px;
+    padding: var(--session-spacing);
     height: 150px;
-    border-radius: 24px;
+    border-radius: var(--session-border-radius);
 }
 
 .createSessionCard h2 {
-    margin: 12px;
+    margin: var(--session-spacing);
     font-size: 32px;
     color: #FFFFFF;
 }
 
 .createSessionButton {
-	padding: 8px 12px;
+	padding: 8px var(--session-spacing);;
 	border: none;
-	border-radius: 24px;
-	background: #C2DBCD;
+	border-radius: var(--session-border-radius);
+	background: var(--session-light);
     color: black;
 	cursor: pointer;
     width: 50%;

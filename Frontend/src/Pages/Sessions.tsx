@@ -14,8 +14,8 @@ function formatDate(iso: string) {
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
     return (
         <div className={styles.sessionCard} onClick={onOpen} role="button" onKeyDown={e => { if (e.key === "Enter") onOpen()}}>
-            <h2>{session.title}</h2>
-            <p>{session.place}</p>
+            <h3>{session.title}</h3>
+            <p className={styles.sessionCardDescription}>{session.place}</p>
 
             <div className={styles.sessionCardFooter}>
                 <span className={styles.sessionCardSeats}>

@@ -1,4 +1,10 @@
-h1, h2, span, label, button {
+:root {
+    --popup-text-light: #AFCBB5;
+    --popup-input: #EAF1EC;
+    --popup-highlight: #C2DBCD;
+}
+
+h1, h2, span, label, button, select {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
 }
@@ -13,50 +19,56 @@ h1, h2, span, label, button {
     z-index: 100;
 }
 
-
 .popup {
     position: relative;
     width: 400px;
     min-height: 100px;
-    padding: 16px;
+    padding: var(--session-spacing);
     padding-bottom: 72px;
-    background-color: #4B926B;
-    border-radius: 20px;
+    background-color: var(--session-green);
+    border-radius: var(--session-border-radius);
     text-align: left;
     color: #A5A5A5;
 }
 
 .popup p {
-    color: #AFCBB5;
+    color: var(--popup-text-light);
     font-weight: 500;
+    margin: 0;
 }
 
 .popup h2 {
     color: #FFFFFF;
+    margin: 0;
 }
 
 .popup h3 {
-    margin: 20px 0 8px;
+    margin: var(--session-spacing) 0;
     font-weight: 500;
     color: #ffffff;
 }
 
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
 .info p {
-    color: #AFCBB5;
+    color: var(--popup-text-light);
     font-weight: 500;
 }
 
 .signupList {
     margin: 0;
-    padding-left: 20px;
+    padding-left: var(--session-spacing);
 }
 
 .signupList li {
     margin-bottom: 6px;
-    color: #AFCBB5;
+    color: var(--popup-text-light);
     font-weight: 500;
 }
-
 
 .broughtGame {
     color: white;
@@ -66,26 +78,26 @@ h1, h2, span, label, button {
     color: red;
 }
 
-.info {
-    display: flex;
-    justify-content: space-between;
-
-}
-
 .close {
     position: absolute;
-    right: 16px;
-    width: 28px;
-    height: 28px;
+    right: var(--session-spacing);
+    width: 32px;
+    height: 32px;
     border-radius: 20%;
     border: none;  
     background-color: #dc1414;
+    color: white;
     font-weight: 900;
     font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .close:hover {
     cursor: pointer;
+    background-color: #ef2b2b;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .signupButton {
@@ -95,7 +107,7 @@ h1, h2, span, label, button {
 	padding: 8px 24px;
 	border: none;
 	border-radius: 24px;
-	background: #C2DBCD;
+	background: var(--popup-text-light);
     color: black;
 	cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
@@ -108,29 +120,18 @@ h1, h2, span, label, button {
 
 
 .popup form div select {
-    margin-top: 12px;
+    margin-top: var(--session-spacing);
     width: 100%;
-    padding: 10px 40px 10px 14px;
-    border: 2px solid #C2DBCD;
-    border-radius: 12px;
-    background-color: #EAF1EC;
+    padding: 12px var(--session-spacing);
+    border: 2px solid var(--popup-highlight);
+    border-radius: var(--session-border-radius);
+    background-color: var(--popup-input);
     color: #111111;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
     cursor: pointer;
-
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234B926B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
 }
 
-.popup form div select:hover {
-    border-color: #FFFFFF;
-}
-
-.popup form div select:focus {
+.popup form div select:focus,
+.popup form div input:focus {
     outline: none;
     border-color: #FFFFFF;
     box-shadow: 0 0 0 3px #A8E6B8;
@@ -141,31 +142,23 @@ h1, h2, span, label, button {
     background-color: transparent;
     border: none;
     padding: 0;
-    margin: 0 0 12px;
 }
 
 .popup form div label {
     display: block;
     width: auto;
     text-align: left;
-    color: #AFCBB5;
-    font-weight: 600;
+    color: var(--popup-text-light);
 }
 
 .popup form div input {
     width: 100%;
     box-sizing: border-box;
     margin-top: 4px;
-    padding: 10px 14px;
-    border: 2px solid #C2DBCD;
+    padding: 12px var(--session-spacing);
+    border: 2px solid var(--popup-highlight);
     border-radius: 12px;
-    background-color: #EAF1EC;
+    background-color: var(--popup-input);;
     color: #111111;
     font-size: 16px;
-}
-
-.popup form div input:focus {
-    outline: none;
-    border-color: #FFFFFF;
-    box-shadow: 0 0 0 3px #A8E6B8;
 }
