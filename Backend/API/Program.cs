@@ -33,13 +33,13 @@ static class Program
 
         builder.Services.AddControllers();
 
-        string conString = builder.Configuration.GetConnectionString("Default") ??
+        string conString = builder.Configuration.GetConnectionString("DefaultConnection") ??
             throw new InvalidOperationException("Connection string was not found.");
 
-        builder.Services.AddDbContext<GSContext>(options => options.UseSqlite(conString));
+        builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
         builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy
-            .WithOrigins("http://localhost:5173")
+            .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
             .WithHeaders("Content-Type")
             .WithMethods("DELETE")));
         HandleServices(builder);
