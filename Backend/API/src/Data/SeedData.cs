@@ -2,8 +2,6 @@ namespace Backend.Contexts;
 
 using Backend.Contexts.Factories;
 
-using Microsoft.EntityFrameworkCore;
-
 using Models;
 
 public static class SeedData

@@ -1,11 +1,11 @@
+namespace Backend.Services;
+
 using Backend.Contexts.Factories;
 using Backend.DTOs;
 using Backend.Models;
 using Backend.Repos;
 
 using Bogoware.Monads;
-
-namespace Backend.Services;
 
 public class GameSessionService : IGameSessionService
 {
@@ -40,7 +40,7 @@ public class GameSessionService : IGameSessionService
         DateTimeOffset now = DateTimeOffset.UtcNow;
         ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups);
 
-        return sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count)).ToArray();
+        return [.. sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count))];
     }
 
     public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
@@ -48,7 +48,7 @@ public class GameSessionService : IGameSessionService
         GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups);
         if (session is null) return null;
 
-        List<SessionSignup> signups = session.Signups.OrderBy(signup => signup.CreationDate).ToList();
+        List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
 
         GameSessionResponse response = ToResponse(session, signups.Count);
 
@@ -64,14 +64,12 @@ public class GameSessionService : IGameSessionService
             SeatCapacity = response.SeatCapacity,
             IsCancelled = response.IsCancelled,
 
-            Confirmed = signups
+            Confirmed = [.. signups
                 .Take(session.SeatCapacity)
-                .Select(ToSignup)
-                .ToArray(),
-            WaitingList = signups
+                .Select(ToSignup)],
+            WaitingList = [.. signups
                 .Skip(session.SeatCapacity)
-                .Select(ToSignup)
-                .ToArray()
+                .Select(ToSignup)]
         };
     }
 

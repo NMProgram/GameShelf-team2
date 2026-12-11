@@ -6,10 +6,6 @@ using Bogoware.Monads;
 
 using DTOs;
 
-using Exceptions;
-
-using Microsoft.AspNetCore.Razor.TagHelpers;
-
 using Models;
 
 using Repos;
@@ -42,7 +38,7 @@ public class GameService : IGameService
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
         ICollection<Game> games = await _games.ManyAsync(_ => true, g => g.Genres);
-        return games.Select(ToResponse).ToArray();
+        return [.. games.Select(ToResponse)];
     }
 
     public async Task<Result<GameResponse>> AddGame(GameRequest req)

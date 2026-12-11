@@ -20,6 +20,6 @@ public class GenreService : IGenreService
     public async Task<ICollection<GenreResponse>> GetAllGenres()
     {
         ICollection<Genre> genres = await _genres.ManyAsync(_ => true, g => g.Games);
-        return genres.Select(ToResponse).ToArray();
+        return [.. genres.Select(ToResponse)];
     }
 }

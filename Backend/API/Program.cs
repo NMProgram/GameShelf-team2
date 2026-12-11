@@ -1,7 +1,6 @@
 namespace Backend;
 
 using Backend.Exceptions;
-using Backend.Models;
 
 using Contexts;
 
