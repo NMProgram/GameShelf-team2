@@ -10,5 +10,5 @@ public class GameSession
     public int SeatCapacity { get; init; } = 1;
     public bool IsCancelled { get; init; } = false;
 
-    public ICollection<SessionSignup> Signups = { get; init; } = [];
+    public ICollection<SessionSignup> Signups { get; init; } = [];
 }

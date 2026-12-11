@@ -37,22 +37,17 @@ public class GameSessionService : IGameSessionService
     public async Task<GameSessionResponse[]> GetUpcoming()
     {
         DateTime now = DateTime.Now;
-        ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now);
+        ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups);
 
-        List<Guid> sessionIDs = sessions.Select(s => s.ID).ToList();
-        ICollection<SessionSignup> signups = await _signups.ManyAsync(signup => sessionIDs.Contains(signup.SessionID));
-
-        return sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, signups.Count(signup => signup.SessionID == s.ID))).ToArray();
+        return sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count)).ToArray();
     }
 
     public async Task<GameSessionDetailResponse?> GetByID(Guid id)
     {
-        GameSession? session = await _repo.FirstAsync(s => s.ID == id);
+        GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups);
         if (session is null) return null;
 
-        List<SessionSignup> signups = (await _signups.ManyAsync(signup => signup.SessionID == id, signup => signup.BroughtGame!))
-        .OrderBy(signup => signup.CreationDate)
-        .ToList();
+        List<SessionSignup> signups = session.Signups.OrderBy(signup => signup.CreationDate).ToList();
 
         GameSessionResponse response = ToResponse(session, signups.Count);
 
@@ -68,7 +63,6 @@ public class GameSessionService : IGameSessionService
             SeatCapacity = response.SeatCapacity,
             IsCancelled = response.IsCancelled,
 
-            // The first people who signed up have a confirmed seat, the rest are in the waitinglist
             Confirmed = signups
                 .Take(session.SeatCapacity)
                 .Select(ToSignup)
@@ -82,7 +76,7 @@ public class GameSessionService : IGameSessionService
 
     public async Task<SignupResult> SignUp(Guid sessionID, SignupRequest request)
     {
-        GameSession? session = await _repo.FirstAsync(s => s.ID == sessionID);
+        GameSession? session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
         NotFoundException.ThrowIfNull(session);
 
         if (session.IsCancelled || session.StartTime <= DateTime.Now)
@@ -90,8 +84,7 @@ public class GameSessionService : IGameSessionService
             throw new BadRequestException("You can no longer signup for this session");
         }
 
-        ICollection<SessionSignup> existing = await _signups.ManyAsync(signup => signup.SessionID == sessionID);
-        if (existing.Any(signup => signup.MemberID == request.MemberID))
+        if (session.Signups.Any(signup => signup.MemberID == request.MemberID))
         {
             throw new BadRequestException("You're already signed up!");
         }
@@ -99,12 +92,10 @@ public class GameSessionService : IGameSessionService
         Game? game = null;
         if (request.BroughtGame is not null)
         {
-            game = await _games.FirstAsync(g => g.ID == request.BroughtGame.ID);
-            if (game is null)
-            {
-                throw new BadRequestException("That game does not exist anymore");
-            }
+            game = await _games.FirstAsync(g => g.ID == request.BroughtGame.ID) ?? throw new BadRequestException("That game does not exist anymore");
         }
+
+        int signupCount = session.Signups.Count;
 
         _signups.Add(new SessionSignup
         {
@@ -114,7 +105,7 @@ public class GameSessionService : IGameSessionService
         });
         await _signups.SaveAsync();
 
-        return existing.Count < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
+        return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
     }
 
 
