@@ -6,9 +6,10 @@ import type { Game } from "../Types/Game"
 import * as gameSessionsAPI from "../API/gameSessions"
 import * as gameAPI from "../API/games"
 
+import Popup from "./Popup"
 import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
-import styles from "../CSS/SessionPopup.module.css"
+import styles from "../CSS/Popup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
@@ -47,33 +48,28 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
         </select>
 
     return (
-        <div className={styles.overlay} onClick={onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
-                <button className={styles.close} onClick={onClose}>x</button>
+        <Popup onClose={onClose}>
+            {loading && <p>Loading session...</p>}
+            {!loading && !session && <p>{error ?? "Session not found"}</p>}
 
-                {loading && <p>Loading session...</p>}
-                {!loading && !session && <p>{error ?? "Session not found"}</p>}
+            {session && (
+                <>
+                    <h2>{session.title} - Signup</h2>
+                    <form onSubmit={handleSubmit}> 
+                        <Field label="What game will you bring?">{gameInput}</Field>
 
-                {session && (
-                    <>
-                        <h2>{session.title} - Signup</h2>
-                        <form onSubmit={handleSubmit}> 
-                            <Field label="What game will you bring?">{gameInput}</Field>
+                        {signedUp && <p>You've signed up!</p>}
+                        <ErrorMessage value={runtimeError} />
 
-                            {signedUp && <p>You've signed up!</p>}
-                            <ErrorMessage value={runtimeError} />
+                        <div className={styles.formFooter}>
+                            <button type="submit" className={styles.signupButton}>
+                                Sign Up
+                            </button>
+                        </div>
 
-                            <div className={styles.formFooter}>
-                                <button type="submit" className={styles.signupButton}>
-                                    Sign Up
-                                </button>
-                            </div>
-
-                        </form>
-                    </>
-                )}
-
-            </div>
-        </div>
+                    </form>
+                </>
+            )}
+        </Popup>
     )
 }

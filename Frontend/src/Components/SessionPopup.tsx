@@ -3,7 +3,8 @@ import useLoad from "../Hooks/useLoad";
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
 
-import styles from "../CSS/SessionPopup.module.css"
+import Popup from "./Popup"
+import styles from "../CSS/Popup.module.css"
 
 function formatDateTime(iso: string) {
     return new Date(iso).toLocaleString('en-GB', {
@@ -32,7 +33,6 @@ function SignupList({ signups }: { signups: Signup[] }) {
 }
 
 export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
-
     const {
         value: session,
         error,
@@ -40,38 +40,34 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
     } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
     return (
-        <div className={styles.overlay} onClick={onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
-                <button className={styles.close} onClick={onClose}>x</button>
+        <Popup onClose={onClose}>
+            {loading && <p>Loading session...</p>}
+            {!loading && !session && <p>{error ?? "Session not found"}</p>}
 
-                {loading && <p>Loading session...</p>}
-                {!loading && !session && <p>{error ?? "Session not found"}</p>}
+            {session && (
+                <>
+                    <h2>{session.title}</h2>
+                    <div className={styles.info}>
+                        <p>{session.place}</p>
+                        <p>{formatDateTime(session.startTime)}</p>
+                    </div>
 
-                {session && (
-                    <>
-                        <h2>{session.title}</h2>
-                        <div className={styles.info}>
-                            <p>{session.place}</p>
-                            <p>{formatDateTime(session.startTime)}</p>
-                        </div>
+                    {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
 
-                        {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
+                    <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
+                    <SignupList signups={session.confirmed} />
 
-                        <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
-                        <SignupList signups={session.confirmed} />
+                    <h3>Waiting list ({session.waitingList.length})</h3>
+                    <SignupList signups={session.waitingList} />
 
-                        <h3>Waiting list ({session.waitingList.length})</h3>
-                        <SignupList signups={session.waitingList} />
+                    <div className={styles.formFooter}>
+                        <button className={styles.signupButton} onClick={onSignup}>
+                            Sign up
+                        </button>
+                    </div>
+                </>
+            )}
 
-                        <div className={styles.formFooter}>
-                            <button className={styles.signupButton} onClick={onSignup}>
-                                Sign up
-                            </button>
-                        </div>
-                    </>
-                )}
-
-            </div>
-        </div>
+        </Popup>
     )
 }

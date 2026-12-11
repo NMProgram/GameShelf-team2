@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { CreateSessionRequest } from "../API/gameSessions";
 import * as gameSessionAPI from "../API/gameSessions";
 
+import Popup from "./Popup"
 import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import styles from "../CSS/SessionPopup.module.css";
@@ -82,27 +83,23 @@ export function CreateSessionPopup({ onClose, onCreated }: { onClose: () => void
         />
 
     return (
-        <div className={styles.overlay} onClick={onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
-                <button className={styles.close} onClick={onClose}>x</button>
+        <Popup onClose={onClose}>
+            <h2>Create Session</h2>
+            <form onSubmit={handleSubmit}>
+                <Field label="Title: ">{titleInput}</Field>
+                <Field label="Place: ">{placeInput}</Field>
+                <Field label="Start Time: ">{startTimeInput}</Field>
+                <Field label="Seats: ">{seatCapacityInput}</Field>
 
-                <h2>Create Session</h2>
-                <form onSubmit={handleSubmit}>
-                    <Field label="Title: ">{titleInput}</Field>
-                    <Field label="Place: ">{placeInput}</Field>
-                    <Field label="Start Time: ">{startTimeInput}</Field>
-                    <Field label="Seats: ">{seatCapacityInput}</Field>
+                <ErrorMessage value={runtimeError} />
 
-                    <ErrorMessage value={runtimeError} />
+                <div className={styles.formFooter}>
+                    <button type="submit" className={styles.signupButton}>
+                        Create Session
+                    </button>
+                </div>
 
-                    <div className={styles.formFooter}>
-                        <button type="submit" className={styles.signupButton}>
-                            Create Session
-                        </button>
-                    </div>
-
-                </form>
-            </div>  
-        </div>
+            </form>
+        </Popup>
     )
 }
