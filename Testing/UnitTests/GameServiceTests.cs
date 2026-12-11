@@ -73,7 +73,7 @@ public class GameServiceTests
     }
 
     [Fact]
-    public async Task DeleteByName_NotFound_ReturnsTrue()
+    public async Task DeleteByName_NotFound_ReturnsFalse()
     {
         // Setup
         string name = "Nothing";
