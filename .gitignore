@@ -3,4 +3,5 @@ obj/
 node_modules/
 *.db*
 *.rest
-.DS_store
+.DS_Store
+

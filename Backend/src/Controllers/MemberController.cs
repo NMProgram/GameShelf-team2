@@ -1,5 +1,7 @@
 namespace Backend.Controllers;
 
+using Backend.Models;
+
 using DTOs;
 
 using Microsoft.AspNetCore.Mvc;
@@ -12,9 +14,35 @@ using Services;
 public class MemberController(IMemberService service) : Controller
 {
     [HttpPost]
-    public async Task<ActionResult<MemberRequest>> AddMember(MemberRequest memberRequest)
+    public async Task<ActionResult<MemberResponse>> AddMember(MemberRequest memberRequest)
     {
-        await service.AddMember(memberRequest);
-        return Created(); // should be changed when GET method is defined
+        var member = await service.AddMember(memberRequest);
+        if (member == null) return BadRequest();
+        return CreatedAtAction(nameof(GetMemberByEmail), new { email = member.Email }, member); // should be changed when GET method is defined
+    }
+
+    [HttpGet("{email}")]
+    public async Task<ActionResult<MemberResponse>> GetMemberByEmail(string email)
+    {
+        var member = await service.GetMemberByEmail(email);
+        if (member is null) return NotFound();
+        return Ok(member);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<ICollection<MemberResponse>>> GetAllMembers()
+    {
+        var members = await service.GetAllMembers();
+        return Ok(members);
+    }
+
+
+    [HttpPost("login")]
+    public async Task<ActionResult<MemberResponse>> Login(LoginRequest loginRequest)
+    {
+        MemberResponse? member = await service.Login(loginRequest);
+
+        if (member is null) return Unauthorized();
+        return Ok(member);
     }
 }
