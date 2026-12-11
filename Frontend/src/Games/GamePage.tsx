@@ -1,18 +1,28 @@
 import type { Game } from "../Types/Game";
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 import useLoad from "../Hooks/useLoad";
+import { useState } from "react";
 import * as gamesAPI from "../API/games"
 import GameGrid from "./GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
+import Popup, { PopupButtons } from "./Popup";
+import ErrorMessage from "../FormComponents/ErrorMessage";
+import NoContent from "../Pages/NoContent";
 
 export default function GamePage() {
     const { name } = useParams<string>();
-    const nav = useNavigate();
+    const [pop, setPop] = useState<boolean>(false);
+    const [isDeleted, setIsDeleted] = useState<boolean>(false);
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const {
         value: game,
         loading: loading
     } = useLoad<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
+
+    if (isDeleted) {
+        return <NoContent />
+    }
 
     if (loading) {
         return <p>Loading Game...</p>
@@ -25,19 +35,33 @@ export default function GamePage() {
     const handleDelete = async () => {
         try {
             await gamesAPI.deleteGame(game.name);
-            alert("Removed game!")
-            nav("/")
+            setIsDeleted(true);
         }
         catch (err) {
-            console.error(err);
+            setRuntimeError(err instanceof Error ? err.message : "Could not delete game.")
         }
     }
 
+    const deletePopup = (
+        <Popup show={pop}>
+            <h2>Delete Game</h2>
+            <p>
+                Are you sure you want to delete this game?<br/>
+                This cannot be undone.
+            </p>
+            <PopupButtons action="Delete" onActivate={handleDelete} onCancel={() => setPop(false)} />
+        </Popup>
+    )
+
     return (
-        <article className={styles.gamePage}>
-            <h1>{game.name}</h1>
-            <GameGrid game={game} />
-            <button onClick={handleDelete}>Delete me!</button>
-        </article>
+        <>
+            {deletePopup}
+            <article className={styles.gamePage}>
+                <h1>{game.name}</h1>
+                <GameGrid game={game} />
+                <button onClick={() => setPop(true)}>Delete Game</button>
+            </article>
+            <ErrorMessage value={runtimeError}/>
+        </>
     )
 }
