@@ -4,6 +4,7 @@ import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
 
 import Popup from "./Popup"
+import CardPopup from "./CardPopup"
 import styles from "../CSS/Popup.module.css"
 
 function formatDateTime(iso: string) {
@@ -36,38 +37,36 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
     const {
         value: session,
         error,
-        loading
     } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
+    if (!session) {
+        return (
+            <Popup onClose={onClose}>
+                <p>{error ?? "Loading session..."}</p>
+            </Popup>
+        )
+    }
+
     return (
-        <Popup onClose={onClose}>
-            {loading && <p>Loading session...</p>}
-            {!loading && !session && <p>{error ?? "Session not found"}</p>}
+        <CardPopup
+            title={session.title}
+            buttonText="Sign up"
+            onButtonClick={onSignup}
+            onClose={onClose}
+        >
 
-            {session && (
-                <>
-                    <h2>{session.title}</h2>
-                    <div className={styles.info}>
-                        <p>{session.place}</p>
-                        <p>{formatDateTime(session.startTime)}</p>
-                    </div>
+            {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
 
-                    {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
+            <div className={styles.info}>
+                <p>{session.place}</p>
+                <p>{formatDateTime(session.startTime)}</p>
+            </div>
 
-                    <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
-                    <SignupList signups={session.confirmed} />
+            <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
+            <SignupList signups={session.confirmed} />
 
-                    <h3>Waiting list ({session.waitingList.length})</h3>
-                    <SignupList signups={session.waitingList} />
-
-                    <div className={styles.formFooter}>
-                        <button className={styles.signupButton} onClick={onSignup}>
-                            Sign up
-                        </button>
-                    </div>
-                </>
-            )}
-
-        </Popup>
+            <h3>Waiting list ({session.waitingList.length})</h3>
+            <SignupList signups={session.waitingList} />
+        </CardPopup>
     )
 }

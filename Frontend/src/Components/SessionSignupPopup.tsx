@@ -7,9 +7,8 @@ import * as gameSessionsAPI from "../API/gameSessions"
 import * as gameAPI from "../API/games"
 
 import Popup from "./Popup"
+import FormPopup from "./FormPopup"
 import Field from "../FormComponents/Field"
-import ErrorMessage from "../FormComponents/ErrorMessage";
-import styles from "../CSS/Popup.module.css"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
@@ -21,7 +20,6 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     const {
         value: session,
         error,
-        loading
     } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
     // This should be changed later to only Get games that the member owns.
@@ -34,8 +32,7 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     })
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        event.preventDefault()
+    function handleSubmit() {
         setRuntimeError(null)
         postSignup(broughtGame)
     }
@@ -56,29 +53,24 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
             {(memberGames ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
         </select>
 
+    if (!session) {
+        return (
+            <Popup onClose={onClose}>
+                <p>{error ?? "Loading session..."}</p>
+            </Popup>
+        )
+    }
+
     return (
-        <Popup onClose={onClose}>
-            {loading && <p>Loading session...</p>}
-            {!loading && !session && <p>{error ?? "Session not found"}</p>}
-
-            {session && (
-                <>
-                    <h2>{session.title} - Signup</h2>
-                    <form onSubmit={handleSubmit}> 
-                        <Field label="What game will you bring?">{gameInput}</Field>
-
-                        {signedUp && <p>You've signed up!</p>}
-                        <ErrorMessage value={runtimeError} />
-
-                        <div className={styles.formFooter}>
-                            <button type="submit" className={styles.signupButton}>
-                                Sign Up
-                            </button>
-                        </div>
-
-                    </form>
-                </>
-            )}
-        </Popup>
+        <FormPopup
+            title={`${session.title} - Signup`}
+            buttonText="Sign Up"
+            error={runtimeError}
+            onSubmit={handleSubmit}
+            onClose={onClose}
+        >
+            <Field label="What game will you bring?">{gameInput}</Field>
+            {signedUp && <p>You've signed up!</p>}
+        </FormPopup>
     )
 }

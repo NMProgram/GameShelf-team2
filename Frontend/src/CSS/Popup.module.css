@@ -23,10 +23,10 @@ h1, h2, span, label, button, select {
     position: relative;
     width: 400px;
     min-height: 100px;
-    padding: var(--session-spacing);
+    padding: var(--card-spacing);
     padding-bottom: 72px;
-    background-color: var(--session-green);
-    border-radius: var(--session-border-radius);
+    background-color: var(--card-green);
+    border-radius: var(--card-border-radius);
     text-align: left;
     color: #A5A5A5;
 }
@@ -43,7 +43,7 @@ h1, h2, span, label, button, select {
 }
 
 .popup h3 {
-    margin: var(--session-spacing) 0;
+    margin: var(--card-spacing) 0;
     font-weight: 500;
     color: #ffffff;
 }
@@ -61,7 +61,7 @@ h1, h2, span, label, button, select {
 
 .signupList {
     margin: 0;
-    padding-left: var(--session-spacing);
+    padding-left: var(--card-spacing);
 }
 
 .signupList li {
@@ -80,7 +80,7 @@ h1, h2, span, label, button, select {
 
 .close {
     position: absolute;
-    right: var(--session-spacing);
+    right: var(--card-spacing);
     width: 32px;
     height: 32px;
     border-radius: 20%;
@@ -100,7 +100,7 @@ h1, h2, span, label, button, select {
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.signupButton {
+.popupButton {
     position: absolute;
     right: 16px;
     bottom: 16px;
@@ -113,18 +113,18 @@ h1, h2, span, label, button, select {
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.signupButton:hover {
+.popupButton:hover {
     transform: scale(1.15);
     background: #FFFFFF;
 }
 
 
 .popup form div select {
-    margin-top: var(--session-spacing);
+    margin-top: var(--card-spacing);
     width: 100%;
-    padding: 12px var(--session-spacing);
+    padding: 12px var(--card-spacing);
     border: 2px solid var(--popup-highlight);
-    border-radius: var(--session-border-radius);
+    border-radius: var(--card-border-radius);
     background-color: var(--popup-input);
     color: #111111;
     cursor: pointer;
@@ -155,7 +155,7 @@ h1, h2, span, label, button, select {
     width: 100%;
     box-sizing: border-box;
     margin-top: 4px;
-    padding: 12px var(--session-spacing);
+    padding: 12px var(--card-spacing);
     border: 2px solid var(--popup-highlight);
     border-radius: 12px;
     background-color: var(--popup-input);;

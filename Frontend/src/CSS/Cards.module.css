@@ -1,11 +1,11 @@
 :root {
-    --session-green: #4B926B;
-    --session-green-highlight: #5ba97e;
-    --session-light: #C2DBCD;
-    
-    --session-spacing: 16px;
+    --card-green: #4B926B;
+    --card-green-highlight: #5BA97E;
+    --card-light: #C2DBCD;
 
-    --session-border-radius: 24px;
+    --card-spacing: 16px;
+
+    --card-border-radius: 24px;
 }
 
 p, h1, h2, h3, button {
@@ -18,43 +18,43 @@ p {
     font-size: 14px;
 }
 
-.sessionsMain {
+.cardsMain {
     padding: 32px;
 }
 
-.sessionsHeading {
+.cardsHeading {
     display: flex;
     justify-content: space-between;
 }
 
-.sessionCardDescription {
-    color: var(--session-light);
+.cardDescription {
+    color: var(--card-light);
 }
 
-.sessionsContainer {
+.cardsContainer {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     flex-direction: row;
-    gap: var(--session-spacing);
+    gap: var(--card-spacing);
 }
 
-.sessionCard {
+.card {
     box-sizing: border-box;
-    background-color: var(--session-green);
+    background-color: var(--card-green);
     display: flex;
     flex-direction: column;
-    padding: var(--session-spacing);
+    padding: var(--card-spacing);
     width: 100%;
     min-height: 150px;
-    border-radius: var(--session-border-radius);
+    border-radius: var(--card-border-radius);
 }
 
-.sessionCard:hover {
-    background: var(--session-green-highlight);
+.card:hover {
+    background: var(--card-green-highlight);
     cursor: pointer;
 }
 
-.sessionCardFooter {
+.cardFooter {
     margin-top: auto;
     box-sizing: border-box;
     display: flex;
@@ -62,52 +62,52 @@ p {
     align-items: center;
 }
 
-.sessionCardSeats p {
+.cardSeats p {
     color: white;
 }
 
-.sessionCardSignup {
-	padding: 8px var(--session-spacing);;
+.cardButton {
+	padding: 8px var(--card-spacing);;
 	border: none;
-	border-radius: var(--session-border-radius);
-	background: var(--session-light);
+	border-radius: var(--card-border-radius);
+	background: var(--card-light);
     color: black;
 	cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.sessionCardSignup:hover {
+.cardButton:hover {
     transform: scale(1.15);
     background: #FFFFFF;
 }
 
-.sessionCardDate {
-    margin-top: var(--session-spacing);
+.cardDate {
+    margin-top: var(--card-spacing);
     text-align: center;
 }
 
-.createSessionCard {
+.createCard {
     grid-column: span 2;
     background: linear-gradient(120deg, #4FA3B0 0%, #3771a1 35%, #4B926B 70%, #8FE36A 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: var(--session-spacing);
+    padding: var(--card-spacing);
     min-height: 150px;
-    border-radius: var(--session-border-radius);
+    border-radius: var(--card-border-radius);
 }
 
-.createSessionCard h2 {
-    margin: var(--session-spacing);
+.createCard h2 {
+    margin: var(--card-spacing);
     font-size: 32px;
     color: #FFFFFF;
 }
 
-.createSessionButton {
-	padding: 8px var(--session-spacing);;
+.createCardButton {
+	padding: 8px var(--card-spacing);;
 	border: none;
-	border-radius: var(--session-border-radius);
-	background: var(--session-light);
+	border-radius: var(--card-border-radius);
+	background: var(--card-light);
     color: black;
 	cursor: pointer;
     width: 50%;
@@ -115,23 +115,23 @@ p {
 }
 
 @media (max-width: 600px) {
-.sessionsMain {
+.cardsMain {
     padding: 32px;
 }
 
-.sessionsContainer {
+.cardsContainer {
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 }
 
-.createSessionCard {
+.createCard {
     grid-column: span 1;
 }
 
-.createSessionCard h2 {
+.createCard h2 {
     font-size: 24px;
 }
 
-.createSessionButton {
+.createCardButton {
     width: 100%;
 }
 
