@@ -146,8 +146,8 @@ export default function GameForm() {
                 <Field label="Description: ">{descriptionInput}</Field>
                 <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
             </fieldset>
-            <ErrorMessage value={runtimeError} />
             <SubmitButton />
+            <ErrorMessage value={runtimeError} />
         </form>
     )
 }

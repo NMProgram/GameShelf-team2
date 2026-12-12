@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Testing/IntegrationTests/IntegrationTests.csproj" />
+  <Project Path="Testing/UnitTests/Testing.csproj" />
+  <Project Path="API/API.csproj" />
+</Solution>

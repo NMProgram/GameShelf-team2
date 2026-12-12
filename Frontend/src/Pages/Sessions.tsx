@@ -41,7 +41,12 @@ export default function Sessions() {
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
-    if (loading && !gameSession)
+    if (loading)
+    {
+        return <p>Loading Sessions...</p>
+    }
+
+    if (!gameSession)
     {
         return <p>{error ?? "Sessions not found"}</p>
     }
