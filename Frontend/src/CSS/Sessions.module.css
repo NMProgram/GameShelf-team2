@@ -33,18 +33,19 @@ p {
 
 .sessionsContainer {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 180px);
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     flex-direction: row;
     gap: var(--session-spacing);
 }
 
 .sessionCard {
+    box-sizing: border-box;
     background-color: var(--session-green);
     display: flex;
     flex-direction: column;
     padding: var(--session-spacing);
-    width: 150px;
-    height: 150px;
+    width: 100%;
+    min-height: 150px;
     border-radius: var(--session-border-radius);
 }
 
@@ -92,7 +93,7 @@ p {
     flex-direction: column;
     justify-content: space-between;
     padding: var(--session-spacing);
-    height: 150px;
+    min-height: 150px;
     border-radius: var(--session-border-radius);
 }
 
@@ -111,4 +112,27 @@ p {
 	cursor: pointer;
     width: 50%;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (max-width: 600px) {
+.sessionsMain {
+    padding: 32px;
+}
+
+.sessionsContainer {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.createSessionCard {
+    grid-column: span 1;
+}
+
+.createSessionCard h2 {
+    font-size: 24px;
+}
+
+.createSessionButton {
+    width: 100%;
+}
+
 }
