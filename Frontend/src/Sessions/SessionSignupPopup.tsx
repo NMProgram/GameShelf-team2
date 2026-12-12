@@ -6,8 +6,8 @@ import type { Game } from "../Types/Game"
 import * as gameSessionsAPI from "../API/gameSessions"
 import * as gameAPI from "../API/games"
 
-import Popup from "./Popup"
-import FormPopup from "./FormPopup"
+import Popup from "../Components/Popup"
+import FormPopup from "../Components/FormPopup"
 import Field from "../FormComponents/Field"
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"

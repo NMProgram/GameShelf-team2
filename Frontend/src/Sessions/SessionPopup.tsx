@@ -3,8 +3,8 @@ import useLoad from "../Hooks/useLoad";
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
 
-import Popup from "./Popup"
-import CardPopup from "./CardPopup"
+import Popup from "../Components/Popup"
+import CardPopup from "../Components/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
 function formatDateTime(iso: string) {

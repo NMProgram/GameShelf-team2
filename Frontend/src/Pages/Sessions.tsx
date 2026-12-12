@@ -4,9 +4,9 @@ import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
 import Card from "../Components/Card"
 import CreateCard from "../Components/CreateCard"
-import { SessionPopup } from "../Components/SessionPopup"
-import { SessionSignupPopup } from "../Components/SessionSignupPopup"
-import { SessionCreatePopup } from "../Components/CreateSessionPopup"
+import { SessionPopup } from "../Sessions/SessionPopup"
+import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
+import { SessionCreatePopup } from "../Sessions/CreateSessionPopup"
 import styles from "../CSS/Cards.module.css"
 
 function formatDate(iso: string) {

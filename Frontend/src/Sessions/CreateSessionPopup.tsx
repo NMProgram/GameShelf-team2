@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { CreateSessionRequest } from "../API/gameSessions";
 import * as gameSessionAPI from "../API/gameSessions";
 
-import FormPopup from "./FormPopup";
+import FormPopup from "../Components/FormPopup";
 import Field from "../FormComponents/Field";
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
