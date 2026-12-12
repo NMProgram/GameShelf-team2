@@ -3,45 +3,46 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Build
     steps:
       - name: Install .NET
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
-      - name: Checkout
-        uses: actions/checkout@v6
+
+      - uses: actions/checkout@v6
+
+      - name: Restore NuGet Packages
+        working-directory: ./Backend
+        run: dotnet restore
+
       - name: Build Solution
-        run: dotnet build GameShelf.slnx
+        working-directory: ./Backend
+        run: dotnet build GameShelf.slnx --no-restore
 
   lint:
     runs-on: ubuntu-latest
-    name: Run formatter
     needs: build
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Run linter
-        run: |
-          dotnet format GameShelf.slnx -v diag --verify-no-changes
+      - uses: actions/checkout@v7
 
-  unit_test:
+      - name: Run linter
+        working-directory: ./Backend
+        run: >
+          dotnet format GameShelf.slnx 
+          --no-restore
+          -v diag 
+          --verify-no-changes
+
+  test:
     runs-on: ubuntu-latest
-    name: Run Unit Tests
-    needs: build
+    needs: lint
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+
       - name: Run Unit Tests
-        run: dotnet test Testing/UnitTests
-  
-  integration_test:
-    runs-on: ubuntu-latest
-    name: Run Integration Tests
-    needs: build
-    steps:
-        - name: Checkout
-          uses: actions/checkout@v6
-        - name: Run Integration Tests
-          run: dotnet test Testing/IntegrationTests
-  
+        working-directory: ./Backend/Testing/UnitTests
+        run: dotnet test --no-build
+      
+      - name: Run Integration Tests
+        working-directory: ./Backend/Testing/IntegrationTests
+        run: dotnet test --no-build
