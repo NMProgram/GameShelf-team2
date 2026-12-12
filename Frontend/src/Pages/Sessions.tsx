@@ -6,7 +6,7 @@ import Card from "../Components/Card"
 import CreateCard from "../Components/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
-import { SessionCreatePopup } from "../Sessions/CreateSessionPopup"
+import { SessionCreatePopup } from "../Sessions/SessionCreatePopup"
 import styles from "../CSS/Cards.module.css"
 
 function formatDate(iso: string) {
@@ -41,12 +41,7 @@ export default function Sessions() {
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
     
-    if (loading)
-    {
-        return <p>Loading Sessions...</p>
-    }
-
-    if (!gameSession)
+    if (loading && !gameSession)
     {
         return <p>{error ?? "Sessions not found"}</p>
     }
