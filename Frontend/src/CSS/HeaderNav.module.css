@@ -7,9 +7,10 @@
     padding: 1rem;
     font-size: x-large;
     font-weight: bold;
-    font-family: Arial, Helvetica, sans-serif;
     margin-bottom: 1rem;
+    min-width: fit-content;
 }
+
 .header a {
     text-decoration: none;
     color: white;
@@ -23,6 +24,7 @@
     margin: 0.8rem;
     background-color: #326D4D;
 }
+
 .header nav > a.login {
     margin-left: 10rem;
 }

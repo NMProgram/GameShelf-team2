@@ -18,26 +18,26 @@ export default function useLoad<T>(promise: () => Promise<T>, dependencies: unkn
     const [error, setError] = useState<string | null>(null);
     const [value, setValue] = useState<T | null>(null);
 
-    const setResult = (ignore: boolean) => (value: T) => !ignore && setValue(value);
-
-    const logError = (ignore: boolean) => function (reason: unknown)
-    {
-        console.error(reason);
-        !ignore && setError(reason instanceof Error ? reason.message : "An unexpected error occurred.");
-    }
-
-    const stopLoading = (ignore: boolean) => () => !ignore && setLoading(false);
-
     useEffect(() => 
     {
         let ignore = false;
-        setLoading(true);
-        setError(null);
+        async function run() {
+            setLoading(true);
+            setError(null);
+            try {
+                const result = await promise();
+                if (!ignore) setValue(result);
+            }
+            catch (err) {
+                console.error(err);
+                if (!ignore) setError(err instanceof Error ? err.message : "An unexpected error occurred.")
+            }
+            finally {
+                if (!ignore) setLoading(false);
+            }
+        }
 
-        promise()
-        .then(setResult(ignore))
-        .catch(logError(ignore))
-        .finally(stopLoading(ignore))
+        run();
 
         return () => { ignore = true; }
     }, dependencies)

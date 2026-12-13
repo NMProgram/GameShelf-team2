@@ -1,36 +1,72 @@
 import type { Game } from "../Types/Game";
-import useLoad from "../Hooks/useLoad";
-import * as gamesAPI from "../API/games"
 import { useParams } from "react-router";
-import GameCard from "./GameCard";
+import useLoad from "../Hooks/useLoad";
+import { useState } from "react";
+import * as gamesAPI from "../API/games"
+import GameGrid from "./GameGrid";
+import NotFound from "../Pages/NotFound";
+import styles from "../CSS/GamePage.module.css"
+import Popup from "../Components/Popup";
+import DeleteButton from "./DeleteButton";
+import ErrorMessage from "../FormComponents/ErrorMessage";
+import NoContent from "../Pages/NoContent";
 
-export default function GamePage()
-{
+export default function GamePage() {
+    const isCommittee: boolean = true; // placeholder until auth is implemented
+
     const { name } = useParams<string>();
-    const { 
-        value: game, 
-        error: error, 
-        loading: loading 
+    const [pop, setPop] = useState<boolean>(false);
+    const [isDeleted, setIsDeleted] = useState<boolean>(false);
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
+    const {
+        value: game,
+        loading: loading
     } = useLoad<Game | null>(() => gamesAPI.getByName(name ?? ""), [name])
-    
-    if (loading)
-    {
+
+    if (isDeleted) {
+        return <NoContent />
+    }
+
+    if (loading) {
         return <p>Loading Game...</p>
     }
 
-    if (!game)
-    {
-        return <p>{error ?? "Game not found."}</p>
+    if (!game) {
+        return <NotFound />
     }
 
+    const handleDelete = async () => {
+        try {
+            await gamesAPI.deleteGame(game.name);
+            setIsDeleted(true);
+        }
+        catch (err) {
+            setRuntimeError(err instanceof Error ? err.message : "Could not delete game.")
+        }
+    }
 
-    return <GameCard 
-        name={game.name}
-        publisher={game.publisher}
-        releaseYear={game.releaseYear}
-        genres={game.genres}
-        minPlayers={game.minPlayers}
-        maxPlayers={game.maxPlayers}
-        description={game.description}
-    />
+    const deletePopup = (
+        <Popup onClose={() => setPop(false)}>
+            <h2>Delete Game</h2>
+            <p>
+                Are you sure you want to delete this game?<br/>
+                This cannot be undone.
+            </p>
+            <button onClick={handleDelete} className={styles.confirmButton}>Confirm</button>
+        </Popup>
+    )
+
+    return (
+        <>
+            <article className={styles.gamePage}>
+                <h1>{game.name}</h1>
+                <GameGrid game={game} />
+                {isCommittee && <DeleteButton onClick={() => setPop(true)}>Delete Game</DeleteButton>}
+            </article>
+            {pop && deletePopup}
+            <ErrorMessage value={runtimeError}/>
+        </>
+    )
 }
+
+

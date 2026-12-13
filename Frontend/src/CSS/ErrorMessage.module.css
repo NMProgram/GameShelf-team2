@@ -1,11 +1,7 @@
 p.error {
-    border: 0.1rem solid black;
-    border-radius: 2rem;
-    background-color: darkred;
-    color: white;
-    width: 80%;
+    color: red;
+    text-shadow: black 0.5px 0.5px;
     text-align: center;
+    text-wrap-mode: nowrap;
     margin: auto;
-    margin-bottom: 1rem;
-    padding: 1rem;
 }

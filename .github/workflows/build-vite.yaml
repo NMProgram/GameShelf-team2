@@ -1,0 +1,35 @@
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+
+      - name: Install Dependencies
+        working-directory: ./Frontend
+        run: |
+          npm install
+          npm ci
+
+      - name: Build
+        working-directory: ./Frontend
+        run: npm run build
+  
+  lint:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint
+        working-directory: ./Frontend
+        run: |
+          npm ci
+          npm run lint
