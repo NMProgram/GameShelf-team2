@@ -1,32 +1,20 @@
 import styles from '../CSS/Login.module.css';
 import { Link, useNavigate } from 'react-router'
 import {useState} from "react";
+import * as memberAPI from "../API/members";
 
 export function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const member = {email: email, password: password}
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
         e.preventDefault();
 
-        const response = await fetch("http://localhost:5048/api/members/login", {
-            method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: email, password: password})});
-        
-        if(response.status === 401){
-            setError("Incorrect username or password");
-            return;
-        }
-
-        if(!response.ok) {
-            console.log(response.status);
-            setError("Something went wrong");
-            return;
-        }
-
+        await memberAPI.loginMember(member);
         navigate("/");
-        console.log("Received response:", response.status);
 
 
     }
