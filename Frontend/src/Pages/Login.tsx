@@ -12,13 +12,16 @@ export function Login() {
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
         e.preventDefault();
+        try {
+            await memberAPI.loginMember(member);
+            navigate("/");
+        }
 
-        await memberAPI.loginMember(member);
-        navigate("/");
-
-
+        catch (error){
+            if(error instanceof Error) {setError(error.message)};
+        }
     }
-
+    
     return (
         <>
         <title>Log in | Register</title>
