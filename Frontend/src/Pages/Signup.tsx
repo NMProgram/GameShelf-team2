@@ -1,6 +1,8 @@
 import styles from "../CSS/Login.module.css"
 import { useState } from 'react'
 import { Link } from 'react-router'
+import * as memberAPI from "../API/members";
+
 
 export function Signup() {
     const [email, setEmail] = useState("");
@@ -38,6 +40,7 @@ export function Signup() {
     const isEmailEmpty = email === "" || email === null;
     const isNameEmpty = name === "" || name === null;
     const isPasswordValid: boolean = validateSpecialChar && validateDigits && validateLowercase && validateUppercase;
+    const member = {name: name, email: email, password: password};
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
         e.preventDefault();
@@ -47,14 +50,7 @@ export function Signup() {
             return;
         }
 
-        const response = await fetch("http://localhost:5048/api/members", {method: "POST", headers: {"Content-Type": "application/json"}, 
-            body: JSON.stringify({name: name, email: email, password: password})})
-        
-        if (!response.ok) 
-        {
-            throw new Error("Registration failed"); 
-        }
-        alert("Account successfully created!");
+        await memberAPI.addMember(member);
 
     }
 
