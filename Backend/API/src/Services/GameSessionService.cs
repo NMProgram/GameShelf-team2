@@ -110,11 +110,11 @@ public class GameSessionService : IGameSessionService
     };
 
     public async Task<bool> RemoveSignup(Guid sessionID, Guid memberID) {
-        SessionSignup? foundSignup = await _signups.FirstAsync(s => s.SessionID == sessionID && s => s.MemberID == memberID);
-        if (!foundSignup) return false;
+        SessionSignup? foundSignup = await _signups.FirstAsync(s => s.SessionID == sessionID && s.MemberID == memberID);
+        if (foundSignup is null) return false;
 
         _signups.Delete(foundSignup);
-        await _signups.SaveAsync;
+        await _signups.SaveAsync();
         return true;
     }
 
