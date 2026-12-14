@@ -36,7 +36,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
+export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { sessionId: string, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
     const [reloadCount, setReloadCount] = useState(0)
 
     const {
@@ -64,6 +64,7 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
         gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
         .then(() => {
             setReloadCount(count => count + 1);
+            onRemoveSignup();
         })
         .catch(reason => console.error(reason))
     }
