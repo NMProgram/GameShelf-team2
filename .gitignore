@@ -3,5 +3,7 @@ obj/
 node_modules/
 *.db*
 *.rest
+.DS_Store
 dist/
 **/.env
+
