@@ -41,12 +41,24 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
         error,
     } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
 
+    if (error) {
+        return (
+            <Popup onClose={onClose}>
+                <p>{error}</p>
+            </Popup>
+        )
+    }
+
     if (!session) {
         return (
             <Popup onClose={onClose}>
-                <p>{error ?? "Loading session..."}</p>
+                <p>{"Loading session..."}</p>
             </Popup>
         )
+    }
+
+    function onRemoveSignup() {
+        gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
     }
 
     const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
@@ -57,7 +69,7 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
             buttons={
                 <>
                     {isSignedUp && (
-                        <button className={styles.popupButton}>
+                        <button className={styles.popupButton} onClick={onRemoveSignup}>
                             Remove Signup
                         </button>
                     )}
