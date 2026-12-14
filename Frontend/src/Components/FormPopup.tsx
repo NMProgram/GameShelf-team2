@@ -25,9 +25,11 @@ export default function FormPopup(props: {
 
                 <ErrorMessage value={props.error} />
 
-                <button type="submit" className={styles.popupButton}>
-                    {props.buttonText}
-                </button>
+                <div className={styles.popupButtons}>
+                    <button type="submit" className={styles.popupButton}>
+                        {props.buttonText}
+                    </button>
+                </div>
             </form>
         </Popup>
     )
