@@ -55,7 +55,7 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
 
     if (!session) {
         return (
-            <Popup error={runtimeError} onClose={onClose}>
+            <Popup onClose={onClose}>
                 <p>{error ?? "Loading session..."}</p>
             </Popup>
         )

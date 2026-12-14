@@ -47,7 +47,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
 
     if (error) {
         return (
-            <Popup error={runtimeError} onClose={onClose}>
+            <Popup onClose={onClose}>
                 <p>{error}</p>
             </Popup>
         )
@@ -55,7 +55,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
 
     if (!session) {
         return (
-            <Popup error={runtimeError} onClose={onClose}>
+            <Popup onClose={onClose}>
                 <p>{"Loading session..."}</p>
             </Popup>
         )
