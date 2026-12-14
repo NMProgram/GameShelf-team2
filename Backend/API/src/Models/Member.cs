@@ -2,7 +2,7 @@ namespace Backend.Models;
 
 public class Member
 {
-    public Guid ID { get; set; }
+    public Guid ID { get; set; } = Guid.NewGuid();
     public Guid RoleID { get; set; }
     public required string Name { get; set; }
     public required string Email { get; set; }
