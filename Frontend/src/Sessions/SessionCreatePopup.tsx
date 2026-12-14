@@ -3,15 +3,12 @@ import { useState } from "react";
 import type { CreateSessionRequest } from "../API/gameSessions";
 import * as gameSessionAPI from "../API/gameSessions";
 
-import Popup from "./Popup"
-import Field from "../FormComponents/Field"
-import ErrorMessage from "../FormComponents/ErrorMessage";
-import styles from "../CSS/Popup.module.css";
+import FormPopup from "../Components/FormPopup";
+import Field from "../FormComponents/Field";
 
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
 
-
-export function CreateSessionPopup({ onClose, onCreated }: { onClose: () => void, onCreated: () => void}) {
+export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void, onCreated: () => void}) {
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [session, setSession] = useState<CreateSessionRequest> ({
         hostID: TEMP_MEMBER_ID,
@@ -37,8 +34,7 @@ export function CreateSessionPopup({ onClose, onCreated }: { onClose: () => void
     .then(() => onCreated())
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to create session"));
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        event.preventDefault()
+    function handleSubmit() {
         const runtimeError = getRuntimeError(session)
         if (runtimeError) {
             setRuntimeError(runtimeError)
@@ -83,23 +79,17 @@ export function CreateSessionPopup({ onClose, onCreated }: { onClose: () => void
         />
 
     return (
-        <Popup onClose={onClose}>
-            <h2>Create Session</h2>
-            <form onSubmit={handleSubmit}>
-                <Field label="Title: ">{titleInput}</Field>
-                <Field label="Place: ">{placeInput}</Field>
-                <Field label="Start Time: ">{startTimeInput}</Field>
-                <Field label="Seats: ">{seatCapacityInput}</Field>
-
-                <ErrorMessage value={runtimeError} />
-
-                <div className={styles.formFooter}>
-                    <button type="submit" className={styles.signupButton}>
-                        Create Session
-                    </button>
-                </div>
-
-            </form>
-        </Popup>
+        <FormPopup
+            title="Create Session"
+            buttonText="Create"
+            error={runtimeError}
+            onSubmit={handleSubmit}
+            onClose={onClose}
+        >
+            <Field label="Title: ">{titleInput}</Field>
+            <Field label="Place: ">{placeInput}</Field>
+            <Field label="Start Time: ">{startTimeInput}</Field>
+            <Field label="Seats: ">{seatCapacityInput}</Field>
+        </FormPopup>
     )
 }

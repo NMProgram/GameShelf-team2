@@ -2,10 +2,12 @@ import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
-import { SessionPopup } from "../Components/SessionPopup"
-import { SessionSignupPopup } from "../Components/SessionSignupPopup"
-import { CreateSessionPopup } from "../Components/CreateSessionPopup"
-import styles from "../CSS/Sessions.module.css"
+import Card from "../Components/Card"
+import CreateCard from "../Components/CreateCard"
+import { SessionPopup } from "../Sessions/SessionPopup"
+import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
+import { SessionCreatePopup } from "../Sessions/SessionCreatePopup"
+import styles from "../CSS/Cards.module.css"
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -13,31 +15,17 @@ function formatDate(iso: string) {
 
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
     return (
-        <div className={styles.sessionCard} onClick={onOpen} role="button" onKeyDown={e => { if (e.key === "Enter") onOpen()}}>
-            <h2>{session.title}</h2>
-            <p>{session.place}</p>
-
-            <div className={styles.sessionCardFooter}>
-                <span className={styles.sessionCardSeats}>
+        <Card title={session.title} description={session.place} onOpen={onOpen}>
+            <div className={styles.cardFooter}>
+                <span className={styles.cardSeats}>
                     <p>{session.confirmedSeats}/{session.seatCapacity}</p>
                 </span>
-                <button className={styles.sessionCardSignup} onClick={e => { e.stopPropagation(); onSignup() }}>
+                <button className={styles.cardButton} onClick={e => { e.stopPropagation(); onSignup() }}>
                     Sign Up
                 </button>
             </div>
-            <p className={styles.sessionCardDate}>{formatDate(session.startTime)}</p>
-        </div>
-    )
-}
-
-function CreateSessionCard({ onCreate }: { onCreate: () => void }) {
-    return (
-        <div className={styles.createSessionCard}>
-            <h2>New Session</h2>
-            <button className={styles.createSessionButton} onClick={onCreate}>
-                Create
-            </button>
-        </div>
+            <p className={styles.cardDate}>{formatDate(session.startTime)}</p>
+        </Card>
     )
 }
 
@@ -52,15 +40,13 @@ export default function Sessions() {
         error, 
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
-    
-    if (loading)
-    {
-        return <p>Loading Sessions...</p>
-    }
 
-    if (!gameSession)
+    if (error) {
+        return <p>{error}</p>
+    }
+    if (loading && !gameSession)
     {
-        return <p>{error ?? "Sessions not found"}</p>
+        return <p>{"Loading Sessions.."}</p>
     }
 
     function handleCreated() {
@@ -78,14 +64,15 @@ export default function Sessions() {
     }
 
     return (
-        <div className={styles.sessionsMain}>
-            <div className={styles.sessionsHeading}>
+        <div className={styles.cardsMain}>
+            <div className={styles.cardsHeading}>
                 <h2>Sessions</h2>
                 <p>Date</p>
             </div>
 
-            <div className={styles.sessionsContainer}>
-                <CreateSessionCard onCreate={() => setShowCreate(true)}></CreateSessionCard>
+            <div className={styles.cardsContainer}>
+                <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)}></CreateCard>
+                {gameSession?.length === 0 && <p>No sessions yet</p>}
                 {gameSession?.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
@@ -105,7 +92,7 @@ export default function Sessions() {
             )}
 
             {showCreate && (
-                <CreateSessionPopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
+                <SessionCreatePopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
             )}
         </div>
     )
