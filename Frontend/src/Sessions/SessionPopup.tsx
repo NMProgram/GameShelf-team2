@@ -7,6 +7,8 @@ import Popup from "../Components/Popup"
 import CardPopup from "../Components/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
+const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
+
 function formatDateTime(iso: string) {
     return new Date(iso).toLocaleString('en-GB', {
         weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
@@ -47,11 +49,23 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
         )
     }
 
+    const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID) || session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
+
     return (
         <CardPopup
             title={session.title}
-            buttonText="Sign up"
-            onButtonClick={onSignup}
+            buttons={
+                <>
+                    {isSignedUp && (
+                        <button className={styles.popupButton}>
+                            Remove Signup
+                        </button>
+                    )}
+                    <button className={styles.popupButton} onClick={onSignup}>
+                        Sign up
+                    </button>
+                </>
+            }
             onClose={onClose}
         >
 
