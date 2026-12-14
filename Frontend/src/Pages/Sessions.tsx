@@ -41,9 +41,12 @@ export default function Sessions() {
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
 
+    if (error) {
+        return <p>{error}</p>
+    }
     if (loading && !gameSession)
     {
-        return <p>{error ?? "Loading Sessions.."}</p>
+        return <p>{"Loading Sessions.."}</p>
     }
 
     function handleCreated() {
