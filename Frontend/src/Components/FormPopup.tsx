@@ -1,5 +1,4 @@
 import Popup from "./Popup"
-import ErrorMessage from "../FormComponents/ErrorMessage"
 import styles from "../CSS/Popup.module.css"
 
 export default function FormPopup(props: {
@@ -18,12 +17,10 @@ export default function FormPopup(props: {
     }
 
     return (
-        <Popup onClose={props.onClose}>
+        <Popup error={props.error} onClose={props.onClose}>
             <h2>{props.title}</h2>
             <form onSubmit={handleSubmit}>
                 {props.children}
-
-                <ErrorMessage value={props.error} />
 
                 <div className={styles.popupButtons}>
                     <button type="submit" className={styles.popupButton}>

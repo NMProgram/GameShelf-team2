@@ -38,6 +38,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
 
 export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { sessionId: string, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
     const [reloadCount, setReloadCount] = useState(0)
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
     const {
         value: session,
@@ -46,7 +47,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
 
     if (error) {
         return (
-            <Popup onClose={onClose}>
+            <Popup error={runtimeError} onClose={onClose}>
                 <p>{error}</p>
             </Popup>
         )
@@ -54,7 +55,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
 
     if (!session) {
         return (
-            <Popup onClose={onClose}>
+            <Popup error={runtimeError} onClose={onClose}>
                 <p>{"Loading session..."}</p>
             </Popup>
         )
@@ -86,6 +87,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
                     </button>
                 </>
             }
+            error={runtimeError}
             onClose={onClose}
         >
 
