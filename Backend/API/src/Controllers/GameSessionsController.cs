@@ -43,4 +43,11 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
         );
     }
 
+    [HttpDelete("{sessionID:guid}/signups/{memberID:guid}")]
+    public async Task<IActionResult> RemoveSignup(Guid sessionID, Guid memberID)
+    {
+        bool result = await service.RemoveSignup(sessionID, memberID);
+        return result ? NoContent() : NotFound(new { message = "You're not signed up for this session." });
+    }
+
 }
