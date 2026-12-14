@@ -40,10 +40,10 @@ export default function Sessions() {
         error, 
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
-    
+
     if (loading && !gameSession)
     {
-        return <p>{error ?? "Sessions not found"}</p>
+        return <p>{error ?? "Loading Sessions.."}</p>
     }
 
     function handleCreated() {
@@ -69,6 +69,7 @@ export default function Sessions() {
 
             <div className={styles.cardsContainer}>
                 <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)}></CreateCard>
+                {gameSession?.length === 0 && <p>No sessions yet</p>}
                 {gameSession?.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
