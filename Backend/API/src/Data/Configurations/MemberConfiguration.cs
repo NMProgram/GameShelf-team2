@@ -9,7 +9,7 @@ internal class MemberConfiguration : IEntityTypeConfiguration<Member>
 {
     public void Configure(EntityTypeBuilder<Member> entity)
     {
-        entity.HasOne<Role>().WithMany()
+        entity.HasOne(m => m.Role).WithMany()
         .HasForeignKey(m => m.RoleID).OnDelete(DeleteBehavior.Cascade);
 
         entity.Navigation(m => m.Role).AutoInclude();

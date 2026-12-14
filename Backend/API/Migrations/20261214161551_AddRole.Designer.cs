@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(GSContext))]
-    [Migration("20261211193129_FixDeleteCascade2")]
-    partial class FixDeleteCascade2
+    [Migration("20261214161551_AddRole")]
+    partial class AddRole
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -122,11 +122,9 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Member", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -143,9 +141,29 @@ namespace Backend.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("RoleID")
+                        .HasColumnType("uuid");
+
                     b.HasKey("ID");
 
+                    b.HasIndex("RoleID");
+
                     b.ToTable("Members");
+                });
+
+            modelBuilder.Entity("Backend.Models.Role", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Role");
                 });
 
             modelBuilder.Entity("Backend.Models.SessionSignup", b =>
@@ -165,6 +183,8 @@ namespace Backend.Migrations
                     b.HasKey("SessionID", "MemberID");
 
                     b.HasIndex("BroughtGameID");
+
+                    b.HasIndex("MemberID");
 
                     b.ToTable("SessionSignups");
                 });
@@ -188,12 +208,29 @@ namespace Backend.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("Backend.Models.Member", b =>
+                {
+                    b.HasOne("Backend.Models.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("Backend.Models.SessionSignup", b =>
                 {
                     b.HasOne("Backend.Models.Game", "BroughtGame")
                         .WithMany()
                         .HasForeignKey("BroughtGameID")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Backend.Models.Member", null)
+                        .WithMany()
+                        .HasForeignKey("MemberID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Backend.Models.GameSession", null)
                         .WithMany("Signups")

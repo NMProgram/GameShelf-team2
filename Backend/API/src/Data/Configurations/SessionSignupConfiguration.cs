@@ -16,7 +16,6 @@ internal class SessionSignupConfiguration : IEntityTypeConfiguration<SessionSign
 
         entity.Navigation(signup => signup.BroughtGame).AutoInclude();
 
-        // Member needs to be built first
-        //entity.HasOne<Member>().WithMany().HasForeignKey(signup => signup.MemberID);
+        entity.HasOne(signup => signup.Member).WithMany().HasForeignKey(signup => signup.MemberID);
     }
 }
