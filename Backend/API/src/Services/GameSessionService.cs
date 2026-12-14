@@ -109,6 +109,15 @@ public class GameSessionService : IGameSessionService
         return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
     };
 
+    public async Task<bool> RemoveSignup(Guid sessionID, Guid memberID) {
+        SessionSignup? foundSignup = await _signups.FirstAsync(s => s.SessionID == sessionID && s => s.MemberID == memberID);
+        if (!foundSignup) return false;
+
+        _signups.Delete(foundSignup);
+        await _signups.SaveAsync;
+        return true;
+    }
+
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
         ID = session.ID,
