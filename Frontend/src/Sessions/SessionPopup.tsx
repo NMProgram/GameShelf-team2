@@ -67,7 +67,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
             setReloadCount(count => count + 1);
             onRemoveSignup();
         })
-        .catch(reason => console.error(reason))
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
     }
 
     const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
