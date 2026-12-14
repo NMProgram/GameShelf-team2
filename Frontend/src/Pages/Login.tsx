@@ -1,16 +1,39 @@
 import styles from '../CSS/Login.module.css';
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import {useState} from "react";
+import * as memberAPI from "../API/members";
 
 export function Login() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const navigate = useNavigate();
+    const member = {email: email, password: password}
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
+        e.preventDefault();
+        try {
+            await memberAPI.loginMember(member);
+            navigate("/");
+        }
+
+        catch (error){
+            if(error instanceof Error) {setError(error.message)};
+        }
+    }
+    
     return (
         <>
         <title>Log in | Register</title>
         <div className={styles.borderA}>
             <h2 id={styles.borderTitle}>Log in</h2>
 
-            <form>
-                <input type="email" placeholder="Emailaddress" required/><br/>
-                <input type="password" placeholder="Password" required/><br/>
+            <form onSubmit={handleSubmit}>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}placeholder="Emailaddress" required/><br/>
+
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}placeholder="Password" required/><br/>
+                {error && <p style={{ color: "red" }}>{error}</p>}
+
                 <input type="submit" value="Log in"/>
             </form>
         </div>

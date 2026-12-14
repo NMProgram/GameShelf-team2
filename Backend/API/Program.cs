@@ -4,7 +4,10 @@ using Backend.Exceptions;
 
 using Contexts;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+using Models;
 
 using Repos;
 
@@ -34,7 +37,6 @@ static class Program
 
         string conString = builder.Configuration.GetConnectionString("DefaultConnection") ??
             throw new InvalidOperationException("Connection string was not found.");
-
         builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
         builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy
@@ -51,9 +53,12 @@ static class Program
     .AddScoped<IGameService, GameService>()
     .AddScoped<IMemberService, MemberService>()
     .AddScoped<IGenreService, GenreService>()
+    .AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>()
     .AddScoped<IGameSessionService, GameSessionService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
+
+
 
 }
 
