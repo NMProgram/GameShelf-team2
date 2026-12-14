@@ -1,4 +1,5 @@
 import useLoad from "../Hooks/useLoad";
+import { useState } from "react";
 
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
@@ -36,10 +37,12 @@ function SignupList({ signups }: { signups: Signup[] }) {
 }
 
 export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
+    const [reloadCount, setReloadCount] = useState(0)
+
     const {
         value: session,
         error,
-    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
+    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId, reloadCount])
 
     if (error) {
         return (
@@ -59,6 +62,9 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
 
     function onRemoveSignup() {
         gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
+        .then(() => {
+            setReloadCount(count => count + 1);
+        })
     }
 
     const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
