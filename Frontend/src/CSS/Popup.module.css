@@ -89,22 +89,22 @@
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.popupButton {
+.popupButtons {
     position: absolute;
     right: 16px;
     bottom: 16px;
-	padding: 8px 24px;
-	border: none;
-	border-radius: 24px;
-	background: var(--popup-text-light);
-    color: black;
-	cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    gap: 8px;
 }
 
-.popupButton:hover {
-    transform: scale(1.15);
-    background: #FFFFFF;
+.popupButton {
+    border: none;
+    padding: 8px 24px;
+    border-radius: var(--card-border-radius);
+    background: var(--popup-text-light);
+    color: black;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 

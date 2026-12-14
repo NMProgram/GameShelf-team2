@@ -49,7 +49,7 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
         )
     }
 
-    const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID) || session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
+    const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
 
     return (
         <CardPopup
