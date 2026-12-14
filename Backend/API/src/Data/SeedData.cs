@@ -15,6 +15,7 @@ public static class SeedData
         await db.Database.EnsureDeletedAsync();
         await db.Database.MigrateAsync();
 
+        // Games
         Genre strategy = GenreFactory.Strategy;
         Genre action = GenreFactory.Action;
         Genre family = GenreFactory.Family;
@@ -25,15 +26,19 @@ public static class SeedData
 
         Game viva = GameFactory.Viva;
 
-        GameGenre[] combinations = [
+        GameGenre[] gameGenres = [
             new GameGenre { GameID = cardguard.ID, GenreID = action.ID },
             new GameGenre { GameID = viva.ID, GenreID = action.ID },
             new GameGenre { GameID = cardguard.ID, GenreID = family.ID },
             new GameGenre { GameID = tresZap.ID, GenreID = strategy.ID }
         ];
 
+        // Members
+        Role member = new Role { Name = "Member" };
+        Member qiqi = new Member { Name = "qiqi", Password = "JSKDDJKJIOJIOJIO", Email = "some@email.com", Role = member };
+        Member john = new Member { Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
+
         // Game Sessions
-        Guid qiqi_id = Guid.NewGuid();
         Guid monopoly_id = Guid.NewGuid();
         Guid catan_id = Guid.NewGuid();
         DateTimeOffset today = DateTimeOffset.UtcNow;
@@ -41,7 +46,7 @@ public static class SeedData
         GameSession[] sessions = [
             new GameSession {
                 ID = monopoly_id,
-                HostID = qiqi_id,
+                Host = qiqi,
                 Title = "Monopoly Night",
                 StartTime = today.AddDays(2),
                 Place = "Room 203",
@@ -50,7 +55,7 @@ public static class SeedData
 
             new GameSession {
                 ID = catan_id,
-                HostID = qiqi_id,
+                Host = qiqi,
                 Title = "Catan Night",
                 StartTime = today.AddDays(3),
                 Place = "Room 418",
@@ -63,22 +68,23 @@ public static class SeedData
         SessionSignup[] signups = [
             new SessionSignup {
                 SessionID = monopoly_id,
-                MemberID = Guid.NewGuid(),
+                Member = qiqi,
                 CreationDate = signupStart,
                 BroughtGame = cardguard,
             },
 
             new SessionSignup {
                 SessionID = monopoly_id,
-                MemberID = Guid.NewGuid(),
+                Member = john,
                 CreationDate = signupStart.AddHours(1),
             },
         ];
 
-
+        await db.Set<Role>().AddRangeAsync(member);
+        await db.Set<Member>().AddRangeAsync(qiqi);
         await db.Set<Game>().AddRangeAsync(cardguard, viva, tresZap);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
-        await db.Set<GameGenre>().AddRangeAsync(combinations);
+        await db.Set<GameGenre>().AddRangeAsync(gameGenres);
         await db.Set<GameSession>().AddRangeAsync(sessions);
         await db.Set<SessionSignup>().AddRangeAsync(signups);
 
