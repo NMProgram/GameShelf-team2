@@ -96,3 +96,13 @@ export async function signUp(sessionId: string, signup: SignupRequest): Promise<
     const result: {status: SignupStatus} = await response.json();
     return result.status;
 }
+
+export async function removeSignup(sessionId: string, memberId: string): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}/signups/${memberId}`, {
+        method: "DELETE"
+    });
+    if (!response.ok)
+    {
+        throw await toError(response);
+    }
+}
