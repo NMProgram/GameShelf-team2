@@ -60,11 +60,12 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
         )
     }
 
-    function onRemoveSignup() {
+    function handleRemoveSignup() {
         gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
         .then(() => {
             setReloadCount(count => count + 1);
         })
+        .catch(reason => console.error(reason))
     }
 
     const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
@@ -75,7 +76,7 @@ export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: strin
             buttons={
                 <>
                     {isSignedUp && (
-                        <button className={styles.popupButton} onClick={onRemoveSignup}>
+                        <button className={styles.popupButton} onClick={handleRemoveSignup}>
                             Remove Signup
                         </button>
                     )}
