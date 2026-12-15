@@ -43,20 +43,31 @@ static class Program
 
         builder.Services.AddControllers();
 
+        SetupDbContext(builder);
+        
+        SetupCors(builder.Services);
+
+        SetupAuthentication(builder);
+
+        SetupScopedServices(builder);
+
+        return builder.Build();
+    }
+
+    static void SetupDbContext(WebApplicationBuilder builder)
+    {
         string conString = builder.Configuration.GetConnectionString("DefaultConnection") ??
             throw new InvalidOperationException("Connection string was not found.");
         builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
-        builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    }
+
+    static void SetupCors(IServiceCollection services)
+    {
+        services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy
             .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
             .WithHeaders("Content-Type")
             .WithMethods("DELETE")));
-
-        SetupAuthentication(builder);
-
-        HandleServices(builder);
-
-        return builder.Build();
     }
 
     static void SetupAuthentication(WebApplicationBuilder builder)
@@ -76,7 +87,7 @@ static class Program
         builder.Services.AddAuthorization();
     }
 
-    static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
+    static IServiceCollection SetupScopedServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
     .AddScoped<IGameService, GameService>()
     .AddScoped<IMemberService, MemberService>()
