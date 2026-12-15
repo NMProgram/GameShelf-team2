@@ -36,7 +36,7 @@ public static class SeedData
         // Members
         Role member = new Role { Name = "Member" };
         Member qiqi = new Member { Name = "qiqi", Password = "JSKDDJKJIOJIOJIO", Email = "some@email.com", Role = member };
-        Member john = new Member { Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
+        Member john = new Member { ID = Guid.Parse("c0000000-0000-0000-0000-000000000001"), Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
 
         // Game Sessions
         Guid monopoly_id = Guid.NewGuid();
