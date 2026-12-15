@@ -7,7 +7,7 @@ export default function Popup(props: {error?: string | null, actionButtons?: Rea
             <div className={styles.popup} onClick={e => e.stopPropagation()}>
                 <div className={styles.popupActionButtons}>
                     {props.actionButtons}
-                    <button className={styles.close} onClick={props.onClose}>x</button>
+                    <button className={styles.close} onClick={props.onClose}>X</button>
                 </div>
                 {props.children}
 
