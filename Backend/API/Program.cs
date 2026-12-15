@@ -55,6 +55,7 @@ static class Program
     .AddScoped<IGenreService, GenreService>()
     .AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>()
     .AddScoped<IGameSessionService, GameSessionService>()
+    .AddScoped<ISessionSignupService, SessionSignupService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
 
