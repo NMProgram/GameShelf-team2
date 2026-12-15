@@ -54,7 +54,7 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
     public async Task<IActionResult> Delete(Guid sessionID)
     {
         bool result = await service.Delete(sessionID);
-        return result ? NoContent() : NotFound(new { message = "Something went wrong with deleting this sessoin" });
+        return result ? NoContent() : NotFound(new { message = "Something went wrong with deleting this session" });
     }
 
 }
