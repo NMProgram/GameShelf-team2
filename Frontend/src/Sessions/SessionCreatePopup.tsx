@@ -48,6 +48,7 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
             id={id}
             name="title"
             value={session.title}
+            required
             onChange={e => setSession({ ...session, title: e.target.value })}
         />
 
@@ -56,6 +57,7 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
             id={id}
             name="place"
             value={session.place}
+            required
             onChange={e => setSession({ ...session, place: e.target.value })}
         />
 
@@ -65,6 +67,7 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
             id={id}
             name="startTime"
             value={session.startTime}
+            required
             onChange={e => setSession({ ...session, startTime: e.target.value })}
         />
 
@@ -74,6 +77,7 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
             id={id}
             name="seatCapacity"
             value={session.seatCapacity}
+            required
             min={2}
             onChange={e => setSession({ ...session, seatCapacity: Number(e.target.value) })}
         />
