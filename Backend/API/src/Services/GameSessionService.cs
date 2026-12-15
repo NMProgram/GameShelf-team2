@@ -119,6 +119,16 @@ public class GameSessionService : IGameSessionService
         return true;
     }
 
+    public async Task<bool> Delete(Guid sessionID)
+    {
+        GameSession? foundSession = await _repo.FirstAsync(s => s.ID == sessionID);
+        if (foundSession is null) return false;
+
+        _repo.Delete(foundSession);
+        await _repo.SaveAsync();
+        return true;
+    }
+
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
         ID = session.ID,
