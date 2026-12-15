@@ -18,6 +18,6 @@ public static class MemberConverter
         Name = req.Name,
         Password = req.Password,
         Email = req.Email,
-        Role = new Role { Name = "Member" },
+        Role = RoleFactory.Member
     };
 }
