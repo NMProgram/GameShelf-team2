@@ -57,4 +57,11 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
         return result ? NoContent() : NotFound(new { message = "Something went wrong with deleting this session" });
     }
 
+    [HttpPut("{sessionID:guid}")]
+    public async Task<IActionResult> Update(Guid sessionID, UpdateGameSessionRequest request)
+    {
+        Maybe<GameSessionResponse> updatedSession = await service.Update(sessionID, request);
+        return updatedSession.Match<IActionResult>(Ok, NotFound);
+    }
+
 }
