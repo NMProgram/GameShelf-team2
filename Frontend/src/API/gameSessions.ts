@@ -60,6 +60,16 @@ export async function create(session: CreateSessionRequest): Promise<GameSession
     return toGameSession(result);
 }
 
+export async function deleteSession(sessionId: string): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}`, {
+        method: "DELETE"
+    });
+    if (!response.ok)
+    {
+        throw await toError(response);
+    }
+}
+
 export async function getAll(): Promise<GameSession[]>
 {
     const response = await fetch(`${baseUrl}/api/gameSessions`);
