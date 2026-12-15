@@ -21,13 +21,17 @@ public class MemberService : IMemberService
 
     public async Task<MemberResponse?> AddMember(MemberRequest memberRequest)
     {
-        if (await GetMemberByEmail(memberRequest.Email) is not null) return null;
-        Member member = new Member() { Name = memberRequest.Name, Email = memberRequest.Email, Password = memberRequest.Password };
+        if (await GetMemberByEmail(memberRequest.Email) is not null)
+        {
+            return null;
+        }
+
+        Member member = MemberConverter.FromRequest(memberRequest);
         member.Password = _hasher.HashPassword(member, memberRequest.Password);
 
         _repo.Add(member);
         await _repo.SaveAsync();
-        return new MemberResponse { Name = memberRequest.Name, Email = memberRequest.Email };
+        return MemberConverter.ToResponse(member);
     }
 
     public async Task<ICollection<MemberResponse>> GetAllMembers()
