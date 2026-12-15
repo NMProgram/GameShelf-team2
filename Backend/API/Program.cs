@@ -1,11 +1,16 @@
 namespace Backend;
 
+using System.Text;
+
 using Backend.Exceptions;
+using Backend.Security;
 
 using Contexts;
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 using Models;
 
@@ -21,6 +26,9 @@ static class Program
         await SeedData.InitializeAsync(app);
 
         app.MapControllers();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         app.UseCors();
 
@@ -43,9 +51,29 @@ static class Program
             .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
             .WithHeaders("Content-Type")
             .WithMethods("DELETE")));
+
+        SetupAuthentication(builder);
+
         HandleServices(builder);
 
         return builder.Build();
+    }
+
+    static void SetupAuthentication(WebApplicationBuilder builder)
+    {
+        string jwtKey = builder.Configuration["Jwt:Key"] 
+            ?? throw new InvalidOperationException("Missing JWT key in configuration.");
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    ValidateLifetime = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+                });
+
+        builder.Services.AddAuthorization();
     }
 
     static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
@@ -56,11 +84,7 @@ static class Program
     .AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>()
     .AddScoped<IGameSessionService, GameSessionService>()
     .AddScoped<ISessionSignupService, SessionSignupService>()
+    .AddScoped<ITokenService, JwtTokenService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
-
-
-
 }
-
-
