@@ -1,4 +1,4 @@
-import { useAPI } from "../Hooks/useAPI";
+import { fetchAPI } from "./fetchAPI";
 import type { Game } from "../Types/Game";
 
 import { baseUrl } from "./http";
@@ -44,7 +44,7 @@ function toGame(response: GameResponse): Game
 
 export async function getAll(): Promise<Game[]>
 {
-    return await useAPI(`${baseUrl}/api/games`, async response => {
+    return await fetchAPI(`${baseUrl}/api/games`, async response => {
         const raw: GameResponse[] = await response.json();
         return raw.map(toGame)
     });
@@ -52,7 +52,7 @@ export async function getAll(): Promise<Game[]>
 
 export async function getByName(name: string): Promise<Game | null>
 {
-    return await useAPI(`${baseUrl}/api/games/${encodeURIComponent(name)}`, async response => {
+    return await fetchAPI(`${baseUrl}/api/games/${encodeURIComponent(name)}`, async response => {
         const raw: GameResponse | null = await response.json();
         return raw && toGame(raw);
     })
@@ -66,7 +66,7 @@ export async function addGame(game: GameRequest): Promise<string>
         body: JSON.stringify(game)
     }
 
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/games`, 
         async response => await response.text(), 
         options
@@ -75,7 +75,7 @@ export async function addGame(game: GameRequest): Promise<string>
 
 export async function deleteGame(name: string): Promise<void>
 {
-    await useAPI(
+    await fetchAPI(
         `${baseUrl}/api/games/${encodeURIComponent(name)}`,
         async response => response
     );

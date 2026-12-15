@@ -2,7 +2,7 @@ import type { GameSession, GameSessionDetail } from "../Types/GameSession";
 import type { Game } from "../Types/Game";
 
 import { baseUrl } from "./http";
-import { useAPI } from "../Hooks/useAPI";
+import { fetchAPI } from "./fetchAPI";
 
 type GameSessionResponse = {
     id: string,
@@ -48,7 +48,7 @@ function toGameSession(response: GameSessionResponse): GameSession
 
 export async function create(session: CreateSessionRequest): Promise<GameSession>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/gameSessions`, 
         async response => toGameSession(await response.json()), 
         {
@@ -61,7 +61,7 @@ export async function create(session: CreateSessionRequest): Promise<GameSession
 
 export async function getAll(): Promise<GameSession[]>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/gameSessions`, 
         async response => (await response.json()).map(toGameSession)
     )
@@ -69,7 +69,7 @@ export async function getAll(): Promise<GameSession[]>
 
 export async function getById(id: string): Promise<GameSessionDetail>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/gameSessions/${id}`,
         async response => await response.json()
     );
@@ -77,7 +77,7 @@ export async function getById(id: string): Promise<GameSessionDetail>
 
 export async function signUp(sessionId: string, signup: SignupRequest): Promise<SignupStatus>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/gameSessions/${sessionId}/signups`,
         async response => (await response.json()).status,
         {

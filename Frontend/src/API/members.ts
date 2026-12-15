@@ -1,4 +1,4 @@
-import { useAPI } from "../Hooks/useAPI";
+import { fetchAPI } from "./fetchAPI";
 import { baseUrl } from "./http";
 
 export type RegisterRequest = {
@@ -29,7 +29,7 @@ type LoginResponse = {
 
 export async function addMember(member: RegisterRequest)
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/members`,
         async response => await response.text(),
         {
@@ -42,7 +42,7 @@ export async function addMember(member: RegisterRequest)
 
 export async function loginMember(member: LoginRequest): Promise<LoginResponse>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/members/login`,
         async response => await response.json(),
         {

@@ -1,6 +1,6 @@
 import { toError } from "../API/http";
 
-export async function useAPI<T>(url: string, transform: (response: Response) => Promise<T>, options: RequestInit = {}): Promise<T> {
+export async function fetchAPI<T>(url: string, transform: (response: Response) => Promise<T>, options: RequestInit = {}): Promise<T> {
     const headers: Headers = new Headers(options.headers)
     const token = localStorage.getItem('token');
     if (token) {

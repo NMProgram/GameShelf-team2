@@ -1,10 +1,10 @@
 import { baseUrl } from "./http";
 import type { Genre } from "../Types/Genre";
-import { useAPI } from "../Hooks/useAPI";
+import { fetchAPI } from "./fetchAPI";
 
 export async function getAll(): Promise<Genre[]>
 {
-    return await useAPI(
+    return await fetchAPI(
         `${baseUrl}/api/genres`,
         async response => await response.json()
     );

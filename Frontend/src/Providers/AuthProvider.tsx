@@ -1,15 +1,7 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
 import * as authAPI from "../API/members"
-import type { LoginRequest, MemberResponse, RegisterRequest } from "../API/members"
-
-export type AuthContextProps = {
-    user: MemberResponse | null;
-    login: (request: LoginRequest) => Promise<void>;
-    register: (request: RegisterRequest) => Promise<string>;
-    logout: () => void
-}
-
-export const AuthContext = createContext<AuthContextProps | null>(null);
+import type { LoginRequest, MemberResponse } from "../API/members"
+import { AuthContext } from "../Hooks/useAuth";
 
 export default function AuthProvider(props: {children: React.ReactNode})
 {
