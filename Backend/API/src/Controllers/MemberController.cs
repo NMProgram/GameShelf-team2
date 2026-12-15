@@ -18,7 +18,7 @@ public class MemberController(IMemberService service) : Controller
     {
         var member = await service.Register(memberRequest);
         if (member == null) return BadRequest();
-        return CreatedAtAction(nameof(GetMemberByEmail), new { email = member.Email }, member); // should be changed when GET method is defined
+        return CreatedAtAction(nameof(GetMemberByEmail), new { email = member.Email }, member);
     }
 
     [HttpGet("{email}")]
@@ -38,11 +38,11 @@ public class MemberController(IMemberService service) : Controller
 
 
     [HttpPost("login")]
-    public async Task<ActionResult<MemberResponse>> Login(LoginRequest loginRequest)
+    public async Task<IActionResult> Login(LoginRequest loginRequest)
     {
-        MemberResponse? member = await service.Login(loginRequest);
+        TokenResponse? result = await service.Login(loginRequest);
 
-        if (member is null) return Unauthorized();
-        return Ok(member);
+        if (result is null) return Unauthorized();
+        return Ok(result);
     }
 }
