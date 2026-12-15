@@ -49,18 +49,18 @@ export default function Sessions() {
         return <p>{"Loading Sessions.."}</p>
     }
 
+    function refreshPage() {
+        setReloadCount(count => count + 1)
+    }
+    
     function handleCreated() {
         setShowCreate(false)
-        setReloadCount(count => count + 1)
+        refreshPage()
     }
 
     function handleDelete() {
         setSelectedId(null)
-        setReloadCount(count => count + 1)
-    }
-
-    function refreshPage() {
-        setReloadCount(count => count + 1)
+        refreshPage()
     }
 
     function openSignupPopup(id: string) {
