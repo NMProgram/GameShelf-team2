@@ -19,17 +19,17 @@ public class GameSessionService : IGameSessionService
 
     public async Task<Maybe<GameSessionResponse>> Create(CreateGameSessionRequest request)
     {
-        Maybe<Member> host = await _members.FirstAsync(m => m.ID == request.HostID);
-        return await host.Bind(
-            async member =>
-            {
-                GameSession session = GameSessionsConverter.FromCreateRequest(request, member);
+        async Task<Maybe<GameSessionResponse>> HandleFound(Member member)
+        {
+            GameSession session = GameSessionsConverter.FromCreateRequest(request, member);
 
-                _sessions.Add(session);
-                await _sessions.SaveAsync();
-                return Maybe.Some(GameSessionsConverter.ToResponse(session, 0));
-            }
-        );
+            _sessions.Add(session);
+            await _sessions.SaveAsync();
+            return Maybe.Some(GameSessionsConverter.ToResponse(session, 0));
+        }
+
+        Maybe<Member> host = await _members.FirstAsync(m => m.ID == request.HostID);
+        return await host.Bind(HandleFound);
     }
 
     public async Task<GameSessionResponse[]> GetUpcoming()
@@ -42,13 +42,16 @@ public class GameSessionService : IGameSessionService
 
     public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
     {
-        GameSession? session = await _sessions.FirstAsync(s => s.ID == id, s => s.Signups, s => s.Host);
-        if (session is null) return null;
+        static async Task<Maybe<GameSessionDetailResponse>> HandleFound(GameSession session)
+        {
+            List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
 
-        List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
+            GameSessionResponse response = GameSessionsConverter.ToResponse(session, signups.Count);
 
-        GameSessionResponse response = GameSessionsConverter.ToResponse(session, signups.Count);
+            return Maybe.Some(GameSessionsConverter.ToDetailResponse(response, signups));
+        }
 
-        return GameSessionsConverter.ToDetailResponse(response, signups);
+        Maybe<GameSession> session = await _sessions.FirstAsync(s => s.ID == id, s => s.Signups, s => s.Host);
+        return await session.Bind(HandleFound);
     }
 }
