@@ -128,6 +128,21 @@ public class GameSessionService : IGameSessionService
         await _repo.SaveAsync();
         return true;
     }
+
+    public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request) 
+    {   
+        GameSession? foundSession = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
+        if (foundSession is null) return null;
+
+        foundSession.Title = request.Title;
+        foundSession.Place = request.Place;
+        foundSession.StartTime = request.StartTime;
+        foundSession.SeatCapacity = request.SeatCapacity;
+
+        _repo.Update(foundSession);
+        await _repo.SaveAsync();
+        return ToResponse(foundSession, foundSession.Signups.Count);
+    }
     
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
