@@ -77,6 +77,9 @@ export async function deleteGame(name: string): Promise<void>
 {
     await fetchAPI(
         `${baseUrl}/api/games/${encodeURIComponent(name)}`,
-        async response => response
+        async response => response,
+        {
+            method: "DELETE"
+        }
     );
 }
