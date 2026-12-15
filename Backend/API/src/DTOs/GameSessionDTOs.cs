@@ -47,6 +47,33 @@ public record CreateGameSessionRequest : IValidatableObject
     }
 }
 
+public record UpdateGameSessionRequest : IValidatableObject
+{
+    [Required]
+    [MaxLength(50)]
+    public string Title { get; init; } = "";
+    public DateTimeOffset StartTime { get; init; }
+
+    [Required]
+    [MaxLength(50)]
+    public string Place { get; init; } = "";
+
+    [AtLeast(2)]
+    [DisplayName("Seat Capacity")]
+    public int SeatCapacity { get; init; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext _)
+    {
+        if (StartTime <= DateTimeOffset.UtcNow)
+        {
+            yield return new ValidationResult(
+                "Sessions must start in the future",
+                [nameof(StartTime)]
+            );
+        }
+    }
+}
+
 public record GameSessionDetailResponse : GameSessionResponse
 {
     public SignupResponse[] Confirmed { get; init; } = [];
