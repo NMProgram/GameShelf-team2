@@ -11,4 +11,5 @@ public interface IGameSessionService
     Task<GameSessionResponse> Create(CreateGameSessionRequest request);
     Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request);
     Task<bool> RemoveSignup(Guid sessionID, Guid memberID);
+    Task<bool> Delete(Guid sessionID);
 }
