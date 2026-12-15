@@ -27,22 +27,13 @@ public class GameSessionService : IGameSessionService
         return await host.Bind(
             async member =>
             {
-                GameSession session = new GameSession
-                {
-                    Host = member,
-                    Title = request.Title,
-                    StartTime = request.StartTime,
-                    Place = request.Place,
-                    SeatCapacity = request.SeatCapacity
-                };
+                GameSession session = GameSessionsConverter.FromCreateRequest(request, member);
 
                 _repo.Add(session);
                 await _repo.SaveAsync();
-                return Maybe.Some(ToResponse(session, 0));
+                return Maybe.Some(GameSessionsConverter.ToResponse(session, 0));
             }
         );
-
-        
     }
 
     public async Task<GameSessionResponse[]> GetUpcoming()
@@ -50,7 +41,7 @@ public class GameSessionService : IGameSessionService
         DateTimeOffset now = DateTimeOffset.UtcNow;
         ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups, s => s.Host);
 
-        return [.. sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count))];
+        return [.. sessions.OrderBy(s => s.StartTime).Select(s => GameSessionsConverter.ToResponse(s, s.Signups.Count))];
     }
 
     public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
@@ -60,27 +51,9 @@ public class GameSessionService : IGameSessionService
 
         List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
 
-        GameSessionResponse response = ToResponse(session, signups.Count);
+        GameSessionResponse response = GameSessionsConverter.ToResponse(session, signups.Count);
 
-        return new GameSessionDetailResponse
-        {
-            ID = response.ID,
-            Host = response.Host,
-            Title = response.Title,
-            StartTime = response.StartTime,
-            Place = response.Place,
-            ConfirmedSeats = response.ConfirmedSeats,
-            WaitingSeats = response.WaitingSeats,
-            SeatCapacity = response.SeatCapacity,
-            IsCancelled = response.IsCancelled,
-
-            Confirmed = [.. signups
-                .Take(session.SeatCapacity)
-                .Select(ToSignup)],
-            WaitingList = [.. signups
-                .Skip(session.SeatCapacity)
-                .Select(ToSignup)]
-        };
+        return GameSessionsConverter.ToDetailResponse(response, signups);
     }
 
     public async Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request)
@@ -117,25 +90,5 @@ public class GameSessionService : IGameSessionService
         await _signups.SaveAsync();
 
         return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
-    };
-
-    private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
-    {
-        ID = session.ID,
-        Host = MemberConverter.ToResponse(session.Host),
-        Title = session.Title,
-        StartTime = session.StartTime,
-        Place = session.Place,
-        ConfirmedSeats = Math.Min(signupCount, session.SeatCapacity),
-        WaitingSeats = Math.Max(0, signupCount - session.SeatCapacity),
-        SeatCapacity = session.SeatCapacity,
-        IsCancelled = session.IsCancelled,
-    };
-
-    private static SignupResponse ToSignup(SessionSignup signup) => new SignupResponse
-    {
-        Member = MemberConverter.ToResponse(signup.Member),
-        SignedUpAt = signup.CreationDate,
-        BroughtGame = signup.BroughtGame is null ? null : GameConverter.ToResponse(signup.BroughtGame)
     };
 }
