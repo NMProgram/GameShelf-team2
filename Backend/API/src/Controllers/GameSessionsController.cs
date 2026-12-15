@@ -33,6 +33,13 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
         return CreatedAtAction(nameof(GetByID), new { id = created.ID }, created);
     }
 
+    [HttpDelete("{sessionID:guid}")]
+    public async Task<IActionResult> Delete(Guid sessionID)
+    {
+        bool result = await service.Delete(sessionID);
+        return result ? NoContent() : NotFound(new { message = "Something went wrong with deleting this sessoin" });
+    }
+
     [HttpPost("{sessionID:guid}/signups")]
     public async Task<IActionResult> Signup(Guid sessionID, SignupRequest request)
     {
