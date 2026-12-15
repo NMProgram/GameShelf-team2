@@ -38,14 +38,14 @@ public class GameSessionService : IGameSessionService
     public async Task<GameSessionResponse[]> GetUpcoming()
     {
         DateTimeOffset now = DateTimeOffset.UtcNow;
-        ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups);
+        ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups, s => s.Host);
 
         return [.. sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count))];
     }
 
     public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
     {
-        GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups);
+        GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups, s => s.Host);
         if (session is null) return null;
 
         List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
@@ -55,7 +55,7 @@ public class GameSessionService : IGameSessionService
         return new GameSessionDetailResponse
         {
             ID = response.ID,
-            HostID = response.HostID,
+            Host = response.Host,
             Title = response.Title,
             StartTime = response.StartTime,
             Place = response.Place,
@@ -75,7 +75,7 @@ public class GameSessionService : IGameSessionService
 
     public async Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request)
     {
-        Maybe<GameSession> session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
+        Maybe<GameSession> session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups, s => s.Host);
         return await session.Match(
             HandleSignUp(sessionID, request),
             () => Result.Failure<SignupResult>("You can no longer signup for this session")
@@ -112,7 +112,7 @@ public class GameSessionService : IGameSessionService
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
         ID = session.ID,
-        HostID = session.HostID,
+        Host = MemberConverter.ToResponse(session.Host),
         Title = session.Title,
         StartTime = session.StartTime,
         Place = session.Place,
@@ -124,7 +124,7 @@ public class GameSessionService : IGameSessionService
 
     private static SignupResponse ToSignup(SessionSignup signup) => new SignupResponse
     {
-        MemberID = signup.MemberID,
+        Member = MemberConverter.ToResponse(signup.Member),
         SignedUpAt = signup.CreationDate,
         BroughtGame = signup.BroughtGame is null ? null : GameConverter.ToResponse(signup.BroughtGame)
     };
