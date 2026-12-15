@@ -8,7 +8,9 @@ import Popup from "../Components/Popup"
 import CardPopup from "../Components/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
+// Member ID should use their actual member ID later and IS_ADMIN should have an actual check whether they have permissions for this.
 const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
+const IS_ADMIN = true;
 
 function formatDateTime(iso: string) {
     return new Date(iso).toLocaleString('en-GB', {
@@ -78,15 +80,17 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
             buttons={
                 <>
                     {isSignedUp && (
-                        <button className={styles.popupButton} onClick={handleRemoveSignup}>
-                            Remove Signup
-                        </button>
+                        <button className={styles.popupButton} onClick={handleRemoveSignup}>Remove Signup</button>
                     )}
-                    <button className={styles.popupButton} onClick={onSignup}>
-                        Sign up
-                    </button>
+                    <button className={styles.popupButton} onClick={onSignup}>Sign up</button>
                 </>
             }
+            actionButtons={ IS_ADMIN && (
+                <>
+                    <button className={styles.actionButton} onClick={handleRemoveSignup}>🗑️</button>
+                    <button className={styles.actionButton} onClick={onSignup}>✏️</button>
+                </>
+            )}
             error={runtimeError}
             onClose={onClose}
         >
