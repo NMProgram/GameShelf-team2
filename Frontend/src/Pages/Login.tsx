@@ -1,19 +1,20 @@
 import styles from '../CSS/Login.module.css';
 import { Link, useNavigate } from 'react-router'
 import {useState} from "react";
-import * as memberAPI from "../API/members";
+import { useAuth } from "../Hooks/useAuth";
 
 export function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const { login } = useAuth();
     const member = {email: email, password: password}
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
+    async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>){
         e.preventDefault();
         try {
-            await memberAPI.loginMember(member);
+            await login(member)
             navigate("/");
         }
 
