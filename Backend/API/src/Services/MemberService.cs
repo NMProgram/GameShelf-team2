@@ -19,7 +19,7 @@ public class MemberService : IMemberService
         _hasher = hasher;
     }
 
-    public async Task<MemberResponse?> AddMember(MemberRequest memberRequest)
+    public async Task<MemberResponse?> Register(MemberRequest memberRequest)
     {
         if (await GetMemberByEmail(memberRequest.Email) is not null)
         {

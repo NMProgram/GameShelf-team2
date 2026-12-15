@@ -2,6 +2,8 @@ namespace Backend.Contexts.Factories;
 
 using Backend.DTOs;
 
+using Microsoft.AspNetCore.Identity;
+
 using Models;
 
 public static class MemberConverter

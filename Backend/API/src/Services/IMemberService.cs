@@ -4,7 +4,7 @@ using DTOs;
 
 public interface IMemberService
 {
-    public Task<MemberResponse?> AddMember(MemberRequest memberRequest);
+    public Task<MemberResponse?> Register(MemberRequest memberRequest);
     public Task<ICollection<MemberResponse>> GetAllMembers();
     public Task<MemberResponse?> GetMemberByEmail(string email);
 
