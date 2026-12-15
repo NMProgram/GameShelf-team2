@@ -87,8 +87,8 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
             }
             actionButtons={ IS_ADMIN && (
                 <>
-                    <button className={styles.actionButton} onClick={handleRemoveSignup}>🗑️</button>
-                    <button className={styles.actionButton} onClick={onSignup}>✏️</button>
+                    <button className={styles.actionButton}>✏️</button>
+                    <button className={styles.close}>🗑️</button>
                 </>
             )}
             error={runtimeError}

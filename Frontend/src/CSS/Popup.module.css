@@ -67,20 +67,35 @@
     color: red;
 }
 
-.close {
+.popupActionButtons {
     position: absolute;
+    top: var(--card-spacing);
     right: var(--card-spacing);
+    display: flex;
+    gap: 8px;
+}
+
+.actionButton, .close {
     width: 28px;
     height: 28px;
     border-radius: 20%;
-    border: none;  
-    background-color: #dc1414;
-    color: white;
-    font-weight: 900;
-    font-size: 20px;
+    border: none;
+    background-color: var(--popup-text-light);
+    font-size: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
+    cursor: pointer;
+}
+
+.actionButton:hover {
+    background-color: #FFFFFF;
+}
+
+.close {
+    background-color: #dc1414;
+    font-weight: 900;
+    font-size: 20px;
 }
 
 .close:hover {
