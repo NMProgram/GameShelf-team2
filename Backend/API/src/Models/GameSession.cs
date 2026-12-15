@@ -4,10 +4,10 @@ public class GameSession
 {
     public Guid ID { get; init; } = Guid.NewGuid();
     public required Guid HostID { get; set; }
-    public string Title { get; init; } = string.Empty;
-    public DateTimeOffset StartTime { get; init; }
-    public string Place { get; init; } = string.Empty;
-    public int SeatCapacity { get; init; } = 1;
+    public string Title { get; set; } = string.Empty;
+    public DateTimeOffset StartTime { get; set; }
+    public string Place { get; set; } = string.Empty;
+    public int SeatCapacity { get; set; } = 1;
     public bool IsCancelled { get; init; } = false;
 
     public ICollection<SessionSignup> Signups { get; init; } = [];
