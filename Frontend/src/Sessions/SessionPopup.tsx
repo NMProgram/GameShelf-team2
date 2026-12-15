@@ -38,7 +38,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { sessionId: string, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
+export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup}: { sessionId: string, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
     const [reloadCount, setReloadCount] = useState(0)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
@@ -65,11 +65,20 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
 
     function handleRemoveSignup() {
         gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
-        .then(() => {
-            setReloadCount(count => count + 1);
-            onRemoveSignup();
-        })
-        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
+            .then(() => {
+                setReloadCount(count => count + 1);
+                onRemoveSignup();
+            })
+            .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
+    }
+
+    function handleDelete() {
+        gameSessionsAPI.deleteSession(sessionId)
+            .then(() => {
+                setReloadCount(count => count + 1);
+                onDelete();
+            })
+            .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to delete session"))
     }
 
     const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
@@ -88,7 +97,7 @@ export function SessionPopup({ sessionId, onClose, onSignup, onRemoveSignup}: { 
             actionButtons={ IS_ADMIN && (
                 <>
                     <button className={styles.actionButton}>✏️</button>
-                    <button className={styles.close}>🗑️</button>
+                    <button className={styles.close} onClick={handleDelete}>🗑️</button>
                 </>
             )}
             error={runtimeError}
