@@ -12,27 +12,37 @@ public class GameSessionService : IGameSessionService
     private readonly IRepository<GameSession> _repo;
     private readonly IRepository<SessionSignup> _signups;
     private readonly IRepository<Game> _games;
-    public GameSessionService(IRepository<GameSession> repo, IRepository<SessionSignup> signups, IRepository<Game> games)
+    private readonly IRepository<Member> _members;
+    public GameSessionService(IRepository<GameSession> repo, IRepository<SessionSignup> signups, IRepository<Game> games, IRepository<Member> members)
     {
         _repo = repo;
         _signups = signups;
         _games = games;
+        _members = members;
     }
 
-    public async Task<GameSessionResponse> Create(CreateGameSessionRequest request)
+    public async Task<Maybe<GameSessionResponse>> Create(CreateGameSessionRequest request)
     {
-        GameSession session = new GameSession
-        {
-            HostID = request.HostID,
-            Title = request.Title,
-            StartTime = request.StartTime,
-            Place = request.Place,
-            SeatCapacity = request.SeatCapacity
-        };
+        Maybe<Member> host = await _members.FirstAsync(m => m.ID == request.HostID);
+        return await host.Bind(
+            async member =>
+            {
+                GameSession session = new GameSession
+                {
+                    Host = member,
+                    Title = request.Title,
+                    StartTime = request.StartTime,
+                    Place = request.Place,
+                    SeatCapacity = request.SeatCapacity
+                };
 
-        _repo.Add(session);
-        await _repo.SaveAsync();
-        return ToResponse(session, 0);
+                _repo.Add(session);
+                await _repo.SaveAsync();
+                return Maybe.Some(ToResponse(session, 0));
+            }
+        );
+
+        
     }
 
     public async Task<GameSessionResponse[]> GetUpcoming()

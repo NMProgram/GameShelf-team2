@@ -29,8 +29,11 @@ public class GameSessionsController(IGameSessionService service) : ControllerBas
     [HttpPost]
     public async Task<IActionResult> Create(CreateGameSessionRequest request)
     {
-        GameSessionResponse created = await service.Create(request);
-        return CreatedAtAction(nameof(GetByID), new { id = created.ID }, created);
+        Maybe<GameSessionResponse> created = await service.Create(request);
+        return created.Match<IActionResult>(
+            some => CreatedAtAction(nameof(GetByID), new { id = some.ID }, some),
+            none: Unauthorized
+        );
     }
 
     [HttpPost("{sessionID:guid}/signups")]
