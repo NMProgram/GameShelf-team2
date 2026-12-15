@@ -54,6 +54,11 @@ export default function Sessions() {
         setReloadCount(count => count + 1)
     }
 
+    function handleDelete() {
+        setSelectedId(null)
+        setReloadCount(count => count + 1)
+    }
+
     function refreshPage() {
         setReloadCount(count => count + 1)
     }
@@ -84,7 +89,7 @@ export default function Sessions() {
             </div>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} />
+                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} />
             )}
 
             {selectedSignupId && (

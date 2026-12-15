@@ -38,7 +38,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup}: { sessionId: string, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
+export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
     const [reloadCount, setReloadCount] = useState(0)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
