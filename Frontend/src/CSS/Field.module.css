@@ -34,6 +34,6 @@ div.field input:focus, textarea:focus {
     outline-offset: 0.1rem;
 }
 
-div.field input:invalid {
+div.field input:user-invalid {
     border-color: red;
 }
