@@ -42,7 +42,7 @@ static class Program
             policy
             .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
             .WithHeaders("Content-Type")
-            .WithMethods("DELETE")));
+            .WithMethods("DELETE", "PUT")));
         HandleServices(builder);
 
         return builder.Build();
