@@ -128,7 +128,7 @@ public class GameSessionService : IGameSessionService
         await _repo.SaveAsync();
         return true;
     }
-
+    
     private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
     {
         ID = session.ID,
