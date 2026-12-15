@@ -56,11 +56,10 @@
 .signupList li {
     margin-bottom: 6px;
     color: var(--popup-text-light);
-    font-weight: 500;
 }
 
 .broughtGame {
-    color: white;
+    font-weight: 400;
 }
 
 .cancelled {
