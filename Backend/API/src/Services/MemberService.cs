@@ -40,7 +40,7 @@ public class MemberService : IMemberService
     public async Task<ICollection<MemberResponse>> GetAllMembers()
     {
         ICollection<Member> members = await _repo.ManyAsync(_ => true);
-        return members.Select(m => MemberConverter.ToResponse(m)).ToArray();
+        return [.. members.Select(m => MemberConverter.ToResponse(m))];
     }
 
     public async Task<MemberResponse?> GetMemberByEmail(string email)
@@ -57,7 +57,7 @@ public class MemberService : IMemberService
         if (loginRequest.Password is null) return null;
         var result = _hasher.VerifyHashedPassword(member, member.Password, loginRequest.Password);
         if (result == PasswordVerificationResult.Failed) return null;
-        return new TokenResponse { Token = _tokens.CreateToken(member), Member = MemberConverter.ToResponse(member) }; 
+        return new TokenResponse { Token = _tokens.CreateToken(member), Member = MemberConverter.ToResponse(member) };
     }
 
 }

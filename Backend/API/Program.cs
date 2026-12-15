@@ -44,7 +44,7 @@ static class Program
         builder.Services.AddControllers();
 
         SetupDbContext(builder);
-        
+
         SetupCors(builder.Services);
 
         SetupAuthentication(builder);
@@ -72,7 +72,7 @@ static class Program
 
     static void SetupAuthentication(WebApplicationBuilder builder)
     {
-        string jwtKey = builder.Configuration["Jwt:Key"] 
+        string jwtKey = builder.Configuration["Jwt:Key"]
             ?? throw new InvalidOperationException("Missing JWT key in configuration.");
 
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

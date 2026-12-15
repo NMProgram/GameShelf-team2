@@ -1,7 +1,5 @@
 namespace Backend.Controllers;
 
-using Backend.Models;
-
 using DTOs;
 
 using Microsoft.AspNetCore.Mvc;
