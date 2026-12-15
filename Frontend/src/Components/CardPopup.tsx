@@ -4,6 +4,7 @@ import styles from "../CSS/Popup.module.css"
 export default function CardPopup(props: {
     title: string,
     buttons?: React.ReactNode,
+    actionButtons?: React.ReactNode,
     error: string | null,
     onClose: () => void,
     children?: React.ReactNode
@@ -11,7 +12,7 @@ export default function CardPopup(props: {
 
 {
     return (
-        <Popup error={props.error} onClose={props.onClose}>
+        <Popup error={props.error} actionButtons={props.actionButtons} onClose={props.onClose}>
             <h2>{props.title}</h2>
             {props.children}
 
