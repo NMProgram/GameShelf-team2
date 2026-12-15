@@ -24,9 +24,9 @@ public class JwtTokenService : ITokenService
         int expiryMinutes = _config.GetValue<int>("Jwt:ExpiryMinutes");
 
         ICollection<Claim> claims = [
-            new Claim("sub", member.ID.ToString()), // subject ID
-            new Claim("unique_email", member.Email), // unique constraint
-            new Claim("role", member.Role.Name) // assigned role
+            new Claim(JwtRegisteredClaimNames.Sub, member.ID.ToString()), // subject ID
+            new Claim(ClaimTypes.Email, member.Email), // unique constraint
+            new Claim(ClaimTypes.Role, member.Role.Name) // assigned role
         ];
 
         SigningCredentials credentials = new SigningCredentials(
