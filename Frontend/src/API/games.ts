@@ -1,6 +1,7 @@
+import { useAPI } from "../Hooks/useAPI";
 import type { Game } from "../Types/Game";
 
-import { baseUrl, toError } from "./http";
+import { baseUrl } from "./http";
 
 type GameResponse = {
     id: string,
@@ -43,47 +44,39 @@ function toGame(response: GameResponse): Game
 
 export async function getAll(): Promise<Game[]>
 {
-    const response = await fetch(`${baseUrl}/api/games`);
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const raw: GameResponse[] = await response.json();
-    return raw.map(toGame);
+    return await useAPI(`${baseUrl}/api/games`, async response => {
+        const raw: GameResponse[] = await response.json();
+        return raw.map(toGame)
+    });
 }
 
 export async function getByName(name: string): Promise<Game | null>
 {
-    const response = await fetch(`${baseUrl}/api/games/${encodeURIComponent(name)}`);
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const raw: GameResponse | null = await response.json();
-    return raw && toGame(raw)
+    return await useAPI(`${baseUrl}/api/games/${encodeURIComponent(name)}`, async response => {
+        const raw: GameResponse | null = await response.json();
+        return raw && toGame(raw);
+    })
 }
 
 export async function addGame(game: GameRequest): Promise<string>
 {
-    const response = await fetch(`${baseUrl}/api/games`, {
-        "method": "POST", 
-        headers: { "Content-Type": "application/json"}, 
-        "body": JSON.stringify(game)
-    });
-    if (!response.ok)
-    {
-        throw await toError(response)
+    const options: RequestInit = {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(game)
     }
-    return await response.text();
+
+    return await useAPI(
+        `${baseUrl}/api/games`, 
+        async response => await response.text(), 
+        options
+    );
 }
 
 export async function deleteGame(name: string): Promise<void>
 {
-    const response = await fetch(`${baseUrl}/api/games/${encodeURIComponent(name)}`, {
-        method: "DELETE"
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
+    await useAPI(
+        `${baseUrl}/api/games/${encodeURIComponent(name)}`,
+        async response => response
+    );
 }

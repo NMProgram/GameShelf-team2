@@ -1,7 +1,8 @@
 import type { GameSession, GameSessionDetail } from "../Types/GameSession";
 import type { Game } from "../Types/Game";
 
-import { baseUrl, toError} from "./http";
+import { baseUrl } from "./http";
+import { useAPI } from "../Hooks/useAPI";
 
 type GameSessionResponse = {
     id: string,
@@ -47,52 +48,42 @@ function toGameSession(response: GameSessionResponse): GameSession
 
 export async function create(session: CreateSessionRequest): Promise<GameSession>
 {
-    const response = await fetch(`${baseUrl}/api/gameSessions`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json" },
-        body: JSON.stringify(session)
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const result: GameSessionResponse = await response.json();
-    return toGameSession(result);
+    return await useAPI(
+        `${baseUrl}/api/gameSessions`, 
+        async response => toGameSession(await response.json()), 
+        {
+            method: "POST",
+            headers: {"Content-Type": "application/json" },
+            body: JSON.stringify(session)
+        }
+    )
 }
 
 export async function getAll(): Promise<GameSession[]>
 {
-    const response = await fetch(`${baseUrl}/api/gameSessions`);
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const result: GameSessionResponse[] = await response.json();
-    return result.map(toGameSession);
+    return await useAPI(
+        `${baseUrl}/api/gameSessions`, 
+        async response => (await response.json()).map(toGameSession)
+    )
 }
 
 export async function getById(id: string): Promise<GameSessionDetail>
 {
-    const response = await fetch(`${baseUrl}/api/gameSessions/${id}`);
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const result: GameSessionDetail = await response.json();
-    return result;
+    return await useAPI(
+        `${baseUrl}/api/gameSessions/${id}`,
+        async response => await response.json()
+    );
 }
 
 export async function signUp(sessionId: string, signup: SignupRequest): Promise<SignupStatus>
 {
-    const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}/signups`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json" },
-        body: JSON.stringify(signup)
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const result: {status: SignupStatus} = await response.json();
-    return result.status;
+    return await useAPI(
+        `${baseUrl}/api/gameSessions/${sessionId}/signups`,
+        async response => (await response.json()).status,
+        {
+            method: "POST",
+            headers: {"Content-Type": "application/json" },
+            body: JSON.stringify(signup)
+        }
+    );
 }
