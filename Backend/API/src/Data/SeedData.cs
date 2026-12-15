@@ -2,6 +2,7 @@ namespace Backend.Contexts;
 
 using Backend.Contexts.Factories;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 using Models;
@@ -34,9 +35,12 @@ public static class SeedData
         ];
 
         // Members
+
         Role member = new Role { Name = "Member" };
         Member qiqi = new Member { Name = "qiqi", Password = "JSKDDJKJIOJIOJIO", Email = "some@email.com", Role = member };
         Member john = new Member { ID = Guid.Parse("c0000000-0000-0000-0000-000000000001"), Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
+        qiqi.Password = new PasswordHasher<Member>().HashPassword(qiqi, qiqi.Password);
+        john.Password = new PasswordHasher<Member>().HashPassword(john, john.Password);
 
         // Game Sessions
         Guid monopoly_id = Guid.NewGuid();
