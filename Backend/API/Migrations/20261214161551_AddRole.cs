@@ -4,10 +4,8 @@ namespace Backend.Migrations;
 
 using Microsoft.EntityFrameworkCore.Migrations;
 
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-
 /// <inheritdoc />
-public partial class FixDateTime : Migration
+public partial class AddRole : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -59,44 +57,15 @@ public partial class FixDateTime : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "Members",
+            name: "Role",
             columns: table => new
             {
-                ID = table.Column<int>(type: "integer", nullable: false)
-                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                Name = table.Column<string>(type: "text", nullable: false),
-                Email = table.Column<string>(type: "text", nullable: false),
-                Password = table.Column<string>(type: "text", nullable: false),
-                Image = table.Column<string>(type: "text", nullable: true)
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                Name = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Members", x => x.ID);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "SessionSignups",
-            columns: table => new
-            {
-                SessionID = table.Column<Guid>(type: "uuid", nullable: false),
-                MemberID = table.Column<Guid>(type: "uuid", nullable: false),
-                BroughtGameID = table.Column<Guid>(type: "uuid", nullable: true),
-                CreationDate = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_SessionSignups", x => new { x.SessionID, x.MemberID });
-                table.ForeignKey(
-                    name: "FK_SessionSignups_GameSessions_SessionID",
-                    column: x => x.SessionID,
-                    principalTable: "GameSessions",
-                    principalColumn: "ID",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "FK_SessionSignups_Games_BroughtGameID",
-                    column: x => x.BroughtGameID,
-                    principalTable: "Games",
-                    principalColumn: "ID");
+                table.PrimaryKey("PK_Role", x => x.ID);
             });
 
         migrationBuilder.CreateTable(
@@ -123,6 +92,60 @@ public partial class FixDateTime : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
+        migrationBuilder.CreateTable(
+            name: "Members",
+            columns: table => new
+            {
+                ID = table.Column<Guid>(type: "uuid", nullable: false),
+                RoleID = table.Column<Guid>(type: "uuid", nullable: false),
+                Name = table.Column<string>(type: "text", nullable: false),
+                Email = table.Column<string>(type: "text", nullable: false),
+                Password = table.Column<string>(type: "text", nullable: false),
+                Image = table.Column<string>(type: "text", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Members", x => x.ID);
+                table.ForeignKey(
+                    name: "FK_Members_Role_RoleID",
+                    column: x => x.RoleID,
+                    principalTable: "Role",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "SessionSignups",
+            columns: table => new
+            {
+                SessionID = table.Column<Guid>(type: "uuid", nullable: false),
+                MemberID = table.Column<Guid>(type: "uuid", nullable: false),
+                BroughtGameID = table.Column<Guid>(type: "uuid", nullable: true),
+                CreationDate = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_SessionSignups", x => new { x.SessionID, x.MemberID });
+                table.ForeignKey(
+                    name: "FK_SessionSignups_GameSessions_SessionID",
+                    column: x => x.SessionID,
+                    principalTable: "GameSessions",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_SessionSignups_Games_BroughtGameID",
+                    column: x => x.BroughtGameID,
+                    principalTable: "Games",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.SetNull);
+                table.ForeignKey(
+                    name: "FK_SessionSignups_Members_MemberID",
+                    column: x => x.MemberID,
+                    principalTable: "Members",
+                    principalColumn: "ID",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
         migrationBuilder.CreateIndex(
             name: "IX_GameGenre_GenreID",
             table: "GameGenre",
@@ -135,9 +158,19 @@ public partial class FixDateTime : Migration
             unique: true);
 
         migrationBuilder.CreateIndex(
+            name: "IX_Members_RoleID",
+            table: "Members",
+            column: "RoleID");
+
+        migrationBuilder.CreateIndex(
             name: "IX_SessionSignups_BroughtGameID",
             table: "SessionSignups",
             column: "BroughtGameID");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_SessionSignups_MemberID",
+            table: "SessionSignups",
+            column: "MemberID");
     }
 
     /// <inheritdoc />
@@ -145,9 +178,6 @@ public partial class FixDateTime : Migration
     {
         migrationBuilder.DropTable(
             name: "GameGenre");
-
-        migrationBuilder.DropTable(
-            name: "Members");
 
         migrationBuilder.DropTable(
             name: "SessionSignups");
@@ -160,5 +190,11 @@ public partial class FixDateTime : Migration
 
         migrationBuilder.DropTable(
             name: "Games");
+
+        migrationBuilder.DropTable(
+            name: "Members");
+
+        migrationBuilder.DropTable(
+            name: "Role");
     }
 }

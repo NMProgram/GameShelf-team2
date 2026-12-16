@@ -9,123 +9,49 @@ using Bogoware.Monads;
 
 public class GameSessionService : IGameSessionService
 {
-    private readonly IRepository<GameSession> _repo;
-    private readonly IRepository<SessionSignup> _signups;
-    private readonly IRepository<Game> _games;
-    public GameSessionService(IRepository<GameSession> repo, IRepository<SessionSignup> signups, IRepository<Game> games)
+    private readonly IRepository<GameSession> _sessions;
+    private readonly IRepository<Member> _members;
+    public GameSessionService(IRepository<GameSession> sessions, IRepository<Member> members)
     {
-        _repo = repo;
-        _signups = signups;
-        _games = games;
+        _sessions = sessions;
+        _members = members;
     }
 
-    public async Task<GameSessionResponse> Create(CreateGameSessionRequest request)
+    public async Task<Maybe<GameSessionResponse>> Create(CreateGameSessionRequest request)
     {
-        GameSession session = new GameSession
+        async Task<Maybe<GameSessionResponse>> HandleFound(Member member)
         {
-            HostID = request.HostID,
-            Title = request.Title,
-            StartTime = request.StartTime,
-            Place = request.Place,
-            SeatCapacity = request.SeatCapacity
-        };
+            GameSession session = GameSessionsConverter.FromCreateRequest(request, member);
 
-        _repo.Add(session);
-        await _repo.SaveAsync();
-        return ToResponse(session, 0);
+            _sessions.Add(session);
+            await _sessions.SaveAsync();
+            return Maybe.Some(GameSessionsConverter.ToResponse(session, 0));
+        }
+
+        Maybe<Member> host = await _members.FirstAsync(m => m.ID == request.HostID);
+        return await host.Bind(HandleFound);
     }
 
     public async Task<GameSessionResponse[]> GetUpcoming()
     {
         DateTimeOffset now = DateTimeOffset.UtcNow;
-        ICollection<GameSession> sessions = await _repo.ManyAsync(s => s.StartTime >= now, s => s.Signups);
+        ICollection<GameSession> sessions = await _sessions.ManyAsync(s => s.StartTime >= now, s => s.Signups, s => s.Host);
 
-        return [.. sessions.OrderBy(s => s.StartTime).Select(s => ToResponse(s, s.Signups.Count))];
+        return [.. sessions.OrderBy(s => s.StartTime).Select(s => GameSessionsConverter.ToResponse(s, s.Signups.Count))];
     }
 
     public async Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id)
     {
-        GameSession? session = await _repo.FirstAsync(s => s.ID == id, s => s.Signups);
-        if (session is null) return null;
-
-        List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
-
-        GameSessionResponse response = ToResponse(session, signups.Count);
-
-        return new GameSessionDetailResponse
+        static async Task<Maybe<GameSessionDetailResponse>> HandleFound(GameSession session)
         {
-            ID = response.ID,
-            HostID = response.HostID,
-            Title = response.Title,
-            StartTime = response.StartTime,
-            Place = response.Place,
-            ConfirmedSeats = response.ConfirmedSeats,
-            WaitingSeats = response.WaitingSeats,
-            SeatCapacity = response.SeatCapacity,
-            IsCancelled = response.IsCancelled,
+            List<SessionSignup> signups = [.. session.Signups.OrderBy(signup => signup.CreationDate)];
 
-            Confirmed = [.. signups
-                .Take(session.SeatCapacity)
-                .Select(ToSignup)],
-            WaitingList = [.. signups
-                .Skip(session.SeatCapacity)
-                .Select(ToSignup)]
-        };
-    }
+            GameSessionResponse response = GameSessionsConverter.ToResponse(session, signups.Count);
 
-    public async Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request)
-    {
-        Maybe<GameSession> session = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
-        return await session.Match(
-            HandleSignUp(sessionID, request),
-            () => Result.Failure<SignupResult>("You can no longer signup for this session")
-        );
-    }
-
-    private Func<GameSession, Task<Result<SignupResult>>> HandleSignUp(Guid sessionID, SignupRequest request) => async session =>
-    {
-        if (session.IsCancelled || session.StartTime <= DateTimeOffset.UtcNow)
-        {
-            return Result.Failure<SignupResult>("You can no longer signup for this session");
+            return Maybe.Some(GameSessionsConverter.ToDetailResponse(response, signups));
         }
 
-        if (session.Signups.Any(signup => signup.MemberID == request.MemberID))
-        {
-            return Result.Failure<SignupResult>("You're already signed up!");
-        }
-
-        Game? game = request.BroughtGame is null ? null : await _games.FirstAsync(g => g.ID == request.BroughtGame.ID);
-
-        int signupCount = session.Signups.Count;
-
-        _signups.Add(new SessionSignup
-        {
-            SessionID = sessionID,
-            MemberID = request.MemberID,
-            BroughtGame = game,
-        });
-        await _signups.SaveAsync();
-
-        return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
-    };
-
-    private static GameSessionResponse ToResponse(GameSession session, int signupCount) => new GameSessionResponse
-    {
-        ID = session.ID,
-        HostID = session.HostID,
-        Title = session.Title,
-        StartTime = session.StartTime,
-        Place = session.Place,
-        ConfirmedSeats = Math.Min(signupCount, session.SeatCapacity),
-        WaitingSeats = Math.Max(0, signupCount - session.SeatCapacity),
-        SeatCapacity = session.SeatCapacity,
-        IsCancelled = session.IsCancelled,
-    };
-
-    private static SignupResponse ToSignup(SessionSignup signup) => new SignupResponse
-    {
-        MemberID = signup.MemberID,
-        SignedUpAt = signup.CreationDate,
-        BroughtGame = signup.BroughtGame is null ? null : GameConverter.ToResponse(signup.BroughtGame)
-    };
+        Maybe<GameSession> session = await _sessions.FirstAsync(s => s.ID == id, s => s.Signups, s => s.Host);
+        return await session.Bind(HandleFound);
+    }
 }

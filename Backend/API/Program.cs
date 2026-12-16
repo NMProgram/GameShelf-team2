@@ -1,11 +1,16 @@
 namespace Backend;
 
+using System.Text;
+
 using Backend.Exceptions;
+using Backend.Security;
 
 using Contexts;
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 using Models;
 
@@ -22,6 +27,9 @@ static class Program
 
         app.MapControllers();
 
+        app.UseAuthentication();
+        app.UseAuthorization();
+
         app.UseCors();
 
         app.UseExceptionHandler();
@@ -35,31 +43,59 @@ static class Program
 
         builder.Services.AddControllers();
 
-        string conString = builder.Configuration.GetConnectionString("DefaultConnection") ??
-            throw new InvalidOperationException("Connection string was not found.");
-        builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
-        builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
-            policy
-            .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
-            .WithHeaders("Content-Type")
-            .WithMethods("DELETE")));
-        HandleServices(builder);
+        SetupDbContext(builder);
+
+        SetupCors(builder.Services);
+
+        SetupAuthentication(builder);
+
+        SetupScopedServices(builder);
 
         return builder.Build();
     }
 
-    static IServiceCollection HandleServices(WebApplicationBuilder builder) => builder.Services
+    static void SetupDbContext(WebApplicationBuilder builder)
+    {
+        string conString = builder.Configuration.GetConnectionString("DefaultConnection") ??
+            throw new InvalidOperationException("Connection string was not found.");
+        builder.Services.AddDbContext<GSContext>(options => options.UseNpgsql(conString));
+    }
+
+    static void SetupCors(IServiceCollection services)
+    {
+        services.AddCors(options => options.AddDefaultPolicy(policy =>
+            policy
+            .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
+            .WithHeaders("Content-Type")
+            .WithMethods("DELETE")));
+    }
+
+    static void SetupAuthentication(WebApplicationBuilder builder)
+    {
+        string jwtKey = builder.Configuration["Jwt:Key"]
+            ?? throw new InvalidOperationException("Missing JWT key in configuration.");
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    ValidateLifetime = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+                });
+
+        builder.Services.AddAuthorization();
+    }
+
+    static IServiceCollection SetupScopedServices(WebApplicationBuilder builder) => builder.Services
     .AddScoped(typeof(IRepository<>), typeof(EFCoreRepository<>))
     .AddScoped<IGameService, GameService>()
     .AddScoped<IMemberService, MemberService>()
     .AddScoped<IGenreService, GenreService>()
     .AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>()
     .AddScoped<IGameSessionService, GameSessionService>()
+    .AddScoped<ISessionSignupService, SessionSignupService>()
+    .AddScoped<ITokenService, JwtTokenService>()
     .AddProblemDetails()
     .AddExceptionHandler<StatusExceptionHandler>();
-
-
-
 }
-
-

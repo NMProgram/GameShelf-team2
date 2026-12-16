@@ -1,39 +1,54 @@
+import { fetchAPI } from "./fetchAPI";
+import { baseUrl } from "./http";
 
-type MemberRequest = {
+export type RegisterRequest = {
     name: string,
     email: string,
     password: string
 };
 
-
-type LoginRequest = {
+export type LoginRequest = {
     email: string,
     password: string
 };
 
-export async function addMember(member: MemberRequest)
-{
-    const response = await fetch("http://localhost:5048/api/members", {method: "POST", headers: {"Content-Type": "application/json"}, 
-        body: JSON.stringify(member)})
-    if (!response.ok) 
-    {
-        throw new Error("Registration failed"); 
-    }
-    return await response.text();
-
+type RoleResponse = {
+    name: string
 }
 
-export async function loginMember(member: LoginRequest)
-{
-    const response = await fetch("http://localhost:5048/api/members/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(member)});
-        
-        if(response.status === 401){
-            throw new Error("Incorrect username or password");
-            return;
-        }
+export type MemberResponse = {
+    name: string;
+    email: string;
+    role: RoleResponse
+}
 
-        if(!response.ok) {
-            throw new Error("Something went wrong");
-            return;
+type LoginResponse = {   
+    member: MemberResponse
+    token: string;
+}
+
+export async function addMember(member: RegisterRequest)
+{
+    return await fetchAPI(
+        `${baseUrl}/api/members`,
+        async response => await response.text(),
+        {
+            method: "POST", 
+            headers: {"Content-Type": "application/json"}, 
+            body: JSON.stringify(member)
         }
+    )
+}
+
+export async function loginMember(member: LoginRequest): Promise<LoginResponse>
+{
+    return await fetchAPI(
+        `${baseUrl}/api/members/login`,
+        async response => await response.json(),
+        {
+            method: "POST", 
+            headers: {"Content-Type": "application/json"}, 
+            body: JSON.stringify(member)
+        }
+    )
 }
