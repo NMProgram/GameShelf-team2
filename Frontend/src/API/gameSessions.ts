@@ -2,9 +2,8 @@ import type { GameSession, GameSessionDetail } from "../Types/GameSession";
 import type { Game } from "../Types/Game";
 import type { MemberResponse } from "./members";
 
-import { baseUrl, toError } from "./http";
+import { baseUrl } from "./http";
 import { fetchAPI } from "./fetchAPI";
-import type { Update } from "vite/types/hmrPayload.js";
 
 type GameSessionResponse = {
     id: string,
