@@ -1,8 +1,9 @@
 import type { Game } from "./Game"
+import type { MemberResponse } from "../API/members"
 
 export type GameSession = {
     id: string
-    hostID: string
+    host: MemberResponse
     title: string
     startTime: string
     place: string
@@ -13,7 +14,7 @@ export type GameSession = {
 }
 
 export type Signup = {
-    memberID: string
+    member: MemberResponse
     signedUpAt: string
     broughtGame: Game | null
 }

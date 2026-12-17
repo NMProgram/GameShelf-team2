@@ -1,12 +1,13 @@
 import type { GameSession, GameSessionDetail } from "../Types/GameSession";
 import type { Game } from "../Types/Game";
+import type { MemberResponse } from "./members";
 
 import { baseUrl, toError } from "./http";
 import { fetchAPI } from "./fetchAPI";
 
 type GameSessionResponse = {
     id: string,
-    hostID: string,
+    host: MemberResponse,
     title: string,
     startTime: string,
     place: string,
@@ -35,7 +36,7 @@ function toGameSession(response: GameSessionResponse): GameSession
 {
     return {
         id: response.id,
-        hostID: response.hostID,
+        host: response.host,
         title: response.title,
         startTime: response.startTime,
         place: response.place,
