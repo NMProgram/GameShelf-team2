@@ -8,9 +8,7 @@ public interface IGameSessionService
 {
     Task<GameSessionResponse[]> GetUpcoming();
     Task<Maybe<GameSessionDetailResponse>> GetByID(Guid id);
-    Task<GameSessionResponse> Create(CreateGameSessionRequest request);
-    Task<Result<SignupResult>> SignUp(Guid sessionID, SignupRequest request);
-    Task<bool> RemoveSignup(Guid sessionID, Guid memberID);
-    Task<bool> Delete(Guid sessionID);
+    Task<Maybe<GameSessionResponse>> Create(CreateGameSessionRequest request);
     Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request);
+    Task<bool> Delete(Guid sessionID);
 }

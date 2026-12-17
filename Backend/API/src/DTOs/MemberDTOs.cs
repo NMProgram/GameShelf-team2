@@ -22,7 +22,7 @@ public record MemberRequest
 
 public record MemberResponse
 {
-    public string Name { get; init; } = string.Empty;
-    public string Email { get; init; } = string.Empty;
+    public required string Name { get; init; }
+    public required string Email { get; init; }
+    public required RoleResponse Role { get; init; }
 }
-

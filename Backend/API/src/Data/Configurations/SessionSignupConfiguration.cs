@@ -15,8 +15,8 @@ internal class SessionSignupConfiguration : IEntityTypeConfiguration<SessionSign
         .HasForeignKey(s => s.BroughtGameID).OnDelete(DeleteBehavior.SetNull);
 
         entity.Navigation(signup => signup.BroughtGame).AutoInclude();
+        entity.Navigation(signup => signup.Member).AutoInclude();
 
-        // Member needs to be built first
-        //entity.HasOne<Member>().WithMany().HasForeignKey(signup => signup.MemberID);
+        entity.HasOne(signup => signup.Member).WithMany().HasForeignKey(signup => signup.MemberID);
     }
 }

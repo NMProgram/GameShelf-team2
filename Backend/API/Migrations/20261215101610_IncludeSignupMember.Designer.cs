@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(GSContext))]
-    [Migration("20261211154800_FixDateTime")]
-    partial class FixDateTime
+    [Migration("20261215101610_IncludeSignupMember")]
+    partial class IncludeSignupMember
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -102,6 +102,8 @@ namespace Backend.Migrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("HostID");
+
                     b.ToTable("GameSessions");
                 });
 
@@ -122,11 +124,9 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Member", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -143,9 +143,29 @@ namespace Backend.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("RoleID")
+                        .HasColumnType("uuid");
+
                     b.HasKey("ID");
 
+                    b.HasIndex("RoleID");
+
                     b.ToTable("Members");
+                });
+
+            modelBuilder.Entity("Backend.Models.Role", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Role");
                 });
 
             modelBuilder.Entity("Backend.Models.SessionSignup", b =>
@@ -165,6 +185,8 @@ namespace Backend.Migrations
                     b.HasKey("SessionID", "MemberID");
 
                     b.HasIndex("BroughtGameID");
+
+                    b.HasIndex("MemberID");
 
                     b.ToTable("SessionSignups");
                 });
@@ -188,11 +210,40 @@ namespace Backend.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("Backend.Models.GameSession", b =>
+                {
+                    b.HasOne("Backend.Models.Member", "Host")
+                        .WithMany()
+                        .HasForeignKey("HostID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Host");
+                });
+
+            modelBuilder.Entity("Backend.Models.Member", b =>
+                {
+                    b.HasOne("Backend.Models.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("Backend.Models.SessionSignup", b =>
                 {
                     b.HasOne("Backend.Models.Game", "BroughtGame")
                         .WithMany()
-                        .HasForeignKey("BroughtGameID");
+                        .HasForeignKey("BroughtGameID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Backend.Models.Member", "Member")
+                        .WithMany()
+                        .HasForeignKey("MemberID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Backend.Models.GameSession", null)
                         .WithMany("Signups")
@@ -201,6 +252,8 @@ namespace Backend.Migrations
                         .IsRequired();
 
                     b.Navigation("BroughtGame");
+
+                    b.Navigation("Member");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>

@@ -13,10 +13,8 @@ internal class GameSessionConfiguration : IEntityTypeConfiguration<GameSession>
             .WithOne()
             .HasForeignKey(signup => signup.SessionID);
 
-        // Member needs to be built first
-
-        // entity.HasOne(Member)
-        // .WithMany()
-        // .HasForeignKey(s => s.HostID);
+        entity.HasOne(session => session.Host)
+            .WithMany()
+            .HasForeignKey(s => s.HostID);
     }
 }

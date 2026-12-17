@@ -1,10 +1,12 @@
 import styles from "../CSS/Login.module.css"
 import { useState } from 'react'
 import { Link } from 'react-router'
-import * as memberAPI from "../API/members";
+import { useAuth } from "../Hooks/useAuth";
 
 
 export function Signup() {
+    const { register } = useAuth();
+
     const [email, setEmail] = useState("");
     const [name, setName] = useState("");
     const [password, setPassword] = useState("");
@@ -42,7 +44,7 @@ export function Signup() {
     const isPasswordValid: boolean = validateSpecialChar && validateDigits && validateLowercase && validateUppercase;
     const member = {name: name, email: email, password: password};
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
+    async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>){
         e.preventDefault();
 
         if(isNameEmpty || isEmailEmpty || !isPasswordValid || !doPasswordsMatch){
@@ -50,8 +52,7 @@ export function Signup() {
             return;
         }
 
-        await memberAPI.addMember(member);
-
+        await register(member);
     }
 
     return (

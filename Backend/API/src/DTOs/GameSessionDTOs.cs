@@ -8,10 +8,10 @@ using Validation;
 public record GameSessionResponse
 {
     public Guid ID { get; init; }
-    public Guid HostID { get; init; }
-    public string Title { get; init; } = "";
+    public required MemberResponse Host { get; init; }
+    public required string Title { get; init; }
     public DateTimeOffset StartTime { get; init; }
-    public string Place { get; init; } = "";
+    public required string Place { get; init; }
     public int ConfirmedSeats { get; init; }
     public int WaitingSeats { get; init; }
     public int SeatCapacity { get; init; }
@@ -94,7 +94,7 @@ public enum SignupResult
 
 public record SignupResponse
 {
-    public Guid MemberID { get; init; }
+    public required MemberResponse Member { get; init; }
     public DateTimeOffset SignedUpAt { get; init; }
     public GameResponse? BroughtGame { get; init; }
 }
