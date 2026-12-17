@@ -1,5 +1,6 @@
 import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
+import { useAuth } from "../Hooks/useAuth";
 
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import * as gameSessionsAPI from "../API/gameSessions"
@@ -8,8 +9,6 @@ import Popup from "../Components/Popup"
 import CardPopup from "../Components/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
-// Member ID should use their actual member ID later and IS_ADMIN should have an actual check whether they have permissions for this.
-const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
 const IS_ADMIN = true;
 
 function formatDateTime(iso: string) {
@@ -26,9 +25,8 @@ function SignupList({ signups }: { signups: Signup[] }) {
     return (
         <ol className={styles.signupList}>
             {signups.map(signup => (
-                // memberID needs to change to MemberName later
-                <li key={signup.memberID}>
-                    <span>{signup.memberID}</span>
+                <li key={signup.member.id}>
+                    <span>{signup.member.name}</span>
                     {signup.broughtGame && (
                         <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
                     )}
@@ -39,6 +37,7 @@ function SignupList({ signups }: { signups: Signup[] }) {
 }
 
 export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
+    const { user } = useAuth()
     const [reloadCount, setReloadCount] = useState(0)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
@@ -64,7 +63,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
     }
 
     function handleRemoveSignup() {
-        gameSessionsAPI.removeSignup(sessionId, TEMP_MEMBER_ID)
+        gameSessionsAPI.removeSignup(sessionId, user!.id)
             .then(() => {
                 setReloadCount(count => count + 1);
                 onRemoveSignup();
@@ -81,7 +80,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to delete session"))
     }
 
-    const isSignedUp = session.confirmed.some(signup => signup.memberID === TEMP_MEMBER_ID)|| session.waitingList.some(signup => signup.memberID === TEMP_MEMBER_ID)
+    const isSignedUp = session.confirmed.some(signup => signup.member.id === user?.id)|| session.waitingList.some(signup => signup.member.id === user?.id)
 
     return (
         <CardPopup

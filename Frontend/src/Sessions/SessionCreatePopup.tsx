@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuth } from "../Hooks/useAuth";
 
 import type { CreateSessionRequest } from "../API/gameSessions";
 import * as gameSessionAPI from "../API/gameSessions";
@@ -6,12 +7,11 @@ import * as gameSessionAPI from "../API/gameSessions";
 import FormPopup from "../Components/FormPopup";
 import Field from "../FormComponents/Field";
 
-const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001";
-
 export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void, onCreated: () => void}) {
+    const { user } = useAuth()
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [session, setSession] = useState<CreateSessionRequest> ({
-        hostID: TEMP_MEMBER_ID,
+        hostID: "",
         title: "",
         startTime: "",
         place: "",
@@ -30,11 +30,19 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
         return null
     }
 
-    const postSession = (session: CreateSessionRequest) => gameSessionAPI.create(session)
+    const postSession = (session: CreateSessionRequest) => gameSessionAPI.create({
+        ...session,
+        hostID: user!.id,
+    })
     .then(() => onCreated())
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to create session"));
 
     function handleSubmit() {
+        if (!user) {
+            setRuntimeError("You need to be logged in to create a session")
+            return
+        }
+
         const runtimeError = getRuntimeError(session)
         if (runtimeError) {
             setRuntimeError(runtimeError)

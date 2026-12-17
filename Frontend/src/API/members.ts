@@ -2,7 +2,6 @@ import { fetchAPI } from "./fetchAPI";
 import { baseUrl } from "./http";
 
 export type RegisterRequest = {
-    id: string,
     name: string,
     email: string,
     password: string
@@ -18,6 +17,7 @@ type RoleResponse = {
 }
 
 export type MemberResponse = {
+    id: string;
     name: string;
     email: string;
     role: RoleResponse

@@ -16,7 +16,6 @@ public static class MemberConverter
 
     public static Member FromRequest(MemberRequest req) => new Member
     {
-        ID = req.ID,
         Name = req.Name,
         Password = req.Password,
         Email = req.Email,
