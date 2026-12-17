@@ -30,6 +30,13 @@ export type CreateSessionRequest = {
     seatCapacity: number,
 }
 
+export type UpdateSessionRequest = {
+    title: string,
+    startTime: string,
+    place: string,
+    seatCapacity: number,
+}
+
 type SignupStatus = "Confirmed" | "WaitingList"
 
 function toGameSession(response: GameSessionResponse): GameSession
