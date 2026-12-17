@@ -13,7 +13,7 @@ export function SessionFormPopup({ onClose, onSaved, existingSession }: { onClos
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [session, setSession] = useState<UpdateSessionRequest> ({
         title: existingSession?.title ?? "",
-        startTime: existingSession?.startTime ?? "",
+        startTime: existingSession?.startTime.slice(0, 16) ?? "",
         place: existingSession?.place ?? "",
         seatCapacity: existingSession?.seatCapacity ?? 2,
     })
