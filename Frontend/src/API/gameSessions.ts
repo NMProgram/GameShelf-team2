@@ -70,6 +70,21 @@ export async function deleteSession(sessionId: string): Promise<void> {
     }
 }
 
+export async function updateSession(session: CreateSessionRequest): Promise<GameSession>
+{
+    const response = await fetch(`${baseUrl}/api/gameSessions`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json" },
+        body: JSON.stringify(session)
+    });
+    if (!response.ok)
+    {
+        throw await toError(response);
+    }
+    const result: GameSessionResponse = await response.json();
+    return toGameSession(result);
+}
+
 export async function getAll(): Promise<GameSession[]>
 {
     const response = await fetch(`${baseUrl}/api/gameSessions`);

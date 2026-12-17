@@ -129,8 +129,8 @@ public class GameSessionService : IGameSessionService
         return true;
     }
 
-    public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request) 
-    {   
+    public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
+    {
         GameSession? foundSession = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
         if (foundSession is null) return null;
 
