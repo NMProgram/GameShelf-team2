@@ -59,7 +59,6 @@ public class GameSessionService : IGameSessionService
     {
         GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups, s => s.Host);
         if (foundSession is null) return null;
-
         foundSession.Title = request.Title;
         foundSession.Place = request.Place;
         foundSession.StartTime = request.StartTime;

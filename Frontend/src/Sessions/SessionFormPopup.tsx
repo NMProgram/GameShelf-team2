@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../Hooks/useAuth";
 
-import type { CreateSessionRequest, UpdateSessionRequest } from "../API/gameSessions";
+import type { UpdateSessionRequest } from "../API/gameSessions";
 import type { GameSession } from "../Types/GameSession";
 import * as gameSessionAPI from "../API/gameSessions";
 
