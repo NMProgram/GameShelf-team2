@@ -36,7 +36,7 @@ export default function Sessions() {
     const [reloadCount, setReloadCount] = useState(0) 
 
     const { 
-        value: gameSession, 
+        value: gameSessions, 
         error, 
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
@@ -44,7 +44,7 @@ export default function Sessions() {
     if (error) {
         return <p>{error}</p>
     }
-    if (loading && !gameSession)
+    if (loading && !gameSessions)
     {
         return <p>{"Loading Sessions.."}</p>
     }
@@ -77,8 +77,8 @@ export default function Sessions() {
 
             <div className={styles.cardsContainer}>
                 <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)}></CreateCard>
-                {gameSession?.length === 0 && <p>No sessions yet</p>}
-                {gameSession?.map(gameSession => (
+                {gameSessions?.length === 0 && <p>No sessions yet</p>}
+                {gameSessions?.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
                         session={gameSession}

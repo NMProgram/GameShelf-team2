@@ -11,6 +11,7 @@ public class GameSessionService : IGameSessionService
 {
     private readonly IRepository<GameSession> _sessions;
     private readonly IRepository<Member> _members;
+
     public GameSessionService(IRepository<GameSession> sessions, IRepository<Member> members)
     {
         _sessions = sessions;
