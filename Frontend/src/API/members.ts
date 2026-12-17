@@ -2,6 +2,7 @@ import { fetchAPI } from "./fetchAPI";
 import { baseUrl } from "./http";
 
 export type RegisterRequest = {
+    id: string,
     name: string,
     email: string,
     password: string
