@@ -4,6 +4,7 @@ import type { MemberResponse } from "./members";
 
 import { baseUrl, toError } from "./http";
 import { fetchAPI } from "./fetchAPI";
+import type { Update } from "vite/types/hmrPayload.js";
 
 type GameSessionResponse = {
     id: string,
@@ -67,29 +68,26 @@ export async function create(session: CreateSessionRequest): Promise<GameSession
     )
 }
 
-export async function deleteSession(sessionId: string): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}`, {
-        method: "DELETE"
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
+export async function deleteSession(sessionId: string): Promise<void> 
+{
+    return await fetchAPI(
+        `${baseUrl}/api/gameSessions/${sessionId}`, 
+        async () => {},
+        { method: "DELETE" }  
+    )
 }
 
-export async function updateSession(session: CreateSessionRequest): Promise<GameSession>
+export async function updateSession(sessionId: string, session: UpdateSessionRequest): Promise<GameSession>
 {
-    const response = await fetch(`${baseUrl}/api/gameSessions`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json" },
-        body: JSON.stringify(session)
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
-    const result: GameSessionResponse = await response.json();
-    return toGameSession(result);
+    return await fetchAPI(
+        `${baseUrl}/api/gameSessions/${sessionId}`, 
+        async response => toGameSession(await response.json()),
+        {
+            method: "PUT",
+            headers: { " Content-Type": "application/json" },
+            body: JSON.stringify(session)
+        }
+    )
 }
 
 export async function getAll(): Promise<GameSession[]>
@@ -122,11 +120,9 @@ export async function signUp(sessionId: string, signup: SignupRequest): Promise<
 }
 
 export async function removeSignup(sessionId: string, memberId: string): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/gameSessions/${sessionId}/signups/${memberId}`, {
-        method: "DELETE"
-    });
-    if (!response.ok)
-    {
-        throw await toError(response);
-    }
+    return await fetchAPI(
+        `${baseUrl}/api/gameSessions/${sessionId}/signups/${memberId}`, 
+        async () => {},
+        { method: "DELETE" }  
+    )
 }
