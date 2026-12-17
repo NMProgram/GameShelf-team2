@@ -57,7 +57,7 @@ public class GameSessionService : IGameSessionService
 
     public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
-        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups);
+        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups, s => s.Host);
         if (foundSession is null) return null;
 
         foundSession.Title = request.Title;

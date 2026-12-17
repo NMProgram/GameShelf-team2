@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useAuth } from "../Hooks/useAuth";
 
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
 import Popup from "../Components/Popup"
@@ -36,10 +37,11 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void }) {
+export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
     const { user } = useAuth()
     const [reloadCount, setReloadCount] = useState(0)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
+    const [editing, setEditing] = useState(false)
 
     const {
         value: session,
@@ -82,6 +84,20 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
 
     const isSignedUp = session.confirmed.some(signup => signup.member.id === user?.id)|| session.waitingList.some(signup => signup.member.id === user?.id)
 
+    if (editing) {
+        return (
+            <SessionFormPopup
+                existingSession={session}
+                onClose={() => setEditing(false)}
+                onSaved={() => {
+                    setEditing(false)
+                    setReloadCount(count => count + 1)
+                    onUpdate()
+                }}
+            />
+        )
+    }
+
     return (
         <CardPopup
             title={session.title}
@@ -95,7 +111,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             }
             actionButtons={ IS_ADMIN && (
                 <>
-                    <button className={styles.actionButton}>✏️</button>
+                    <button className={styles.actionButton} onClick={() => setEditing(true)}>✏️</button>
                     <button className={styles.close} onClick={handleDelete}>🗑️</button>
                 </>
             )}

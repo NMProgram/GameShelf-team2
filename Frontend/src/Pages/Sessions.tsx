@@ -6,7 +6,7 @@ import Card from "../Components/Card"
 import CreateCard from "../Components/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
-import { SessionCreatePopup } from "../Sessions/SessionCreatePopup"
+import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import styles from "../CSS/Cards.module.css"
 
 function formatDate(iso: string) {
@@ -89,7 +89,7 @@ export default function Sessions() {
             </div>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} />
+                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} onUpdate={refreshPage} />
             )}
 
             {selectedSignupId && (
@@ -97,7 +97,7 @@ export default function Sessions() {
             )}
 
             {showCreate && (
-                <SessionCreatePopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
+                <SessionFormPopup onClose={() => setShowCreate(false)} onSaved={handleCreated} />
             )}
         </div>
     )

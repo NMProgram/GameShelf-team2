@@ -83,7 +83,7 @@ export async function updateSession(sessionId: string, session: UpdateSessionReq
         async response => toGameSession(await response.json()),
         {
             method: "PUT",
-            headers: { " Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(session)
         }
     )

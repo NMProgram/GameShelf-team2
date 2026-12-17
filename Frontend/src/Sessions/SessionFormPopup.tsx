@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { useAuth } from "../Hooks/useAuth";
 
-import type { CreateSessionRequest } from "../API/gameSessions";
+import type { CreateSessionRequest, UpdateSessionRequest } from "../API/gameSessions";
+import type { GameSession } from "../Types/GameSession";
 import * as gameSessionAPI from "../API/gameSessions";
 
 import FormPopup from "../Components/FormPopup";
 import Field from "../FormComponents/Field";
 
-export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void, onCreated: () => void}) {
+export function SessionFormPopup({ onClose, onSaved, existingSession }: { onClose: () => void, onSaved: () => void, existingSession?: GameSession }) {
     const { user } = useAuth()
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
-    const [session, setSession] = useState<CreateSessionRequest> ({
-        hostID: "",
-        title: "",
-        startTime: "",
-        place: "",
-        seatCapacity: 2,
+    const [session, setSession] = useState<UpdateSessionRequest> ({
+        title: existingSession?.title ?? "",
+        startTime: existingSession?.startTime ?? "",
+        place: existingSession?.place ?? "",
+        seatCapacity: existingSession?.seatCapacity ?? 2,
     })
 
-    function getRuntimeError(session: CreateSessionRequest) {
+    function getRuntimeError(session: UpdateSessionRequest) {
         if (new Date(session.startTime) <= new Date()) {
             return "Sessions must start in the future";
         }
@@ -30,12 +30,13 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
         return null
     }
 
-    const postSession = (session: CreateSessionRequest) => gameSessionAPI.create({
-        ...session,
-        hostID: user!.id,
-    })
-    .then(() => onCreated())
-    .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to create session"));
+    const postSession = (session: UpdateSessionRequest) => gameSessionAPI.create({...session, hostID: user!.id, })
+        .then(() => onSaved())
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to create session"));
+
+    const putSession = (sessionId: string, session: UpdateSessionRequest) => gameSessionAPI.updateSession(sessionId, session)
+        .then(() => onSaved())
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to update session"));
 
     function handleSubmit() {
         if (!user) {
@@ -48,7 +49,14 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
             setRuntimeError(runtimeError)
             return
         }
-        postSession(session)
+
+        if (existingSession) {
+            putSession(existingSession.id, session)
+        }
+        else {
+            postSession(session)
+        }
+        
     }
 
     const titleInput = (id: string) =>
@@ -92,8 +100,8 @@ export function SessionCreatePopup({ onClose, onCreated }: { onClose: () => void
 
     return (
         <FormPopup
-            title="Create Session"
-            buttonText="Create"
+            title={existingSession ? "Edit Session" : "Create Session"}
+            buttonText={existingSession ? "Update" : "Create"}
             error={runtimeError}
             onSubmit={handleSubmit}
             onClose={onClose}
