@@ -57,7 +57,7 @@ public class GameSessionService : IGameSessionService
 
     public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
-        GameSession? foundSession = await _repo.FirstAsync(s => s.ID == sessionID, s => s.Signups);
+        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups);
         if (foundSession is null) return null;
 
         foundSession.Title = request.Title;
@@ -65,19 +65,18 @@ public class GameSessionService : IGameSessionService
         foundSession.StartTime = request.StartTime;
         foundSession.SeatCapacity = request.SeatCapacity;
 
-        _repo.Update(foundSession);
-        await _repo.SaveAsync();
-        return ToResponse(foundSession, foundSession.Signups.Count);
+        _sessions.Update(foundSession);
+        await _sessions.SaveAsync();
+        return GameSessionsConverter.ToResponse(foundSession, foundSession.Signups.Count);
     }
 
     public async Task<bool> Delete(Guid sessionID)
     {
-        GameSession? foundSession = await _repo.FirstAsync(s => s.ID == sessionID);
+        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID);
         if (foundSession is null) return false;
 
-        _repo.Delete(foundSession);
-        await _repo.SaveAsync();
+        _sessions.Delete(foundSession);
+        await _sessions.SaveAsync();
         return true;
     }
-
 }
