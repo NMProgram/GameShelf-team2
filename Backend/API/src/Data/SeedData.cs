@@ -40,10 +40,10 @@ public static class SeedData
         Role admin = new Role { Name = "Admin" };
         Member qiqi = new Member { Name = "qiqi", Password = "JSKDDJKJIOJIOJIO", Email = "some@email.com", Role = member };
         Member john = new Member { ID = Guid.Parse("c0000000-0000-0000-0000-000000000001"), Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
-        Member anna = new Member { ID = Guid.Parse("c0000000-0000-0000-0000-000000000001"), Name = "Anna", Password = "Admin123", Email = "admin@gmail.com", Role = admin };
+        Member anna = new Member { Name = "Anna", Password = "Admin123", Email = "admin@gmail.com", Role = admin };
         qiqi.Password = new PasswordHasher<Member>().HashPassword(qiqi, qiqi.Password);
         john.Password = new PasswordHasher<Member>().HashPassword(john, john.Password);
-        johannan.Password = new PasswordHasher<Member>().HashPassword(anna, anna.Password);
+        anna.Password = new PasswordHasher<Member>().HashPassword(anna, anna.Password);
 
         // Game Sessions
         Guid monopoly_id = Guid.NewGuid();
@@ -88,7 +88,7 @@ public static class SeedData
         ];
 
         await db.Set<Role>().AddRangeAsync(member, admin);
-        await db.Set<Member>().AddRangeAsync(qiqi, join, anna);
+        await db.Set<Member>().AddRangeAsync(qiqi, john, anna);
         await db.Set<Game>().AddRangeAsync(cardguard, viva, tresZap);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(gameGenres);
