@@ -20,14 +20,12 @@ public class GameSessionsController : ControllerBase
         _signups = signups;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> GetUpComing()
     {
         ICollection<GameSessionResponse> sessions = await _sessions.GetUpcoming();
         return Ok(sessions);
     }
-
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetByID(Guid id)
@@ -59,15 +57,21 @@ public class GameSessionsController : ControllerBase
     [HttpDelete("{sessionID:guid}/signups/{memberID:guid}")]
     public async Task<IActionResult> RemoveSignup(Guid sessionID, Guid memberID)
     {
-        bool result = await _signups.RemoveSignup(sessionID, memberID);
-        return result ? NoContent() : NotFound(new { message = "You're not signed up for this session." });
+        Result<bool> result = await _signups.RemoveSignup(sessionID, memberID);
+        return result.Match<IActionResult>(
+            succ => NoContent(),
+            error => NotFound(error)
+        );
     }
 
     [HttpPut("{sessionID:guid}")]
     public async Task<IActionResult> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
         Maybe<GameSessionResponse> updatedSession = await _sessions.Update(sessionID, request);
-        return updatedSession.Match<IActionResult>(Ok, NotFound);
+        return updatedSession.Match<IActionResult>(
+            Ok,
+            error => NotFound(error)
+        );
     }
 
     [HttpDelete("{sessionID:guid}")]

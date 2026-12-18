@@ -56,10 +56,11 @@ public class GameSessionService : IGameSessionService
         return await session.Bind(HandleFound);
     }
 
-    public async Task<Maybe<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
+    public async Task<Result<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
         GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups, s => s.Host);
-        if (foundSession is null) return null;
+        if (foundSession is null) return Result.Failure<GameSessionResponse>("Session not found.");
+
         foundSession.Title = request.Title;
         foundSession.Place = request.Place;
         foundSession.StartTime = request.StartTime;

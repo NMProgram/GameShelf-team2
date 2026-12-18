@@ -56,10 +56,10 @@ public class SessionSignupService : ISessionSignupService
         return signupCount < session.SeatCapacity ? SignupResult.Confirmed : SignupResult.WaitingList;
     };
 
-    public async Task<bool> RemoveSignup(Guid sessionID, Guid memberID)
+    public async Task<Result<bool>> RemoveSignup(Guid sessionID, Guid memberID)
     {
         SessionSignup? foundSignup = await _signups.FirstAsync(s => s.SessionID == sessionID && s.MemberID == memberID);
-        if (foundSignup is null) return false;
+        if (foundSignup is null) return Result.Failure<bool>("You're not signed up for this session.");
 
         _signups.Delete(foundSignup);
         await _signups.SaveAsync();
