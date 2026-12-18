@@ -31,7 +31,7 @@ export default function TradesPage() {
         return <ErrorMessage value={error} />
     }
 
-    const handleRefresh = () => setRefresh(c => ++c);
+    const handleRefresh = () => setRefresh(c => c + 1);
 
     return (
         <div className={styles.cardsMain}>
