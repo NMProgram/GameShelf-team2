@@ -67,7 +67,7 @@ public class GameSessionsController : ControllerBase
     [HttpPut("{sessionID:guid}")]
     public async Task<IActionResult> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
-        Maybe<GameSessionResponse> updatedSession = await _sessions.Update(sessionID, request);
+        Result<GameSessionResponse> updatedSession = await _sessions.Update(sessionID, request);
         return updatedSession.Match<IActionResult>(
             Ok,
             error => NotFound(error)
