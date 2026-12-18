@@ -4,19 +4,19 @@ using Models;
 
 public static class TradeOfferFactory
 {
-    public static TradeOffer VivaToCardguard => new TradeOffer
+    public static readonly TradeOffer VivaToCardguard = new TradeOffer
     {
-        Sender = MemberFactory.John,
-        OfferGame = GameFactory.Viva,
-        ReceiveGame = GameFactory.Cardguard,
+        SenderID = MemberFactory.John.ID,
+        OfferGameID = GameFactory.Viva.ID,
+        ReceiveGameID = GameFactory.Cardguard.ID,
         TimeOffered = new DateTime(2025, 01, 01, 0, 0, 0, DateTimeKind.Utc)
     };
 
-    public static TradeOffer TresZapToViva => new TradeOffer
+    public static readonly TradeOffer TresZapToViva = new TradeOffer
     {
-        Sender = MemberFactory.Anna,
-        OfferGame = GameFactory.TresZap,
-        ReceiveGame = GameFactory.Viva,
+        SenderID = MemberFactory.Anna.ID,
+        OfferGameID = GameFactory.TresZap.ID,
+        ReceiveGameID = GameFactory.Viva.ID,
         TimeOffered = new DateTime(2025, 07, 15, 0, 30, 0, DateTimeKind.Utc)
     };
 }
