@@ -10,8 +10,6 @@ import Popup from "../Components/Popup"
 import CardPopup from "../Components/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
-const IS_ADMIN = true;
-
 function formatDateTime(iso: string) {
     return new Date(iso).toLocaleString('en-GB', {
         weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
@@ -42,6 +40,8 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
     const [reloadCount, setReloadCount] = useState(0)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [editing, setEditing] = useState(false)
+
+    const isAdmin = user?.role.name === "Admin"
 
     const {
         value: session,
@@ -109,7 +109,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
                     <button className={styles.popupButton} onClick={onSignup}>Sign up</button>
                 </>
             }
-            actionButtons={ IS_ADMIN && (
+            actionButtons={ isAdmin && (
                 <>
                     <button className={styles.actionButton} onClick={() => setEditing(true)}>✏️</button>
                     <button className={styles.close} onClick={handleDelete}>🗑️</button>

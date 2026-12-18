@@ -6,6 +6,7 @@ using Backend.Services;
 using Bogoware.Monads;
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -64,6 +65,7 @@ public class GameSessionsController : ControllerBase
         );
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{sessionID:guid}")]
     public async Task<IActionResult> Update(Guid sessionID, UpdateGameSessionRequest request)
     {
@@ -74,6 +76,7 @@ public class GameSessionsController : ControllerBase
         );
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{sessionID:guid}")]
     public async Task<IActionResult> Delete(Guid sessionID)
     {
