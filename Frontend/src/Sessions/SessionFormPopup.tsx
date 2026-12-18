@@ -50,11 +50,12 @@ export function SessionFormPopup({ onClose, onSaved, existingSession }: { onClos
             return
         }
 
+        const request = { ...session, startTime: new Date(session.startTime).toISOString() }
         if (existingSession) {
-            putSession(existingSession.id, session)
+            putSession(existingSession.id, request)
         }
         else {
-            postSession(session)
+            postSession(request)
         }
         
     }
