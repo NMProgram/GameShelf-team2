@@ -5,5 +5,6 @@ export type TradeOffer = {
     sender: MemberResponse,
     offerGame: Game,
     receiveGame: Game,
-    timeOffered: string
+    timeOffered: string,
+    isClosed: boolean
 }
