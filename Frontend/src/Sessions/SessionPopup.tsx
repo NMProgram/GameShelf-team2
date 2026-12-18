@@ -1,6 +1,9 @@
 import useLoad from "../Hooks/useLoad";
+import { useState } from "react";
+import { useAuth } from "../Hooks/useAuth";
 
 import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
 import Popup from "../Components/Popup"
@@ -21,9 +24,8 @@ function SignupList({ signups }: { signups: Signup[] }) {
     return (
         <ol className={styles.signupList}>
             {signups.map(signup => (
-                // memberID needs to change to MemberName later
-                <li key={signup.memberID}>
-                    <span>{signup.memberID}</span>
+                <li key={signup.member.id}>
+                    <span>{signup.member.name}</span>
                     {signup.broughtGame && (
                         <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
                     )}
@@ -33,25 +35,87 @@ function SignupList({ signups }: { signups: Signup[] }) {
     )
 }
 
-export function SessionPopup({ sessionId, onClose, onSignup}: { sessionId: string, onClose: () => void, onSignup: () => void }) {
+export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
+    const { user } = useAuth()
+    const [reloadCount, setReloadCount] = useState(0)
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
+    const [editing, setEditing] = useState(false)
+
+    const isAdmin = user?.role.name === "Admin"
+
     const {
         value: session,
         error,
-    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId])
+    } = useLoad<GameSessionDetail>(() => gameSessionsAPI.getById(sessionId), [sessionId, reloadCount])
+
+    if (error) {
+        return (
+            <Popup onClose={onClose}>
+                <p>{error}</p>
+            </Popup>
+        )
+    }
 
     if (!session) {
         return (
             <Popup onClose={onClose}>
-                <p>{error ?? "Loading session..."}</p>
+                <p>{"Loading session..."}</p>
             </Popup>
+        )
+    }
+
+    function handleRemoveSignup() {
+        gameSessionsAPI.removeSignup(sessionId, user!.id)
+            .then(() => {
+                setReloadCount(count => count + 1);
+                onRemoveSignup();
+            })
+            .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
+    }
+
+    function handleDelete() {
+        gameSessionsAPI.deleteSession(sessionId)
+            .then(() => {
+                setReloadCount(count => count + 1);
+                onDelete();
+            })
+            .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to delete session"))
+    }
+
+    const isSignedUp = session.confirmed.some(signup => signup.member.id === user?.id)|| session.waitingList.some(signup => signup.member.id === user?.id)
+
+    if (editing) {
+        return (
+            <SessionFormPopup
+                existingSession={session}
+                onClose={() => setEditing(false)}
+                onSaved={() => {
+                    setEditing(false)
+                    setReloadCount(count => count + 1)
+                    onUpdate()
+                }}
+            />
         )
     }
 
     return (
         <CardPopup
             title={session.title}
-            buttonText="Sign up"
-            onButtonClick={onSignup}
+            buttons={
+                <>
+                    {isSignedUp && (
+                        <button className={styles.popupButton} onClick={handleRemoveSignup}>Remove Signup</button>
+                    )}
+                    <button className={styles.popupButton} onClick={onSignup}>Sign up</button>
+                </>
+            }
+            actionButtons={ isAdmin && (
+                <>
+                    <button className={styles.actionButton} onClick={() => setEditing(true)}>✏️</button>
+                    <button className={styles.close} onClick={handleDelete}>🗑️</button>
+                </>
+            )}
+            error={runtimeError}
             onClose={onClose}
         >
 

@@ -5,6 +5,7 @@ using Backend.Services;
 
 using Bogoware.Monads;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -20,14 +21,12 @@ public class GameSessionsController : ControllerBase
         _signups = signups;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> GetUpComing()
     {
         ICollection<GameSessionResponse> sessions = await _sessions.GetUpcoming();
         return Ok(sessions);
     }
-
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetByID(Guid id)
@@ -54,6 +53,35 @@ public class GameSessionsController : ControllerBase
             succ => Ok(new { status = succ.ToString() }),
             BadRequest
         );
+    }
+
+    [HttpDelete("{sessionID:guid}/signups/{memberID:guid}")]
+    public async Task<IActionResult> RemoveSignup(Guid sessionID, Guid memberID)
+    {
+        Result<bool> result = await _signups.RemoveSignup(sessionID, memberID);
+        return result.Match<IActionResult>(
+            succ => NoContent(),
+            error => NotFound(error)
+        );
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPut("{sessionID:guid}")]
+    public async Task<IActionResult> Update(Guid sessionID, UpdateGameSessionRequest request)
+    {
+        Result<GameSessionResponse> updatedSession = await _sessions.Update(sessionID, request);
+        return updatedSession.Match<IActionResult>(
+            Ok,
+            error => NotFound(error)
+        );
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpDelete("{sessionID:guid}")]
+    public async Task<IActionResult> Delete(Guid sessionID)
+    {
+        bool result = await _sessions.Delete(sessionID);
+        return result ? NoContent() : NotFound(new { message = "Something went wrong with deleting this session" });
     }
 
 }

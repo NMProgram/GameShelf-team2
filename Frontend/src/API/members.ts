@@ -17,6 +17,7 @@ type RoleResponse = {
 }
 
 export type MemberResponse = {
+    id: string;
     name: string;
     email: string;
     role: RoleResponse

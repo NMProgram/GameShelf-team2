@@ -8,6 +8,7 @@ public static class MemberConverter
 {
     public static MemberResponse ToResponse(Member member) => new MemberResponse
     {
+        ID = member.ID,
         Name = member.Name,
         Email = member.Email,
         Role = RoleConverter.ToResponse(member.Role)

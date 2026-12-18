@@ -56,31 +56,45 @@
 .signupList li {
     margin-bottom: 6px;
     color: var(--popup-text-light);
-    font-weight: 500;
 }
 
 .broughtGame {
-    color: white;
+    font-weight: 400;
 }
 
 .cancelled {
     color: red;
 }
 
-.close {
+.popupActionButtons {
     position: absolute;
+    top: var(--card-spacing);
     right: var(--card-spacing);
+    display: flex;
+    gap: 8px;
+}
+
+.actionButton, .close {
     width: 28px;
     height: 28px;
     border-radius: 20%;
-    border: none;  
-    background-color: #dc1414;
-    color: white;
-    font-weight: 900;
-    font-size: 20px;
+    border: none;
+    background-color: var(--popup-text-light);
+    font-size: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
+    cursor: pointer;
+}
+
+.actionButton:hover {
+    background-color: #FFFFFF;
+}
+
+.close {
+    background-color: #dc1414;
+    font-weight: 900;
+    font-size: 20px;
 }
 
 .close:hover {
@@ -89,16 +103,21 @@
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.popupButton {
+.popupButtons {
     position: absolute;
     right: 16px;
     bottom: 16px;
-	padding: 8px 24px;
-	border: none;
-	border-radius: 24px;
-	background: var(--popup-text-light);
+    display: flex;
+    gap: 8px;
+}
+
+.popupButton {
+    border: none;
+    padding: 8px 24px;
+    border-radius: var(--card-border-radius);
+    background: var(--popup-text-light);
     color: black;
-	cursor: pointer;
+    cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 

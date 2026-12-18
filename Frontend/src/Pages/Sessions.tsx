@@ -6,7 +6,7 @@ import Card from "../Components/Card"
 import CreateCard from "../Components/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
-import { SessionCreatePopup } from "../Sessions/SessionCreatePopup"
+import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import styles from "../CSS/Cards.module.css"
 
 function formatDate(iso: string) {
@@ -36,7 +36,7 @@ export default function Sessions() {
     const [reloadCount, setReloadCount] = useState(0) 
 
     const { 
-        value: gameSession, 
+        value: gameSessions, 
         error, 
         loading, 
     } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
@@ -44,18 +44,23 @@ export default function Sessions() {
     if (error) {
         return <p>{error}</p>
     }
-    if (loading && !gameSession)
+    if (loading && !gameSessions)
     {
         return <p>{"Loading Sessions.."}</p>
     }
 
-    function handleCreated() {
-        setShowCreate(false)
+    function refreshPage() {
         setReloadCount(count => count + 1)
     }
+    
+    function handleCreated() {
+        setShowCreate(false)
+        refreshPage()
+    }
 
-    function handleSignup() {
-        setReloadCount(count => count + 1)
+    function handleDelete() {
+        setSelectedId(null)
+        refreshPage()
     }
 
     function openSignupPopup(id: string) {
@@ -72,8 +77,8 @@ export default function Sessions() {
 
             <div className={styles.cardsContainer}>
                 <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)}></CreateCard>
-                {gameSession?.length === 0 && <p>No sessions yet</p>}
-                {gameSession?.map(gameSession => (
+                {gameSessions?.length === 0 && <p>No sessions yet</p>}
+                {gameSessions?.map(gameSession => (
                     <SessionCard
                         key={gameSession.id}
                         session={gameSession}
@@ -84,15 +89,15 @@ export default function Sessions() {
             </div>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} />
+                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} onUpdate={refreshPage} />
             )}
 
             {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} onSignup={handleSignup}/>
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} onSignup={refreshPage}/>
             )}
 
             {showCreate && (
-                <SessionCreatePopup onClose={() => setShowCreate(false)} onCreated={handleCreated} />
+                <SessionFormPopup onClose={() => setShowCreate(false)} onSaved={handleCreated} />
             )}
         </div>
     )

@@ -1,5 +1,6 @@
 import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
+import { useAuth } from "../Hooks/useAuth";
 
 import type { GameSessionDetail } from "../Types/GameSession"
 import type { Game } from "../Types/Game"
@@ -10,9 +11,9 @@ import Popup from "../Components/Popup"
 import FormPopup from "../Components/FormPopup"
 import Field from "../FormComponents/Field"
 
-const TEMP_MEMBER_ID = "c0000000-0000-0000-0000-000000000001"
 
 export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId: string, onClose: () => void, onSignup: () => void }) {
+    const { user } = useAuth()
     const [broughtGame, setBroughtGame] = useState<Game | null>(null)
     const [signedUp, setSignedUp] = useState(false)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
@@ -25,7 +26,7 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     // This should be changed later to only Get games that the member owns.
     const { value: memberGames } = useLoad<Game[]>(gameAPI.getAll)
 
-    const postSignup = (game: Game | null) => gameSessionsAPI.signUp(sessionId, {memberID: TEMP_MEMBER_ID, broughtGame: game})
+    const postSignup = (game: Game | null) => gameSessionsAPI.signUp(sessionId, {memberID: user!.id, broughtGame: game})
     .then(() => {
         setSignedUp(true) 
         onSignup()
@@ -33,6 +34,11 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
     function handleSubmit() {
+        if (!user) {
+            setRuntimeError("You need to be logged in to create a session")
+            return
+        }
+
         setRuntimeError(null)
         postSignup(broughtGame)
     }

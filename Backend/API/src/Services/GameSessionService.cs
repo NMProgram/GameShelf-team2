@@ -11,6 +11,7 @@ public class GameSessionService : IGameSessionService
 {
     private readonly IRepository<GameSession> _sessions;
     private readonly IRepository<Member> _members;
+
     public GameSessionService(IRepository<GameSession> sessions, IRepository<Member> members)
     {
         _sessions = sessions;
@@ -53,5 +54,30 @@ public class GameSessionService : IGameSessionService
 
         Maybe<GameSession> session = await _sessions.FirstAsync(s => s.ID == id, s => s.Signups, s => s.Host);
         return await session.Bind(HandleFound);
+    }
+
+    public async Task<Result<GameSessionResponse>> Update(Guid sessionID, UpdateGameSessionRequest request)
+    {
+        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID, s => s.Signups, s => s.Host);
+        if (foundSession is null) return Result.Failure<GameSessionResponse>("Session not found.");
+
+        foundSession.Title = request.Title;
+        foundSession.Place = request.Place;
+        foundSession.StartTime = request.StartTime;
+        foundSession.SeatCapacity = request.SeatCapacity;
+
+        _sessions.Update(foundSession);
+        await _sessions.SaveAsync();
+        return GameSessionsConverter.ToResponse(foundSession, foundSession.Signups.Count);
+    }
+
+    public async Task<bool> Delete(Guid sessionID)
+    {
+        GameSession? foundSession = await _sessions.FirstAsync(s => s.ID == sessionID);
+        if (foundSession is null) return false;
+
+        _sessions.Delete(foundSession);
+        await _sessions.SaveAsync();
+        return true;
     }
 }

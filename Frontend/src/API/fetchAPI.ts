@@ -7,7 +7,7 @@ export async function fetchAPI<T>(url: string, transform: (response: Response) =
         headers.set('Authorization', `Bearer ${token}`);
     }
 
-    const response = await fetch(url, options);
+    const response = await fetch(url, {...options, headers});
     if (!response.ok) {
         throw await toError(response);
     }
