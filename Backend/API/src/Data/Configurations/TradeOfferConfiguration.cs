@@ -15,6 +15,9 @@ internal class TradeOfferConfiguration : IEntityTypeConfiguration<TradeOffer>
         entity.HasOne(t => t.ReceiveGame).WithMany()
         .HasForeignKey(t => t.ReceiveGameID).OnDelete(DeleteBehavior.Cascade);
 
+        entity.HasOne(t => t.Sender).WithMany()
+        .HasForeignKey(t => t.SenderID).OnDelete(DeleteBehavior.Cascade);
+
         entity.Navigation(t => t.OfferGame).AutoInclude();
         entity.Navigation(t => t.ReceiveGame).AutoInclude();
     }
