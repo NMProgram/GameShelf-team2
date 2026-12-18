@@ -9,7 +9,7 @@ import NotFound from "./Pages/NotFound.tsx"
 import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
-import TradesPage from "./Trades/TradeCard.tsx"
+import TradesPage from "./Pages/TradesPage.tsx"
 
 function App() {
 	return (
