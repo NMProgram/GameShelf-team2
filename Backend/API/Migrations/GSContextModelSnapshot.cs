@@ -200,6 +200,9 @@ namespace Backend.Migrations
                     b.Property<Guid>("ReceiveGameID")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("SenderID")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTimeOffset>("TimeOffered")
                         .HasColumnType("timestamp with time zone");
 
@@ -208,6 +211,8 @@ namespace Backend.Migrations
                     b.HasIndex("OfferGameID");
 
                     b.HasIndex("ReceiveGameID");
+
+                    b.HasIndex("SenderID");
 
                     b.ToTable("TradeOffers");
                 });
@@ -291,9 +296,17 @@ namespace Backend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Backend.Models.Member", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("OfferGame");
 
                     b.Navigation("ReceiveGame");
+
+                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>
