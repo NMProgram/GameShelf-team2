@@ -66,7 +66,7 @@ static class Program
         services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy
             .WithOrigins($"http://localhost:{Environment.GetEnvironmentVariable("VITE_PORT")}")
-            .WithHeaders("Content-Type")
+            .WithHeaders("Content-Type", "Authorization")
             .WithMethods("DELETE", "PUT")));
     }
 
@@ -81,6 +81,8 @@ static class Program
                 {
                     ValidateIssuerSigningKey = true,
                     ValidateLifetime = true,
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
                 });
 
