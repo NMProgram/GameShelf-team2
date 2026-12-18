@@ -14,6 +14,8 @@ public class GSContext(DbContextOptions options) : DbContext(options)
 
     public DbSet<Member> Members { get; init; }
 
+    public DbSet<TradeOffer> TradeOffers { get; init; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GSContext).Assembly);
