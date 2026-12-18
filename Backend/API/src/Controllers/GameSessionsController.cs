@@ -5,8 +5,8 @@ using Backend.Services;
 
 using Bogoware.Monads;
 
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
