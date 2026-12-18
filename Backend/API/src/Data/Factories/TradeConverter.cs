@@ -11,6 +11,7 @@ public static class TradeConverter
         Sender = MemberConverter.ToResponse(offer.Sender),
         OfferGame = GameConverter.ToResponse(offer.OfferGame),
         ReceiveGame = GameConverter.ToResponse(offer.ReceiveGame),
-        TimeOffered = offer.TimeOffered
+        TimeOffered = offer.TimeOffered,
+        IsClosed = offer.IsClosed
     };
 }
