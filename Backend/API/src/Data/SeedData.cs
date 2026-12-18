@@ -34,6 +34,12 @@ public static class SeedData
             new GameGenre { GameID = tresZap.ID, GenreID = strategy.ID }
         ];
 
+        // Trades
+
+        TradeOffer offer1 = new TradeOffer { OfferGame = viva, ReceiveGame = tresZap, TimeOffered = DateTimeOffset.UtcNow };
+        TradeOffer offer2 = new TradeOffer { OfferGame = tresZap, ReceiveGame = viva, TimeOffered = DateTimeOffset.UtcNow };
+        TradeOffer offer3 = new TradeOffer { OfferGame = cardguard, ReceiveGame = tresZap, TimeOffered = DateTimeOffset.UtcNow };
+
         // Members
 
         Role member = new Role { Name = "Member" };
@@ -92,6 +98,7 @@ public static class SeedData
         await db.Set<Game>().AddRangeAsync(cardguard, viva, tresZap);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(gameGenres);
+        await db.Set<TradeOffer>().AddRangeAsync(offer1, offer2, offer3);
         await db.Set<GameSession>().AddRangeAsync(sessions);
         await db.Set<SessionSignup>().AddRangeAsync(signups);
 
