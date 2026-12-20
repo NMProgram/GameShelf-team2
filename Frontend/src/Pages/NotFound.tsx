@@ -1,6 +1,10 @@
+import Page from "./Page"
+
 export default function NotFound()
 {
     return (
-        <h1>404 Not Found</h1>
+        <Page header="Not Found">
+            <p>This page does not exist.</p>
+        </Page>
     )
 }

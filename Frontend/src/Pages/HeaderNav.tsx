@@ -4,7 +4,7 @@ import styles from "../CSS/HeaderNav.module.css"
 
 export default function HeaderNav() {
     return (
-        <div>
+        <>
             <header className={styles.header}>
                 <Link to="/">GameShelf</Link>
                 <nav>
@@ -18,6 +18,6 @@ export default function HeaderNav() {
             <main>
                 <Outlet />
             </main>
-        </div>
+        </>
     )
 }
