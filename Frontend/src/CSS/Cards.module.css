@@ -46,7 +46,7 @@
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-@media (max-width: 600px) {
+@media (max-width: var(--mobile-width)) {
     .cardListing {
         grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
