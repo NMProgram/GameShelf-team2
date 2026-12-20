@@ -56,7 +56,7 @@ a {
     margin-left: 10rem;
 }
 
-@media (max-width: var(--mobile-width)) {
+@media (max-width: 600px) {
     .header nav {
         display: flex;
         flex-wrap: wrap;
