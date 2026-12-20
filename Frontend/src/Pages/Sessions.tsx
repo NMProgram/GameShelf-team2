@@ -7,11 +7,11 @@ import CreateCard from "../Cards/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
-import styles from "../CSS/Cards.module.css"
 import PageHeading from "./PageHeading";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
+import CardButton from "../Cards/CardButton";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -26,14 +26,6 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
             </CardBody>
             <CardFooter text={formatDate(session.startTime)} />
         </Card>
-    )
-}
-
-function CardButton(props: {text: string, onClick: () => void}) {
-    return (
-        <button className={styles.cardButton} onClick={e => { e.stopPropagation(); props.onClick() }}>
-            {props.text}
-        </button>
     )
 }
 
