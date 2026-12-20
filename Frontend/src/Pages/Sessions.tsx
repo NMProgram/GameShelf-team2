@@ -10,6 +10,7 @@ import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import styles from "../CSS/Cards.module.css"
 import PageHeading from "./PageHeading";
 import CardListing from "../Cards/CardListing";
+import CardBody from "../Cards/CardBody";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -24,14 +25,6 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
             </CardBody>
             <CardFooter text={formatDate(session.startTime)} />
         </Card>
-    )
-}
-
-function CardBody(props: { children: React.ReactNode }) {
-    return (
-        <div className={styles.cardBody}>
-            {props.children}
-        </div>
     )
 }
 
