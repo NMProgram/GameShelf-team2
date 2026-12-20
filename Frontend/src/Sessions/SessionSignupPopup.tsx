@@ -7,7 +7,7 @@ import type { Game } from "../Types/Game"
 import * as gameSessionsAPI from "../API/gameSessions"
 import * as gameAPI from "../API/games"
 
-import Popup from "../Components/Popup"
+import PopupOverlay from "../Components/Popup"
 import FormPopup from "../Components/FormPopup"
 import Field from "../FormComponents/Field"
 
@@ -61,9 +61,9 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
 
     if (!session) {
         return (
-            <Popup onClose={onClose}>
+            <PopupOverlay popup={{onClose}}>
                 <p>{error ?? "Loading session..."}</p>
-            </Popup>
+            </PopupOverlay>
         )
     }
 

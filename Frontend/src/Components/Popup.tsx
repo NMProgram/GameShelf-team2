@@ -1,18 +1,52 @@
 import styles from "../CSS/Popup.module.css"
 import ErrorMessage from "../FormComponents/ErrorMessage"
 
-export default function Popup(props: {error?: string | null, actionButtons?: React.ReactNode, onClose: () => void, children: React.ReactNode }) {
+type PopupProps = {
+    error?: string | null,
+    actionButtons?: React.ReactNode,
+    onClose: () => void
+}
+
+export default function PopupOverlay(props: { popup: PopupProps, children: React.ReactNode }) {
+    return (
+        <Overlay onClose={props.popup.onClose}>
+            <Popup popup={props.popup} children={props.children} />
+        </Overlay>
+    )
+}
+
+function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
+    return (
+        <div className={styles.popup} onClick={e => e.stopPropagation()}>
+            <ActionButtons popup={props.popup} />
+            {props.children}
+
+            <ErrorMessage value={props.popup.error ?? null} />
+        </div>
+    )
+}
+
+function ActionButtons(props: {popup: PopupProps}) {
+    return (
+        <div className={styles.popupActionButtons}>
+            {props.popup.actionButtons}
+            <CloseButton onClose={props.popup.onClose} />
+        </div>
+    )
+}
+
+function CloseButton(props: {onClose: () => void}) {
+    return (
+        <button className={styles.close} onClick={props.onClose}>
+            X
+        </button>
+    )
+}
+
+function Overlay(props: { onClose: () => void, children: React.ReactNode }) {
     return (
         <div className={styles.overlay} onClick={props.onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
-                <div className={styles.popupActionButtons}>
-                    {props.actionButtons}
-                    <button className={styles.close} onClick={props.onClose}>X</button>
-                </div>
-                {props.children}
-
-                <ErrorMessage value={props.error ?? null} />
-            </div>
+            {props.children}
         </div>
     )
 }
