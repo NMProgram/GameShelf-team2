@@ -11,6 +11,7 @@ import styles from "../CSS/Cards.module.css"
 import PageHeading from "./PageHeading";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
+import CardFooter from "../Cards/CardFooter";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -33,12 +34,6 @@ function CardButton(props: {text: string, onClick: () => void}) {
         <button className={styles.cardButton} onClick={e => { e.stopPropagation(); props.onClick() }}>
             {props.text}
         </button>
-    )
-}
-
-function CardFooter(props: {text: string}) {
-    return (
-        <p className={styles.cardFooter}>{props.text}</p>
     )
 }
 

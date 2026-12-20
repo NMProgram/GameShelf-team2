@@ -33,11 +33,6 @@
     background: #FFFFFF;
 }
 
-.cardFooter {
-    margin-top: var(--card-spacing);
-    text-align: center;
-}
-
 .createCard {
     grid-column: span 2;
     background: linear-gradient(120deg, #4FA3B0 0%, #3771a1 35%, #4B926B 70%, #8FE36A 100%);

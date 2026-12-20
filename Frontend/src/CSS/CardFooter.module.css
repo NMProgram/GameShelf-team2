@@ -1,0 +1,4 @@
+.cardFooter {
+    margin-top: var(--card-spacing);
+    text-align: center;
+}
