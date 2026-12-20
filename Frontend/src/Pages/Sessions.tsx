@@ -9,6 +9,7 @@ import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import styles from "../CSS/Cards.module.css"
 import PageHeading from "./PageHeading";
+import CardListing from "../Cards/CardListing";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -45,16 +46,6 @@ function CardButton(props: {text: string, onClick: () => void}) {
 function CardFooter(props: {text: string}) {
     return (
         <p className={styles.cardFooter}>{props.text}</p>
-    )
-}
-
-function CardListing<T>(props: { fallback: string, items: T[], toCard: (value: T) => React.ReactNode, children?: React.ReactNode }) {
-    return (
-        <article className={styles.cardListing}>
-            {props.children}
-            {props.items.length === 0 && <p>{props.fallback}</p>}
-            {props.items.map(props.toCard)}
-        </article>
     )
 }
 

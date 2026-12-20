@@ -2,13 +2,6 @@
     color: var(--card-light);
 }
 
-.cardListing {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    flex-direction: row;
-    gap: var(--card-spacing);
-}
-
 .card {
     box-sizing: border-box;
     background-color: var(--card-green);
