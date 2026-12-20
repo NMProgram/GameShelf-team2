@@ -1,5 +1,6 @@
 import styles from "../CSS/Popup.module.css"
 import ErrorMessage from "../FormComponents/ErrorMessage"
+import Overlay from "./Overlay"
 
 type PopupProps = {
     error?: string | null,
@@ -40,13 +41,5 @@ function CloseButton(props: {onClose: () => void}) {
         <button className={styles.close} onClick={props.onClose}>
             X
         </button>
-    )
-}
-
-function Overlay(props: { onClose: () => void, children: React.ReactNode }) {
-    return (
-        <dialog className={styles.overlay} onClick={props.onClose}>
-            {props.children}
-        </dialog>
     )
 }
