@@ -1,4 +1,4 @@
-.cardButton {
+.cardButton, .createCardButton {
     padding: 8px var(--card-spacing);
     border: none;
     border-radius: var(--card-border-radius);
@@ -8,7 +8,17 @@
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.createCardButton {
+    width: 50%
+}
+
 .cardButton:hover {
     transform: scale(1.15);
     background: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .createCardButton {
+        width: 100%
+    }
 }
