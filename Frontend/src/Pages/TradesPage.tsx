@@ -1,5 +1,5 @@
 import type { TradeOffer } from "../Types/TradeOffer";
-import Card from "../Components/Card";
+import Card from "../Cards/Card";
 import useLoad from "../Hooks/useLoad";
 import * as offerAPI from "../API/trades"
 import { useState } from "react";

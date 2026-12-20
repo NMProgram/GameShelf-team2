@@ -1,4 +1,4 @@
-import Popup from "./Popup"
+import Popup from "../Components/Popup"
 import styles from "../CSS/Popup.module.css"
 
 export default function CardPopup(props: {

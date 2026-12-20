@@ -7,7 +7,7 @@ import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
 import Popup from "../Components/Popup"
-import CardPopup from "../Components/CardPopup"
+import CardPopup from "../Cards/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
 function formatDateTime(iso: string) {

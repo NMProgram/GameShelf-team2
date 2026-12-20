@@ -2,8 +2,8 @@ import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import * as gameSessionsAPI from "../API/gameSessions"
 import type { GameSession } from "../Types/GameSession"
-import Card from "../Components/Card"
-import CreateCard from "../Components/CreateCard"
+import Card from "../Cards/Card"
+import CreateCard from "../Cards/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
