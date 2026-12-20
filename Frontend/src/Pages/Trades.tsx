@@ -2,7 +2,7 @@ import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import * as offerAPI from "../API/trades"
 
-import PageHeading from "./PageHeading";
+import Page from "./Page";
 import CardListing from "../Cards/CardListing";
 
 import type { TradeOffer } from "../Types/TradeOffer";
@@ -29,9 +29,8 @@ export default function Trades() {
     )
 
     return (
-        <>
-            <PageHeading header="Trades" sidebar="" />
+        <Page header="Trades">
             <CardListing fallback="No Trades Found" items={offers ?? []} toCard={toCard} />
-        </>
+        </Page>
     )
 }

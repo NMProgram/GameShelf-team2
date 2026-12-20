@@ -7,7 +7,7 @@ import CreateCard from "../Cards/CreateCard"
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
-import PageHeading from "./PageHeading";
+import Page from "./Page";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
@@ -77,9 +77,7 @@ export default function Sessions() {
     )
 
     return (
-        <>
-            <PageHeading header="Sessions" sidebar="Date" />
-
+        <Page header="Sessions" sidebar="Date">
             <CardListing fallback="No sessions yet" items={gameSessions ?? []} toCard={toCard}>
                 <CreateCard text="New Session" buttonText="Create" onClick={() => setShowCreate(true)} />
             </CardListing>
@@ -95,6 +93,6 @@ export default function Sessions() {
             {showCreate && (
                 <SessionFormPopup onClose={() => setShowCreate(false)} onSaved={handleCreated} />
             )}
-        </>
+        </Page>
     )
 }
