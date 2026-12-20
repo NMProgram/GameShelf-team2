@@ -12,7 +12,7 @@ export default function HeaderNav() {
                     <Link to="games">Games</Link>
                     <Link to="sessions">Sessions</Link>
                     <Link to="trades">Trades</Link>
-                    <Link to="login" className={styles.login}>Login</Link>
+                    <Link to="login" id={styles.login}>Login</Link>
                 </nav>
             </header>
             <main>

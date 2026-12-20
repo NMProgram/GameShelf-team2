@@ -36,7 +36,7 @@
     background-color: var(--header-green-highlight);
 }
 
-.header nav > a.login {
+.header nav > a#login {
     margin-left: 10rem;
 }
 
@@ -47,7 +47,7 @@
         gap: 4px;
     }
 
-    .header nav > a.login {
+    .header nav > a#login {
         margin-left: 0;
     }
 }
