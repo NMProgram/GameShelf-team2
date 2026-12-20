@@ -1,8 +1,3 @@
-.pageHeading {
-    display: flex;
-    justify-content: space-between;
-}
-
 .cardDescription {
     color: var(--card-light);
 }

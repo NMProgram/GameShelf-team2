@@ -8,6 +8,7 @@ import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import styles from "../CSS/Cards.module.css"
+import PageHeading from "./PageHeading";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -44,15 +45,6 @@ function CardButton(props: {text: string, onClick: () => void}) {
 function CardFooter(props: {text: string}) {
     return (
         <p className={styles.cardFooter}>{props.text}</p>
-    )
-}
-
-function PageHeading(props: { header: string, sidebar: string }) {
-    return (
-        <div className={styles.pageHeading}>
-            <h2>{props.header}</h2>
-            <p>{props.sidebar}</p>
-        </div>
     )
 }
 
