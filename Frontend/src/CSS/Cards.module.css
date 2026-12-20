@@ -1,8 +1,4 @@
-.cardsMain {
-    padding: 32px;
-}
-
-.cardsHeading {
+.pageHeading {
     display: flex;
     justify-content: space-between;
 }
@@ -11,7 +7,7 @@
     color: var(--card-light);
 }
 
-.cardsContainer {
+.cardListing {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     flex-direction: row;
@@ -96,11 +92,7 @@
 }
 
 @media (max-width: 600px) {
-    .cardsMain {
-        padding: 32px;
-    }
-
-    .cardsContainer {
+    .cardListing {
         grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
 
