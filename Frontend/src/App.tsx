@@ -9,7 +9,7 @@ import NotFound from "./Pages/NotFound.tsx"
 import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
-import TradesPage from "./Pages/TradesPage.tsx"
+import Trades from "./Pages/Trades.tsx"
 
 function App() {
 	return (
@@ -22,7 +22,7 @@ function App() {
 				<Route path="games/view/:name" element={<Game/>}/>
 				<Route path="games/new" element={<GameForm/>}/>
 				<Route path="/sessions" element={<Sessions />} />
-				<Route path="trades" element={<TradesPage />} />
+				<Route path="trades" element={<Trades />} />
 				<Route path="*" element={<NotFound />}/>
 			</Route>
 		</Routes>
