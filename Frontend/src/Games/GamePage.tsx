@@ -6,7 +6,7 @@ import * as gamesAPI from "../API/games"
 import GameGrid from "./GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
-import PopupOverlay from "../Components/Popup";
+import PopupDialog from "../Components/Popup";
 import DeleteButton from "./DeleteButton";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import NoContent from "../Pages/NoContent";
@@ -46,14 +46,14 @@ export default function GamePage() {
     }
 
     const deletePopup = (
-        <PopupOverlay popup={{onClose: () => setPop(false)}}>
+        <PopupDialog popup={{onClose: () => setPop(false)}}>
             <h2>Delete Game</h2>
             <p>
                 Are you sure you want to delete this game?<br/>
                 This cannot be undone.
             </p>
             <button onClick={handleDelete} className={styles.confirmButton}>Confirm</button>
-        </PopupOverlay>
+        </PopupDialog>
     )
 
     return (

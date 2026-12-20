@@ -1,4 +1,4 @@
-import PopupOverlay from "../Components/Popup"
+import PopupDialog from "../Components/Popup"
 import styles from "../CSS/Popup.module.css"
 
 export default function CardPopup(props: {
@@ -12,7 +12,7 @@ export default function CardPopup(props: {
 
 {
     return (
-        <PopupOverlay popup={props}>
+        <PopupDialog popup={props}>
             <h2>{props.title}</h2>
             {props.children}
 
@@ -21,6 +21,6 @@ export default function CardPopup(props: {
                     {props.buttons}
                 </div>
             )}
-        </PopupOverlay>
+        </PopupDialog>
     )
 }

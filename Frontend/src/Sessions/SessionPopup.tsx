@@ -6,7 +6,7 @@ import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
-import PopupOverlay from "../Components/Popup"
+import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import styles from "../CSS/Popup.module.css"
 
@@ -50,17 +50,17 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
 
     if (error) {
         return (
-            <PopupOverlay popup={{onClose}}>
+            <PopupDialog popup={{onClose}}>
                 <p>{error}</p>
-            </PopupOverlay>
+            </PopupDialog>
         )
     }
 
     if (!session) {
         return (
-            <PopupOverlay popup={{onClose}}>
+            <PopupDialog popup={{onClose}}>
                 <p>{"Loading session..."}</p>
-            </PopupOverlay>
+            </PopupDialog>
         )
     }
 

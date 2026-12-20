@@ -1,4 +1,4 @@
-import PopupOverlay from "./Popup"
+import PopupDialog from "./Popup"
 import styles from "../CSS/Popup.module.css"
 
 export default function FormPopup(props: {
@@ -17,7 +17,7 @@ export default function FormPopup(props: {
     }
 
     return (
-        <PopupOverlay popup={props}>
+        <PopupDialog popup={props}>
             <h2>{props.title}</h2>
             <form onSubmit={handleSubmit}>
                 {props.children}
@@ -28,6 +28,6 @@ export default function FormPopup(props: {
                     </button>
                 </div>
             </form>
-        </PopupOverlay>
+        </PopupDialog>
     )
 }

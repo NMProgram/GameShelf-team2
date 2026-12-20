@@ -7,7 +7,7 @@ type PopupProps = {
     onClose: () => void
 }
 
-export default function PopupOverlay(props: { popup: PopupProps, children: React.ReactNode }) {
+export default function PopupDialog(props: { popup: PopupProps, children: React.ReactNode }) {
     return (
         <Overlay onClose={props.popup.onClose}>
             <Popup popup={props.popup} children={props.children} />
@@ -45,8 +45,8 @@ function CloseButton(props: {onClose: () => void}) {
 
 function Overlay(props: { onClose: () => void, children: React.ReactNode }) {
     return (
-        <div className={styles.overlay} onClick={props.onClose}>
+        <dialog className={styles.overlay} onClick={props.onClose}>
             {props.children}
-        </div>
+        </dialog>
     )
 }
