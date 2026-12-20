@@ -29,6 +29,13 @@ body * {
     font-family: nunitoFont;
 }
 
+a {
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
 legend {
     font-size: large;
     border: 0.1rem solid black;
