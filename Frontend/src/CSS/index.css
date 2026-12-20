@@ -13,6 +13,12 @@
     --popup-text-light: #AFCBB5;
     --popup-input: #EAF1EC;
     --popup-highlight: #C2DBCD;
+
+    --header-green: #4B926B;
+    --header-green-dark: #2F7050;
+    --header-green-highlight: #5ba97e;
+    --header-spacing: 16px;
+    --header-border-radius: 24px;
 }
 
 body {
