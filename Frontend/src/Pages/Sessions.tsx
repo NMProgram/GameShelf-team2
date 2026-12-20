@@ -16,36 +16,53 @@ function formatDate(iso: string) {
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
     return (
         <Card title={session.title} description={session.place} onOpen={onOpen}>
-            <div className={styles.cardFooter}>
-                <span className={styles.cardSeats}>
-                    <p>{session.confirmedSeats}/{session.seatCapacity}</p>
-                </span>
-                <button className={styles.cardButton} onClick={e => { e.stopPropagation(); onSignup() }}>
-                    Sign Up
-                </button>
-            </div>
-            <p className={styles.cardDate}>{formatDate(session.startTime)}</p>
+            <CardBody>
+                <p>{session.confirmedSeats}/{session.seatCapacity}</p>
+                <CardButton text="Sign Up" onClick={onSignup} />
+            </CardBody>
+            <CardFooter text={formatDate(session.startTime)} />
         </Card>
     )
 }
 
-function PageHeading(props: {header: string, sidebar: string}) {
+function CardBody(props: { children: React.ReactNode }) {
     return (
-         <div className={styles.pageHeading}>
+        <div className={styles.cardBody}>
+            {props.children}
+        </div>
+    )
+}
+
+function CardButton(props: {text: string, onClick: () => void}) {
+    return (
+        <button className={styles.cardButton} onClick={e => { e.stopPropagation(); props.onClick() }}>
+            {props.text}
+        </button>
+    )
+}
+
+function CardFooter(props: {text: string}) {
+    return (
+        <p className={styles.cardFooter}>{props.text}</p>
+    )
+}
+
+function PageHeading(props: { header: string, sidebar: string }) {
+    return (
+        <div className={styles.pageHeading}>
             <h2>{props.header}</h2>
             <p>{props.sidebar}</p>
         </div>
     )
 }
 
-function CardListing<T>(props: {fallback: string, items: T[], toCard: (value: T) => React.ReactNode, children?: React.ReactNode})
-{
+function CardListing<T>(props: { fallback: string, items: T[], toCard: (value: T) => React.ReactNode, children?: React.ReactNode }) {
     return (
-        <div className={styles.cardListing}>
+        <article className={styles.cardListing}>
             {props.children}
             {props.items.length === 0 && <p>{props.fallback}</p>}
             {props.items.map(props.toCard)}
-        </div>
+        </article>
     )
 }
 
@@ -98,7 +115,7 @@ export default function Sessions() {
 
     return (
         <>
-            <PageHeading header="Sessions" sidebar="Date"/>
+            <PageHeading header="Sessions" sidebar="Date" />
 
             <CardListing fallback="No sessions yet" items={gameSessions ?? []} toCard={toCard}>
                 <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)} />

@@ -30,7 +30,7 @@
     cursor: pointer;
 }
 
-.cardFooter {
+.cardBody {
     margin-top: auto;
     box-sizing: border-box;
     display: flex;
@@ -38,13 +38,12 @@
     align-items: center;
 }
 
-.cardSeats p {
+.cardBody > p {
     color: white;
 }
 
 .cardButton {
     padding: 8px var(--card-spacing);
-    ;
     border: none;
     border-radius: var(--card-border-radius);
     background: var(--card-light);
@@ -58,7 +57,7 @@
     background: #FFFFFF;
 }
 
-.cardDate {
+.cardFooter {
     margin-top: var(--card-spacing);
     text-align: center;
 }
