@@ -47,12 +47,13 @@
 }
 
 .cardButton {
-	padding: 8px var(--card-spacing);;
-	border: none;
-	border-radius: var(--card-border-radius);
-	background: var(--card-light);
+    padding: 8px var(--card-spacing);
+    ;
+    border: none;
+    border-radius: var(--card-border-radius);
+    background: var(--card-light);
     color: black;
-	cursor: pointer;
+    cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -84,35 +85,35 @@
 }
 
 .createCardButton {
-	padding: 8px var(--card-spacing);;
-	border: none;
-	border-radius: var(--card-border-radius);
-	background: var(--card-light);
+    padding: 8px var(--card-spacing);
+    border: none;
+    border-radius: var(--card-border-radius);
+    background: var(--card-light);
     color: black;
-	cursor: pointer;
+    cursor: pointer;
     width: 50%;
     transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 @media (max-width: 600px) {
-.cardsMain {
-    padding: 32px;
-}
+    .cardsMain {
+        padding: 32px;
+    }
 
-.cardsContainer {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-}
+    .cardsContainer {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
 
-.createCard {
-    grid-column: span 1;
-}
+    .createCard {
+        grid-column: span 1;
+    }
 
-.createCard h2 {
-    font-size: 24px;
-}
+    .createCard h2 {
+        font-size: 24px;
+    }
 
-.createCardButton {
-    width: 100%;
-}
+    .createCardButton {
+        width: 100%;
+    }
 
 }
