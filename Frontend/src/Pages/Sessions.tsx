@@ -11,7 +11,7 @@ import PageHeading from "./PageHeading";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
-import CardButton from "../Cards/CardButton";
+import { CardButton } from "../Cards/CardButtons";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -81,7 +81,7 @@ export default function Sessions() {
             <PageHeading header="Sessions" sidebar="Date" />
 
             <CardListing fallback="No sessions yet" items={gameSessions ?? []} toCard={toCard}>
-                <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)} />
+                <CreateCard text="New Session" buttonText="Create" onClick={() => setShowCreate(true)} />
             </CardListing>
 
             {selectedId && (

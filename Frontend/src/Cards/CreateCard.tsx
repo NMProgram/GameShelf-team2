@@ -1,12 +1,12 @@
-import styles from "../CSS/Cards.module.css"
+import styles from "../CSS/CreateCard.module.css"
 
-export default function CreateCard(props: { title: string, buttonText: string, onCreate: () => void }) {
+import { CreateCardButton } from "./CardButtons"
+
+export default function CreateCard(props: { text: string, buttonText: string, onClick: () => void }) {
     return (
         <section className={styles.createCard}>
-            <h2>{props.title}</h2>
-            <button className={styles.createCardButton} onClick={props.onCreate}>
-                {props.buttonText}
-            </button>
+            <h2>{props.text}</h2>
+            <CreateCardButton text={props.buttonText} onClick={props.onClick} />
         </section>
     )
 }
