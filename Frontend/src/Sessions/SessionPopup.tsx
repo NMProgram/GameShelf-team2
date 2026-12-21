@@ -10,13 +10,8 @@ import { CloseButton, EditButton, PopupButton } from "../Components/Buttons";
 
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
+import SessionAside from "./SessionAside";
 import styles from "../CSS/Popup.module.css"
-
-function formatDateTime(iso: string) {
-    return new Date(iso).toLocaleString('en-GB', {
-        weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
-    })
-}
 
 function SignupList({ signups }: { signups: Signup[] }) {
     if (signups.length === 0) {
@@ -25,15 +20,19 @@ function SignupList({ signups }: { signups: Signup[] }) {
 
     return (
         <ol className={styles.signupList}>
-            {signups.map(signup => (
-                <li key={signup.member.id}>
-                    <span>{signup.member.name}</span>
-                    {signup.broughtGame && (
-                        <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
-                    )}
-                </li>
-            ))}
+            {signups.map(signup => <SignupItem signup={signup} />)}
         </ol>
+    )
+}
+
+function SignupItem(props: {signup: Signup}) {
+    return (
+        <li key={props.signup.member.id}>
+            <span>{props.signup.member.name}</span>
+            {props.signup.broughtGame && (
+                <span id={styles.broughtGame}> ({props.signup.broughtGame.name})</span>
+            )}
+        </li>
     )
 }
 
@@ -100,33 +99,29 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
         )
     }
 
+    const signupButton = isSignedUp 
+        ? <PopupButton onClick={handleRemoveSignup}>Remove Signup</PopupButton> 
+        : <PopupButton onClick={onSignup}>Sign up</PopupButton>;
+    
+    const actions = isAdmin && (
+        <>
+            <EditButton onClick={() => setEditing(true)} />
+            <CloseButton onClick={handleDelete}>🗑️</CloseButton>
+        </>
+    )
+
     return (
         <CardPopup
             title={session.title}
-            buttons={
-                <>
-                    {isSignedUp && (
-                        <PopupButton onClick={handleRemoveSignup}>Remove Signup</PopupButton>
-                    )}
-                    <PopupButton onClick={onSignup}>Sign up</PopupButton>
-                </>
-            }
-            actionButtons={ isAdmin && (
-                <>
-                    <EditButton onClick={() => setEditing(true)} />
-                    <CloseButton onClick={handleDelete}>🗑️</CloseButton>
-                </>
-            )}
+            buttons={signupButton}
+            actionButtons={actions}
             error={runtimeError}
             onClose={onClose}
         >
 
             {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
 
-            <div className={styles.info}>
-                <p>{session.place}</p>
-                <p>{formatDateTime(session.startTime)}</p>
-            </div>
+            <SessionAside place={session.place} time={session.startTime} />
 
             <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
             <SignupList signups={session.confirmed} />

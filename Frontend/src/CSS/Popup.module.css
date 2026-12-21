@@ -27,17 +27,6 @@ div.popup h3 {
     color: #ffffff;
 }
 
-.info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-.info p {
-    color: var(--popup-text-light);
-    font-weight: 500;
-}
-
 .signupList {
     margin: 0;
     padding-left: var(--spacing);
@@ -48,7 +37,7 @@ div.popup h3 {
     color: var(--popup-text-light);
 }
 
-.broughtGame {
+#broughtGame {
     font-weight: 400;
 }
 
