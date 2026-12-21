@@ -1,39 +1,42 @@
 div.field {
-    display: flex;
-    min-width: min-content;
-    background-color: black;
-    color: white;
-    padding: 0.5rem;
-    border: 0.1rem solid white;
-    border-radius: 2rem;
-    margin: 0.5rem;
+    display: block;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 3px;
+}
+
+div.field select:focus,
+div.field input:focus {
+    outline: none;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 3px #A8E6B8;
 }
 
 div.field label {
-    width: 120px;
-    text-align: center;
+    display: block;
+    width: auto;
+    text-align: left;
+    color: var(--popup-text-light);
+}
+
+div.field input, div.field select {
+    padding: 12px var(--spacing);
+    width: 100%;
+    border: 2px solid var(--popup-highlight);
+    background-color: var(--popup-input);
+    color: #111111;
 }
 
 div.field input {
-    border-radius: 1rem;
+    box-sizing: border-box;
+    margin-top: 4px;
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 16px;
 }
 
-div.field input, textarea {
-    border-color: lime;
-    padding: 0.2rem;
-    width: 14rem;
-}
-
-div.field textarea {
-    resize: none;
-    margin-right: 1rem;
-}
-
-div.field input:focus, textarea:focus {
-    outline-color: black;
-    outline-offset: 0.1rem;
-}
-
-div.field input:user-invalid {
-    border-color: red;
+div.field select {
+    margin-top: var(--spacing);
+    border-radius: var(--border-radius);
+    cursor: pointer;
 }
