@@ -1,4 +1,4 @@
-.popup {
+div.popup {
     position: relative;
     width: 400px;
     min-height: 100px;
@@ -10,18 +10,18 @@
     color: #A5A5A5;
 }
 
-.popup p {
+div.popup p {
     color: var(--popup-text-light);
     font-weight: 500;
     margin: 0;
 }
 
-.popup h2 {
+div.popup h2 {
     color: #FFFFFF;
     margin: 0 0 8px 0;
 }
 
-.popup h3 {
+div.popup h3 {
     margin: var(--spacing) 0;
     font-weight: 500;
     color: #ffffff;
@@ -56,7 +56,7 @@
     color: red;
 }
 
-.popupButtons {
+.formFooter {
     position: absolute;
     right: 16px;
     bottom: 16px;
@@ -64,23 +64,7 @@
     gap: 8px;
 }
 
-.popupButton {
-    border: none;
-    padding: 8px 24px;
-    border-radius: var(--border-radius);
-    background: var(--popup-text-light);
-    color: black;
-    cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.popupButton:hover {
-    transform: scale(1.15);
-    background: #FFFFFF;
-}
-
-
-.popup form div select {
+div.popup form div select {
     margin-top: var(--spacing);
     width: 100%;
     padding: 12px var(--spacing);
@@ -91,28 +75,28 @@
     cursor: pointer;
 }
 
-.popup form div select:focus,
-.popup form div input:focus {
+div.popup form div select:focus,
+div.popup form div input:focus {
     outline: none;
     border-color: #FFFFFF;
     box-shadow: 0 0 0 3px #A8E6B8;
 }
 
-.popup form div {
+div.popup form div {
     display: block;
     background-color: transparent;
     border: none;
     padding: 0;
 }
 
-.popup form div label {
+div.popup form div label {
     display: block;
     width: auto;
     text-align: left;
     color: var(--popup-text-light);
 }
 
-.popup form div input {
+div.popup form div input {
     width: 100%;
     box-sizing: border-box;
     margin-top: 4px;

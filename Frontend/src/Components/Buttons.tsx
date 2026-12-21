@@ -50,3 +50,6 @@ export function NavButton(props: { to: string, children: React.ReactNode }) {
     return <BaseButton className="nav" btnProps={{ ...props, onClick: () => navigate(props.to) }} />
 }
 
+export function PopupButton(props: ButtonProps) {
+    return <BaseButton type='submit' className={styles.popup} btnProps={props} />
+}

@@ -30,6 +30,16 @@ button.action, button.close {
     height: 28px;
 }
 
+button.popup:hover {
+    background: #FFFFFF;
+}
+
+button.popup {
+    padding-left: calc(var(--spacing) + 8px);
+    padding-right: calc(var(--spacing) + 8px);
+    background: var(--popup-text-light);
+}
+
 button.action {
     background-color: var(--popup-text-light);
 }
