@@ -1,5 +1,5 @@
+import FormFooter from "../Components/FormFooter"
 import PopupDialog from "../Components/Popup"
-import styles from "../CSS/Popup.module.css"
 
 export default function CardPopup(props: {
     title: string,
@@ -16,11 +16,7 @@ export default function CardPopup(props: {
             <h2>{props.title}</h2>
             {props.children}
 
-            {props.buttons && (
-                <div className={styles.popupButtons}>
-                    {props.buttons}
-                </div>
-            )}
+            {props.buttons && <FormFooter>{props.buttons}</FormFooter>}
         </PopupDialog>
     )
 }
