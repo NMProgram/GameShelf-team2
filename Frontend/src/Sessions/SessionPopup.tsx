@@ -12,7 +12,7 @@ import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import SessionAside from "./SessionAside";
 import SignupList from "./SignupList";
-import styles from "../CSS/Popup.module.css"
+import ErrorMessage from "../FormComponents/ErrorMessage";
 
 export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
     const { user } = useAuth()
@@ -97,9 +97,9 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             onClose={onClose}
         >
 
-            {session.isCancelled && <p id={styles.cancelled}>Cancelled</p>}
-
             <SessionAside place={session.place} time={session.startTime} />
+
+            {session.isCancelled && <ErrorMessage value="Cancelled" />}
 
             <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
             <SignupList signups={session.confirmed} />

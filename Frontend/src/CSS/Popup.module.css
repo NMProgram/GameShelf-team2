@@ -10,7 +10,7 @@ div.popup {
     color: #A5A5A5;
 }
 
-div.popup > p {
+div.popup > aside {
     color: var(--popup-text-light);
     font-weight: 500;
     margin: 0;
@@ -25,8 +25,4 @@ div.popup h3 {
     margin: var(--spacing) 0;
     font-weight: 500;
     color: #ffffff;
-}
-
-div.popup > #cancelled {
-    color: red;
 }
