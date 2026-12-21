@@ -1,7 +1,7 @@
 import styles from "../CSS/Popup.module.css"
 import ErrorMessage from "../FormComponents/ErrorMessage"
 import Overlay from "./Overlay"
-import CloseButton from "./CloseButton"
+import { CloseButton } from "../Components/Buttons"
 
 export type PopupProps = {
     error?: string | null,
@@ -32,7 +32,7 @@ function PopupHeader(props: {popup: PopupProps}) {
     return (
         <div className={styles.popupActionButtons}>
             {props.popup.actionButtons}
-            <CloseButton onClose={props.popup.onClose} />
+            <CloseButton onClick={props.popup.onClose}>X</CloseButton>
         </div>
     )
 }

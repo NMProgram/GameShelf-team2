@@ -21,12 +21,12 @@ function BaseButton(props: { className: string, type?: 'submit' | 'reset' | 'but
 
 export function CardButton(props: ButtonProps) {
     return (
-        <BaseButton className={styles.cardButton} btnProps={props} />
+        <BaseButton className={styles.card} btnProps={props} />
     )
 }
 
 export function CreateCardButton(props: ButtonProps) {
-    return <BaseButton className={styles.createCardButton} btnProps={props} />
+    return <BaseButton className={styles.createCard} btnProps={props} />
 }
 
 export function CloseButton(props: ButtonProps) {
@@ -38,11 +38,11 @@ export function SubmitButton(props: ButtonProps) {
 }
 
 export function DeleteButton(props: ButtonProps) {
-    return <BaseButton className={styles.deleteButton} btnProps={props} />
+    return <BaseButton className={styles.delete} btnProps={props} />
 }
 
 export function EditButton(props: { onClick: () => void }) {
-    return <BaseButton className={styles.actionButton} btnProps={{ ...props, children: <>✏️</> }} />
+    return <BaseButton className={styles.action} btnProps={{ ...props, children: <>✏️</> }} />
 }
 
 export function NavButton(props: { to: string, children: React.ReactNode }) {
