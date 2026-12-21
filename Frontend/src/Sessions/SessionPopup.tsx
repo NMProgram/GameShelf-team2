@@ -6,6 +6,8 @@ import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
+import { PopupButton } from "../Components/Buttons";
+
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import styles from "../CSS/Popup.module.css"
@@ -104,9 +106,9 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             buttons={
                 <>
                     {isSignedUp && (
-                        <button className={styles.popupButton} onClick={handleRemoveSignup}>Remove Signup</button>
+                        <PopupButton onClick={handleRemoveSignup}>Remove Signup</PopupButton>
                     )}
-                    <button className={styles.popupButton} onClick={onSignup}>Sign up</button>
+                    <PopupButton onClick={onSignup}>Sign up</PopupButton>
                 </>
             }
             actionButtons={ isAdmin && (
