@@ -27,7 +27,7 @@ div.popup h3 {
     color: #ffffff;
 }
 
-.cancelled {
+div.popup > #cancelled {
     color: red;
 }
 

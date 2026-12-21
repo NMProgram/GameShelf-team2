@@ -97,12 +97,12 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             onClose={onClose}
         >
 
-            {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
+            {session.isCancelled && <p id={styles.cancelled}>Cancelled</p>}
 
             <SessionAside place={session.place} time={session.startTime} />
 
             <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
-            <SignupList signups={session.confirmed} />
+            <SignupList signups={session.confirmed} />x
 
             <h3>Waiting list ({session.waitingList.length})</h3>
             <SignupList signups={session.waitingList} />
