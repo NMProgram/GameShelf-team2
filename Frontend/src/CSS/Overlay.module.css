@@ -10,5 +10,5 @@
 
 dialog.overlay {
     padding: 0;
-    border-radius: var(--card-border-radius)
+    border-radius: var(--border-radius)
 }

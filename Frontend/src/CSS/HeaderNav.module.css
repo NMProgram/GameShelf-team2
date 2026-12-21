@@ -2,12 +2,12 @@
     box-sizing: border-box;
     background: var(--header-green);
     padding: 24px 32px;
-    margin-bottom: var(--header-spacing);
+    margin-bottom: var(--spacing);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--header-spacing);
+    gap: var(--spacing);
 }
 
 .header > a {
@@ -18,7 +18,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--header-spacing);
+    gap: var(--spacing);
 }
 
 .header nav > a {
@@ -26,7 +26,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: var(--header-border-radius);
+    border-radius: var(--border-radius);
     padding: 8px 24px;
     background-color: var(--header-green-dark);
     transition: background-color 0.15s ease;

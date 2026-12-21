@@ -4,13 +4,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: var(--card-spacing);
+    padding: var(--spacing);
     min-height: 150px;
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius);
 }
 
 .createCard h2 {
-    margin: var(--card-spacing);
+    margin: var(--spacing);
     font-size: 32px;
     color: #FFFFFF;
 }

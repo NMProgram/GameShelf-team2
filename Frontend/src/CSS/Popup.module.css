@@ -2,10 +2,10 @@
     position: relative;
     width: 400px;
     min-height: 100px;
-    padding: var(--card-spacing);
+    padding: var(--spacing);
     padding-bottom: 72px;
     background-color: var(--card-green);
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius);
     text-align: left;
     color: #A5A5A5;
 }
@@ -22,7 +22,7 @@
 }
 
 .popup h3 {
-    margin: var(--card-spacing) 0;
+    margin: var(--spacing) 0;
     font-weight: 500;
     color: #ffffff;
 }
@@ -40,7 +40,7 @@
 
 .signupList {
     margin: 0;
-    padding-left: var(--card-spacing);
+    padding-left: var(--spacing);
 }
 
 .signupList li {
@@ -58,8 +58,8 @@
 
 .popupActionButtons {
     position: absolute;
-    top: var(--card-spacing);
-    right: var(--card-spacing);
+    top: var(--spacing);
+    right: var(--spacing);
     display: flex;
     gap: 8px;
 }
@@ -104,7 +104,7 @@
 .popupButton {
     border: none;
     padding: 8px 24px;
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius);
     background: var(--popup-text-light);
     color: black;
     cursor: pointer;
@@ -118,11 +118,11 @@
 
 
 .popup form div select {
-    margin-top: var(--card-spacing);
+    margin-top: var(--spacing);
     width: 100%;
-    padding: 12px var(--card-spacing);
+    padding: 12px var(--spacing);
     border: 2px solid var(--popup-highlight);
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius);
     background-color: var(--popup-input);
     color: #111111;
     cursor: pointer;
@@ -153,7 +153,7 @@
     width: 100%;
     box-sizing: border-box;
     margin-top: 4px;
-    padding: 12px var(--card-spacing);
+    padding: 12px var(--spacing);
     border: 2px solid var(--popup-highlight);
     border-radius: 12px;
     background-color: var(--popup-input);;

@@ -3,10 +3,10 @@
     background-color: var(--card-green);
     display: flex;
     flex-direction: column;
-    padding: var(--card-spacing);
+    padding: var(--spacing);
     width: 100%;
     min-height: 150px;
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius);
 }
 
 .card:hover {
