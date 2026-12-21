@@ -12,6 +12,7 @@ import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
 import { CardButton } from "../Components/Buttons";
+import CardHeader from "../Cards/CardHeader";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -19,12 +20,13 @@ function formatDate(iso: string) {
 
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
     return (
-        <Card title={session.title} description={session.place} onOpen={onOpen}>
+        <Card onOpen={onOpen}>
+            <CardHeader title={session.title}>{session.place}</CardHeader>
             <CardBody>
                 <p>{session.confirmedSeats}/{session.seatCapacity}</p>
                 <CardButton onClick={onSignup}>Sign Up</CardButton>
             </CardBody>
-            <CardFooter text={formatDate(session.startTime)} />
+            <CardFooter>{formatDate(session.startTime)}</CardFooter>
         </Card>
     )
 }

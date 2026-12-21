@@ -3,13 +3,14 @@ import { useParams } from "react-router";
 import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import * as gamesAPI from "../API/games"
-import GameGrid from "./GameGrid";
+import GameGrid from "../Games/GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
 import PopupDialog from "../Components/Popup";
 import { DeleteButton } from "../Components/Buttons";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import NoContent from "../Pages/NoContent";
+import Page from "./Page";
 
 export default function GamePage() {
     const isCommittee: boolean = true; // placeholder until auth is implemented
@@ -57,7 +58,7 @@ export default function GamePage() {
     )
 
     return (
-        <>
+        <Page header="Game">
             <article className={styles.gamePage}>
                 <h1>{game.name}</h1>
                 <GameGrid game={game} />
@@ -65,7 +66,7 @@ export default function GamePage() {
             </article>
             {pop && deletePopup}
             <ErrorMessage value={runtimeError}/>
-        </>
+        </Page>
     )
 }
 

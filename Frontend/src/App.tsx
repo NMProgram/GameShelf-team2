@@ -1,7 +1,5 @@
 import { Route, Routes } from "react-router"
-import Game from "./Games/GamePage.tsx"
-import GameListing from "./Games/GameListing.tsx"
-import GameForm from "./Games/GameForm.tsx"
+import Games from "./Pages/Games.tsx"
 import Sessions from './Pages/Sessions.tsx'
 import FrontPage from "./Pages/Frontpage.tsx"
 import HeaderNav from "./Pages/HeaderNav.tsx"
@@ -10,6 +8,7 @@ import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
 import Trades from "./Pages/Trades.tsx"
+import GamePage from "./Pages/GamePage.tsx"
 
 function App() {
 	return (
@@ -18,10 +17,9 @@ function App() {
 				<Route index element={<FrontPage />} />
 				<Route path="login" element={<Login />}/>
 				<Route path="signup" element={<Signup />}/>
-				<Route path="games" element={<GameListing />}/>
-				<Route path="games/view/:name" element={<Game/>}/>
-				<Route path="games/new" element={<GameForm/>}/>
-				<Route path="/sessions" element={<Sessions />} />
+				<Route path="games" element={<Games />}/>
+				<Route path="games/view/:name" element={<GamePage />}/>
+				<Route path="sessions" element={<Sessions />} />
 				<Route path="trades" element={<Trades />} />
 				<Route path="*" element={<NotFound />}/>
 			</Route>

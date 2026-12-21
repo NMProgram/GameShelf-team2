@@ -6,18 +6,15 @@ import { useNavigate } from "react-router"
 import useLoad from "../Hooks/useLoad";
 
 import Field from "../FormComponents/Field"
-import ErrorMessage from "../FormComponents/ErrorMessage";
 import Multiselect from "../FormComponents/Multiselect";
-import { SubmitButton } from "../Components/Buttons";
-import GameHeader from "./GameHeader";
 
 import * as genreAPI from "../API/genres";
 import * as gameAPI from "../API/games"
 
 import { range } from "../Utilities/ArrayUtils";
-import styles from "../CSS/GameForm.module.css"
+import FormPopup from "../Components/FormPopup";
 
-export default function GameForm() {
+export default function GameForm(props: {onClose: () => void}) {
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
 
     const toURL = useNavigate();
@@ -59,8 +56,7 @@ export default function GameForm() {
         .then(name => toURL(`/games/view/${name}`))
         .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to add game."));
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
+    function handleSubmit() {
         const runtimeError: string | null = getRuntimeError(game);
         if (runtimeError) {
             setRuntimeError(runtimeError);
@@ -135,19 +131,20 @@ export default function GameForm() {
         />
 
     return (
-        <form className={styles.addGame} onSubmit={handleSubmit}>
-            <fieldset>
-                <GameHeader legend="Add Game"/>
-                <Field label="Title: ">{titleInput}</Field>
-                <Field label="Publisher: ">{publisherInput}</Field>
-                <Field label="Release Year: ">{releaseYearSelect}</Field>
-                <Field label="Min. Players: ">{minPlayersInput}</Field>
-                <Field label="Max. Players: ">{maxPlayersInput}</Field>
-                <Field label="Description: ">{descriptionInput}</Field>
-                <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
-            </fieldset>
-            <SubmitButton onClick={() => {}}>Submit</SubmitButton>
-            <ErrorMessage value={runtimeError} />
-        </form>
+        <FormPopup
+            title="Create Game"
+            buttonText="Create"
+            error={runtimeError}
+            onSubmit={handleSubmit}
+            onClose={props.onClose}
+        >
+            <Field label="Title: ">{titleInput}</Field>
+            <Field label="Publisher: ">{publisherInput}</Field>
+            <Field label="Release Year: ">{releaseYearSelect}</Field>
+            <Field label="Min. Players: ">{minPlayersInput}</Field>
+            <Field label="Max. Players: ">{maxPlayersInput}</Field>
+            <Field label="Description: ">{descriptionInput}</Field>
+            <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
+        </FormPopup>
     )
 }
