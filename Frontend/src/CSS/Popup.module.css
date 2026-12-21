@@ -4,7 +4,7 @@
     min-height: 100px;
     padding: var(--spacing);
     padding-bottom: 72px;
-    background-color: var(--card-green);
+    background-color: var(--bg-green);
     border-radius: var(--border-radius);
     text-align: left;
     color: #A5A5A5;

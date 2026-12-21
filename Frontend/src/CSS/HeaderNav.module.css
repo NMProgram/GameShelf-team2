@@ -1,6 +1,6 @@
 .header {
     box-sizing: border-box;
-    background: var(--header-green);
+    background: var(--bg-green);
     padding: 24px 32px;
     margin-bottom: var(--spacing);
     display: flex;
@@ -28,12 +28,12 @@
     align-items: center;
     border-radius: var(--border-radius);
     padding: 8px 24px;
-    background-color: var(--header-green-dark);
+    background-color: var(--bg-green-dark);
     transition: background-color 0.15s ease;
 }
 
 .header nav > a:hover {
-    background-color: var(--header-green-highlight);
+    background-color: var(--bg-green-highlight);
 }
 
 .header nav > a#login {

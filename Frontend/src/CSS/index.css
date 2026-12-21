@@ -4,16 +4,14 @@
     --box-bg-gradient: linear-gradient(darkgrey, grey);
     --box-size: 15vw;
 
-    --card-green: #4B926B;
-    --card-green-highlight: #5BA97E;
+    --bg-green: #4B926B;
+    --bg-green-light: #5BA97E;
+    --bg-green-dark: #2F7050;
 
     --popup-text-light: #AFCBB5;
     --popup-input: #EAF1EC;
     --popup-highlight: #C2DBCD;
 
-    --header-green: #4B926B;
-    --header-green-dark: #2F7050;
-    --header-green-highlight: #5ba97e;
 
     --spacing: 16px;
     --border-radius: 24px;

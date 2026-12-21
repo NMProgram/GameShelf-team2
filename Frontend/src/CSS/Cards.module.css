@@ -1,6 +1,6 @@
 .card {
     box-sizing: border-box;
-    background-color: var(--card-green);
+    background-color: var(--bg-green);
     display: flex;
     flex-direction: column;
     padding: var(--spacing);
@@ -10,7 +10,7 @@
 }
 
 .card:hover {
-    background: var(--card-green-highlight);
+    background: var(--bg-green-light);
     cursor: pointer;
 }
 
