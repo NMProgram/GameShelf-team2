@@ -1,7 +1,7 @@
 import styles from "../CSS/Popup.module.css"
 import ErrorMessage from "../FormComponents/ErrorMessage"
 import Overlay from "./Overlay"
-import { CloseButton } from "../Components/Buttons"
+import PopupHeader from "./PopupHeader"
 
 export type PopupProps = {
     error?: string | null,
@@ -24,15 +24,6 @@ function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
             {props.children}
 
             <ErrorMessage value={props.popup.error ?? null} />
-        </div>
-    )
-}
-
-function PopupHeader(props: {popup: PopupProps}) {
-    return (
-        <div className={styles.popupActionButtons}>
-            {props.popup.actionButtons}
-            <CloseButton onClick={props.popup.onClose}>X</CloseButton>
         </div>
     )
 }

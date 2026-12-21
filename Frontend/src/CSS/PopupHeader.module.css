@@ -1,0 +1,7 @@
+.popupHeader {
+    position: absolute;
+    top: var(--spacing);
+    right: var(--spacing);
+    display: flex;
+    gap: 8px;
+}

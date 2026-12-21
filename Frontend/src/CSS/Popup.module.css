@@ -56,14 +56,6 @@
     color: red;
 }
 
-.popupActionButtons {
-    position: absolute;
-    top: var(--spacing);
-    right: var(--spacing);
-    display: flex;
-    gap: 8px;
-}
-
 .popupButtons {
     position: absolute;
     right: 16px;
