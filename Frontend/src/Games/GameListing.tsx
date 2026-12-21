@@ -1,7 +1,7 @@
 import styles from "../CSS/GameListing.module.css"
 import * as GameAPI from "../API/games"
 import useLoad from "../Hooks/useLoad"
-import NavButton from "./NavButton";
+import { NavButton } from "../Components/Buttons";
 import GameBox, { SymbolBox } from "./GameBox";
 
 export default function GameListing() {

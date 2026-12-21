@@ -8,7 +8,7 @@ import useLoad from "../Hooks/useLoad";
 import Field from "../FormComponents/Field"
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import Multiselect from "../FormComponents/Multiselect";
-import SubmitButton from "../FormComponents/SubmitButton";
+import { SubmitButton } from "../Components/Buttons";
 import GameHeader from "./GameHeader";
 
 import * as genreAPI from "../API/genres";
@@ -146,7 +146,7 @@ export default function GameForm() {
                 <Field label="Description: ">{descriptionInput}</Field>
                 <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
             </fieldset>
-            <SubmitButton />
+            <SubmitButton onClick={() => {}}>Submit</SubmitButton>
             <ErrorMessage value={runtimeError} />
         </form>
     )

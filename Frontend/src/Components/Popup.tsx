@@ -1,8 +1,9 @@
 import styles from "../CSS/Popup.module.css"
 import ErrorMessage from "../FormComponents/ErrorMessage"
 import Overlay from "./Overlay"
+import CloseButton from "./CloseButton"
 
-type PopupProps = {
+export type PopupProps = {
     error?: string | null,
     actionButtons?: React.ReactNode,
     onClose: () => void
@@ -19,7 +20,7 @@ export default function PopupDialog(props: { popup: PopupProps, children: React.
 function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
     return (
         <div className={styles.popup} onClick={e => e.stopPropagation()}>
-            <ActionButtons popup={props.popup} />
+            <PopupHeader popup={props.popup} />
             {props.children}
 
             <ErrorMessage value={props.popup.error ?? null} />
@@ -27,19 +28,11 @@ function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
     )
 }
 
-function ActionButtons(props: {popup: PopupProps}) {
+function PopupHeader(props: {popup: PopupProps}) {
     return (
         <div className={styles.popupActionButtons}>
             {props.popup.actionButtons}
             <CloseButton onClose={props.popup.onClose} />
         </div>
-    )
-}
-
-function CloseButton(props: {onClose: () => void}) {
-    return (
-        <button className={styles.close} onClick={props.onClose}>
-            X
-        </button>
     )
 }

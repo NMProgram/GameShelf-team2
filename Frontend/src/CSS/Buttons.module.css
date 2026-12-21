@@ -1,23 +1,51 @@
 button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 8px var(--spacing);
     border: none;
     border-radius: var(--border-radius);
     background: var(--popup-highlight);
+
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover {
     transform: scale(1.15);
     background: #FFFFFF;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 button.createCardButton {
     width: 50%
 }
 
-button.deleteButton {  
+button.deleteButton, button.close {  
     background: red;
+}
+
+button.actionButton, button.close {
+    width: 28px;
+    height: 28px;
+}
+
+button.actionButton {
+    background-color: var(--popup-text-light);
+}
+
+button.actionButton:hover {
+    background-color: #FFFFFF;
+}
+
+button.close {
+    background-color: #dc1414;
+    font-weight: 900;
+    font-size: large;
+}
+
+button.close:hover {
+    background-color: #ef2b2b;
 }
 
 @media (max-width: 600px) {

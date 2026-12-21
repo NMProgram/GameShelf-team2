@@ -7,7 +7,7 @@ import GameGrid from "./GameGrid";
 import NotFound from "../Pages/NotFound";
 import styles from "../CSS/GamePage.module.css"
 import PopupDialog from "../Components/Popup";
-import DeleteButton from "./DeleteButton";
+import { DeleteButton } from "../Components/Buttons";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import NoContent from "../Pages/NoContent";
 
