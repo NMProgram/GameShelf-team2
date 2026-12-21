@@ -1,0 +1,8 @@
+li.signup {
+    margin-bottom: 6px;
+    color: var(--popup-text-light);
+}
+
+li.signup > span#broughtGame {
+    font-weight: 400;
+}

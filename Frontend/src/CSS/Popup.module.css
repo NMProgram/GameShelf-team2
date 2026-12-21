@@ -32,15 +32,6 @@ div.popup h3 {
     padding-left: var(--spacing);
 }
 
-.signupList li {
-    margin-bottom: 6px;
-    color: var(--popup-text-light);
-}
-
-#broughtGame {
-    font-weight: 400;
-}
-
 .cancelled {
     color: red;
 }

@@ -11,6 +11,7 @@ import { CloseButton, EditButton, PopupButton } from "../Components/Buttons";
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import SessionAside from "./SessionAside";
+import SignupItem from "./SignupItem";
 import styles from "../CSS/Popup.module.css"
 
 function SignupList({ signups }: { signups: Signup[] }) {
@@ -20,19 +21,8 @@ function SignupList({ signups }: { signups: Signup[] }) {
 
     return (
         <ol className={styles.signupList}>
-            {signups.map(signup => <SignupItem signup={signup} />)}
+            {signups.map(signup => <SignupItem key={signup.member.id} signup={signup} />)}
         </ol>
-    )
-}
-
-function SignupItem(props: {signup: Signup}) {
-    return (
-        <li key={props.signup.member.id}>
-            <span>{props.signup.member.name}</span>
-            {props.signup.broughtGame && (
-                <span id={styles.broughtGame}> ({props.signup.broughtGame.name})</span>
-            )}
-        </li>
     )
 }
 
