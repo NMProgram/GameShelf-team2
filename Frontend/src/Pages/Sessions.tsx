@@ -11,7 +11,7 @@ import Page from "./Page";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
-import { CardButton } from "../Cards/CardButtons";
+import { CardButton } from "../Components/Buttons";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
@@ -22,7 +22,7 @@ function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOp
         <Card title={session.title} description={session.place} onOpen={onOpen}>
             <CardBody>
                 <p>{session.confirmedSeats}/{session.seatCapacity}</p>
-                <CardButton text="Sign Up" onClick={onSignup} />
+                <CardButton onClick={onSignup}>Sign Up</CardButton>
             </CardBody>
             <CardFooter text={formatDate(session.startTime)} />
         </Card>
