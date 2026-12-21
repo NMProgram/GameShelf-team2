@@ -1,0 +1,33 @@
+:root {
+    --card-light: #C2DBCD;
+    --card-spacing: 16px;
+    --card-border-radius: 24px;
+}
+
+button {
+    padding: 8px var(--card-spacing);
+    border: none;
+    border-radius: var(--card-border-radius);
+    background: var(--card-light);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: scale(1.15);
+    background: #FFFFFF;
+}
+
+button.createCardButton {
+    width: 50%
+}
+
+button.deleteButton {  
+    background: red;
+}
+
+@media (max-width: 600px) {
+    button.createCardButton {
+        width: 100%
+    }
+}

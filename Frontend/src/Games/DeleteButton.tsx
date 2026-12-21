@@ -1,4 +1,4 @@
-import styles from "../CSS/DeleteButton.module.css"
+import styles from "../CSS/Buttons.module.css"
 
 export default function DeleteButton(props: {onClick?: () => void, children: React.ReactNode})
 {

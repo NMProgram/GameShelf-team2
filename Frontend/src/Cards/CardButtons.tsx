@@ -1,4 +1,4 @@
-import styles from "../CSS/CardButtons.module.css"
+import styles from "../CSS/Buttons.module.css"
 
 type ButtonProps = {
     text: string, 

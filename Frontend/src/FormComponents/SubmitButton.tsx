@@ -1,4 +1,4 @@
-import styles from "../CSS/SubmitButton.module.css"
+import styles from "../CSS/Buttons.module.css"
 
 export default function SubmitButton() {
     return <button type='submit' className={styles.submit}>
