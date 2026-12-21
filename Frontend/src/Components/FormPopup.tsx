@@ -22,12 +22,24 @@ export default function FormPopup(props: {
             <form onSubmit={handleSubmit}>
                 {props.children}
 
-                <div className={styles.popupButtons}>
-                    <button type="submit" className={styles.popupButton}>
-                        {props.buttonText}
-                    </button>
-                </div>
+                <FormFooter text={props.buttonText} />
             </form>
         </PopupDialog>
+    )
+}
+
+function FormFooter(props: {text: string}) {
+    return (
+        <div className={styles.formFooter}>
+            <PopupButton>{props.text}</PopupButton>
+        </div>
+    )
+}
+
+function PopupButton(props: {children: React.ReactNode}) {
+    return (
+        <button type="submit" className={styles.popupButton}>
+            {props.children}
+        </button>
     )
 }
