@@ -10,7 +10,7 @@ div.popup {
     color: #A5A5A5;
 }
 
-div.popup p {
+div.popup > p {
     color: var(--popup-text-light);
     font-weight: 500;
     margin: 0;

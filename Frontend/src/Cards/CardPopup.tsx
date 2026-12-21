@@ -16,7 +16,7 @@ export default function CardPopup(props: {
             <h2>{props.title}</h2>
             {props.children}
 
-            {props.buttons && <FormFooter>{props.buttons}</FormFooter>}
+            {props.buttons && <FormFooter error={props.error}>{props.buttons}</FormFooter>}
         </PopupDialog>
     )
 }

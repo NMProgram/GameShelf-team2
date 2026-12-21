@@ -1,10 +1,8 @@
 import styles from "../CSS/Popup.module.css"
-import ErrorMessage from "../FormComponents/ErrorMessage"
 import Overlay from "./Overlay"
 import PopupHeader from "./PopupHeader"
 
 export type PopupProps = {
-    error?: string | null,
     actionButtons?: React.ReactNode,
     onClose: () => void
 }
@@ -22,8 +20,6 @@ function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
         <div className={styles.popup} onClick={e => e.stopPropagation()}>
             <PopupHeader popup={props.popup} />
             {props.children}
-
-            <ErrorMessage value={props.popup.error ?? null} />
         </div>
     )
 }

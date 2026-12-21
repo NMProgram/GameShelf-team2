@@ -24,7 +24,7 @@ export default function FormPopup(props: {
             <form onSubmit={handleSubmit}>
                 {props.children}
 
-                <FormFooter>
+                <FormFooter error={props.error}>
                     <PopupButton onClick={() => { }}>{props.buttonText}</PopupButton>
                 </FormFooter>
             </form>
