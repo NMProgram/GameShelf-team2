@@ -1,7 +1,7 @@
 import PopupDialog from "./Popup"
-import styles from "../CSS/Popup.module.css"
 import { PopupButton } from "./Buttons"
 import type React from "react"
+import FormFooter from "./FormFooter"
 
 export default function FormPopup(props: {
     title: string,
@@ -29,13 +29,5 @@ export default function FormPopup(props: {
                 </FormFooter>
             </form>
         </PopupDialog>
-    )
-}
-
-function FormFooter(props: {children: React.ReactNode}) {
-    return (
-        <div className={styles.formFooter}>
-            {props.children}
-        </div>
     )
 }

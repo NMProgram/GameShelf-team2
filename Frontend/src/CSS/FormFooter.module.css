@@ -1,0 +1,7 @@
+.formFooter {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    gap: 8px;
+}

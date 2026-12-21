@@ -56,14 +56,6 @@ div.popup h3 {
     color: red;
 }
 
-.formFooter {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    display: flex;
-    gap: 8px;
-}
-
 div.popup form div select {
     margin-top: var(--spacing);
     width: 100%;
