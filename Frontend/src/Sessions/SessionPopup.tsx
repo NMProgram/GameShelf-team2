@@ -102,7 +102,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             <SessionAside place={session.place} time={session.startTime} />
 
             <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
-            <SignupList signups={session.confirmed} />x
+            <SignupList signups={session.confirmed} />
 
             <h3>Waiting list ({session.waitingList.length})</h3>
             <SignupList signups={session.waitingList} />
