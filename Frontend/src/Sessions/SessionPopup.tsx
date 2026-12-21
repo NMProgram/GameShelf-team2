@@ -2,7 +2,7 @@ import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import { useAuth } from "../Hooks/useAuth";
 
-import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import type { GameSessionDetail } from "../Types/GameSession"
 import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
@@ -11,20 +11,8 @@ import { CloseButton, EditButton, PopupButton } from "../Components/Buttons";
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import SessionAside from "./SessionAside";
-import SignupItem from "./SignupItem";
+import SignupList from "./SignupList";
 import styles from "../CSS/Popup.module.css"
-
-function SignupList({ signups }: { signups: Signup[] }) {
-    if (signups.length === 0) {
-        return <p>No signups yet</p>
-    }
-
-    return (
-        <ol className={styles.signupList}>
-            {signups.map(signup => <SignupItem key={signup.member.id} signup={signup} />)}
-        </ol>
-    )
-}
 
 export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
     const { user } = useAuth()

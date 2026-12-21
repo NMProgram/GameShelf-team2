@@ -27,11 +27,6 @@ div.popup h3 {
     color: #ffffff;
 }
 
-.signupList {
-    margin: 0;
-    padding-left: var(--spacing);
-}
-
 .cancelled {
     color: red;
 }
