@@ -6,7 +6,7 @@ import type { GameSessionDetail, Signup } from "../Types/GameSession"
 import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
-import { PopupButton } from "../Components/Buttons";
+import { CloseButton, EditButton, PopupButton } from "../Components/Buttons";
 
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
@@ -113,8 +113,8 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
             }
             actionButtons={ isAdmin && (
                 <>
-                    <button className={styles.actionButton} onClick={() => setEditing(true)}>✏️</button>
-                    <button className={styles.close} onClick={handleDelete}>🗑️</button>
+                    <EditButton onClick={() => setEditing(true)} />
+                    <CloseButton onClick={handleDelete}>🗑️</CloseButton>
                 </>
             )}
             error={runtimeError}
