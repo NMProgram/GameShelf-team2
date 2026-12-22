@@ -3,8 +3,8 @@ import styles from "../CSS/CardFooter.module.css"
 
 export default function CardFooter(props: {children: React.ReactNode}) {
     return (
-        <p className={styles.cardFooter}>
+        <footer className={styles.card}>
             {props.children}
-        </p>
+        </footer>
     )
 }

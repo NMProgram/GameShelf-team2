@@ -36,7 +36,7 @@ legend {
     padding: 0;
 }
 
-p, h1, h2, h3, span, label, a, button {
+p, h1, h2, h3, span, label, a, button, footer {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
     margin: 0;
