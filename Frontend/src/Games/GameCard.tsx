@@ -3,7 +3,7 @@ import styles from "../CSS/GameBox.module.css"
 import Card from "../Cards/Card";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
-import CardHeader from "../Cards/CardHeader";
+import { CardHeader } from "../Components/Headers"
 
 function PlayerIcon() {
     return (

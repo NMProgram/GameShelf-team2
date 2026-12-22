@@ -12,7 +12,7 @@ import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
 import CardFooter from "../Cards/CardFooter";
 import { CardButton } from "../Components/Buttons";
-import CardHeader from "../Cards/CardHeader";
+import { CardHeader } from "../Components/Headers"
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
