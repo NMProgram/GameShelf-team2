@@ -1,5 +1,8 @@
-header.nav, header.page {
+header.nav, header.page, header.popup {
     display: flex;
+}
+
+header.nav, header.page {
     justify-content: space-between;
 }
 
@@ -18,4 +21,11 @@ header.nav > a#logo {
 
 header.card > span {
     color: var(--popup-highlight);
+}
+
+header.popup {
+    position: absolute;
+    top: var(--spacing);
+    right: var(--spacing);
+    gap: 8px;
 }

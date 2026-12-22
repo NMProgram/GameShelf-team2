@@ -1,6 +1,6 @@
 import styles from "../CSS/Popup.module.css"
 import Overlay from "./Overlay"
-import PopupHeader from "./PopupHeader"
+import { PopupHeader } from "./Headers"
 
 export type PopupProps = {
     actionButtons?: React.ReactNode,
@@ -18,7 +18,7 @@ export default function PopupDialog(props: { popup: PopupProps, children: React.
 function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
     return (
         <div className={styles.popup} onClick={e => e.stopPropagation()}>
-            <PopupHeader popup={props.popup} />
+            <PopupHeader actionButtons={props.popup.actionButtons} onClose={props.popup.onClose} />
             {props.children}
         </div>
     )
