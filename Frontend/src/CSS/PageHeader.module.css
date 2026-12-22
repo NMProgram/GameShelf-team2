@@ -1,4 +1,4 @@
-.pageHeading {
+header.page {
     display: flex;
     justify-content: space-between;
 }

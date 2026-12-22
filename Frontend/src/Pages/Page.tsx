@@ -1,9 +1,9 @@
-import PageHeading from "./PageHeading"
+import PageHeader from "./PageHeader"
 
 export default function Page(props: {header: string, sidebar?: string, children: React.ReactNode}) {
     return (
         <article>
-            <PageHeading header={props.header} sidebar={props.sidebar ?? ""} />
+            <PageHeader header={props.header} sidebar={props.sidebar ?? ""} />
             {props.children}
         </article>
     )
