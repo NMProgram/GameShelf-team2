@@ -2,6 +2,7 @@ import styles from "../CSS/Headers.module.css"
 import type { PopupProps } from "./Popup"
 import { CloseButton } from "./Buttons"
 import { Link } from "react-router"
+import { TopNav } from "./Navbars"
 
 function Header(props: { className: string, heading: React.ReactNode, aside: React.ReactNode }) {
     return (
@@ -42,16 +43,8 @@ export function CardHeader(props: { title: string, children: React.ReactNode }) 
 export function NavHeader() {
     return (
         <Header className={styles.nav}
-            heading={<Link to="/">GameShelf</Link>}
-            aside={(
-                <nav>
-                    <Link to="members">Members</Link>
-                    <Link to="games">Games</Link>
-                    <Link to="sessions">Sessions</Link>
-                    <Link to="trades">Trades</Link>
-                    <Link to="login" id={styles.login}>Login</Link>
-                </nav>
-            )}
+            heading={<Link to="/" id={styles.logo}>GameShelf</Link>}
+            aside={<TopNav />}
         />
     )
 }

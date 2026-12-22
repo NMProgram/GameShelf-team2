@@ -1,53 +1,14 @@
 header.nav {
-    box-sizing: border-box;
     background: var(--bg-green);
-    padding: 24px 32px;
+    padding: var(--border-radius) 32px;
     margin-bottom: var(--spacing);
+
     display: flex;
     justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
     gap: var(--spacing);
 }
 
-header.nav > a {
+header.nav > a#logo {
     font-size: 32px;
-}
-
-header.nav nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing);
-}
-
-header.nav nav > a {
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: var(--border-radius);
-    padding: 8px 24px;
-    background-color: var(--bg-green-dark);
-    transition: background-color 0.15s ease;
-}
-
-header.nav nav > a:hover {
-    background-color: var(--bg-green-light)
-}
-
-header.nav nav > a#login {
-    margin-left: 10rem;
-}
-
-@media (max-width: 600px) {
-    header.nav nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-    }
-
-    header.nav nav > a#login {
-        margin-left: 0;
-    }
 }
