@@ -7,7 +7,6 @@ import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
 import Trades from "./Pages/Trades.tsx"
-import GamePage from "./Pages/GamePage.tsx"
 import { NavHeader } from "./Components/Headers.tsx"
 
 function PageLayout() {
@@ -29,7 +28,6 @@ export default function App() {
 				<Route path="login" element={<Login />}/>
 				<Route path="signup" element={<Signup />}/>
 				<Route path="games" element={<Games />}/>
-				<Route path="games/view/:name" element={<GamePage />}/>
 				<Route path="sessions" element={<Sessions />} />
 				<Route path="trades" element={<Trades />} />
 				<Route path="*" element={<NotFound />}/>
