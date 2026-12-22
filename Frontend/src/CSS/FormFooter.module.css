@@ -1,8 +1,0 @@
-footer.form {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-}
