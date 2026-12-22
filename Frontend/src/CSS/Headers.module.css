@@ -1,10 +1,13 @@
+header.nav, header.page {
+    display: flex;
+    justify-content: space-between;
+}
+
 header.nav {
     background: var(--bg-green);
     padding: var(--border-radius) 32px;
     margin-bottom: var(--spacing);
 
-    display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--spacing);
 }
