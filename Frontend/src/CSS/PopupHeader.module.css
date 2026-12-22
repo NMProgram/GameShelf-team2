@@ -1,4 +1,4 @@
-.popupHeader {
+header.popup {
     position: absolute;
     top: var(--spacing);
     right: var(--spacing);
