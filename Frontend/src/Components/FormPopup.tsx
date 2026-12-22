@@ -1,7 +1,7 @@
 import PopupDialog from "./Popup"
 import { PopupButton } from "./Buttons"
 import type React from "react"
-import FormFooter from "./FormFooter"
+import { FormFooter } from "./Footers"
 
 export default function FormPopup(props: {
     title: string,

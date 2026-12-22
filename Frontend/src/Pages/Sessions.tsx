@@ -10,7 +10,7 @@ import { SessionFormPopup } from "../Sessions/SessionFormPopup"
 import Page from "./Page";
 import CardListing from "../Cards/CardListing";
 import CardBody from "../Cards/CardBody";
-import CardFooter from "../Cards/CardFooter";
+import { CardFooter } from "../Components/Footers";
 import { CardButton } from "../Components/Buttons";
 import { CardHeader } from "../Components/Headers"
 

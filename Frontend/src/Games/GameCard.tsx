@@ -2,7 +2,7 @@ import { type Game, getImgUrl } from "../Types/Game"
 import styles from "../CSS/GameBox.module.css"
 import Card from "../Cards/Card";
 import CardBody from "../Cards/CardBody";
-import CardFooter from "../Cards/CardFooter";
+import { CardFooter } from "../Components/Footers";
 import { CardHeader } from "../Components/Headers"
 
 function PlayerIcon() {

@@ -1,4 +1,4 @@
-import FormFooter from "../Components/FormFooter"
+import { FormFooter } from "../Components/Footers"
 import PopupDialog from "../Components/Popup"
 
 export default function CardPopup(props: {

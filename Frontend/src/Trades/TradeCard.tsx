@@ -2,7 +2,7 @@ import type { TradeOffer } from "../Types/TradeOffer";
 
 import Card from "../Cards/Card";
 import CardBody from "../Cards/CardBody";
-import CardFooter from "../Cards/CardFooter";
+import { CardFooter } from "../Components/Footers";
 import { CardButton } from "../Components/Buttons";
 import { CardHeader } from "../Components/Headers"
 
