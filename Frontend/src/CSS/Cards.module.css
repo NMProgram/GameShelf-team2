@@ -13,9 +13,3 @@ section.card:hover {
     background: var(--bg-green-light);
     cursor: pointer;
 }
-
-@media (max-width: 600px) {
-    .cardListing {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    }
-}
