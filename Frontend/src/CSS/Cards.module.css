@@ -1,15 +1,14 @@
-section.card {
+li.card {
     box-sizing: border-box;
     background-color: var(--bg-green);
     display: flex;
     flex-direction: column;
     padding: var(--spacing);
-    width: 100%;
     min-height: 150px;
     border-radius: var(--border-radius);
 }
 
-section.card:hover {
+li.card:hover {
     background: var(--bg-green-light);
     cursor: pointer;
 }

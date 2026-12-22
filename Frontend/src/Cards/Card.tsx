@@ -5,8 +5,8 @@ export default function Card(props: {
     children?: React.ReactNode
 }) {
     return (
-        <section className={styles.card} onClick={props.onOpen} role="button" onKeyDown={e => e.key === "Enter" && props.onOpen()}>
+        <li className={styles.card} onClick={props.onOpen} role="button" onKeyDown={e => e.key === "Enter" && props.onOpen()}>
             {props.children}
-        </section>
+        </li>
     )
 }

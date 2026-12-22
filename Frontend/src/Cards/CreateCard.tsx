@@ -4,9 +4,9 @@ import { CreateCardButton } from "../Components/Buttons"
 
 export default function CreateCard(props: { text: string, buttonText: string, onClick: () => void }) {
     return (
-        <section className={styles.createCard}>
+        <li className={styles.createCard}>
             <h2>{props.text}</h2>
             <CreateCardButton onClick={props.onClick}>{props.buttonText}</CreateCardButton>
-        </section>
+        </li>
     )
 }

@@ -1,4 +1,4 @@
-.createCard {
+li.createCard {
     grid-column: span 2;
     background: linear-gradient(120deg, #4FA3B0 0%, #3771a1 35%, #4B926B 70%, #8FE36A 100%);
     display: flex;
@@ -9,22 +9,22 @@
     border-radius: var(--border-radius);
 }
 
-.createCard h2 {
+li.createCard h2 {
     margin: var(--spacing);
     font-size: 32px;
     color: #FFFFFF;
 }
 
 @media (max-width: 600px) {
-    .createCard {
+    li.createCard {
         grid-column: span 1;
     }
 
-    .createCard h2 {
+    li.createCard h2 {
         font-size: 24px;
     }
 
-    .createCardButton {
+    li.createCardButton {
         width: 100%;
     }
 }
