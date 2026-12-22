@@ -4,9 +4,9 @@ import styles from "../CSS/FormFooter.module.css"
 export default function FormFooter(props: { error: string | null, children: React.ReactNode }) {
     return (
         <>
-            <div className={styles.formFooter}>
+            <footer className={styles.form}>
                 {props.children}
-            </div>
+            </footer>
             <ErrorMessage value={props.error ?? null} />
         </>
     )
