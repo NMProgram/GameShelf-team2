@@ -3,14 +3,14 @@ div.field {
     background-color: transparent;
     border: none;
     padding: 0;
-    margin: 3px;
+    margin: 0.25rem;
 }
 
 div.field select:focus,
 div.field input:focus {
     outline: none;
     border-color: #FFFFFF;
-    box-shadow: 0 0 0 3px #A8E6B8;
+    box-shadow: 0 0 0 var(--border-size) #A8E6B8;
 }
 
 div.field label {
@@ -21,18 +21,18 @@ div.field label {
 }
 
 div.field input, div.field select {
-    padding: 12px var(--spacing);
+    padding: calc(var(--spacing) * 0.75) var(--spacing);
     width: 100%;
-    border: 2px solid var(--popup-highlight);
+    border: var(--border-size) solid var(--popup-highlight);
     background-color: var(--popup-input);
     color: #111111;
 }
 
 div.field input {
     box-sizing: border-box;
-    margin-top: 4px;
+    margin-top: var(--border-size);
     border-radius: calc(var(--border-radius) / 2);
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 div.field select {

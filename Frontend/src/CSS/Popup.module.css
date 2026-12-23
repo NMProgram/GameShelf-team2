@@ -1,9 +1,9 @@
 div.popup {
     position: relative;
-    width: 400px;
-    min-height: 100px;
+    width: calc(var(--spacing) * 25);
+    min-height: calc(var(--spacing) * 5);
     padding: var(--spacing);
-    padding-bottom: 72px;
+    padding-bottom: calc(var(--spacing) * 4.5);
     background-color: var(--bg-green);
     border-radius: var(--border-radius);
     text-align: left;
@@ -18,7 +18,7 @@ div.popup > aside {
 
 div.popup h2 {
     color: #FFFFFF;
-    margin: 0 0 8px 0;
+    margin: 0 0 var(--gap-size) 0;
 }
 
 div.popup h3 {

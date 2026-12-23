@@ -1,7 +1,7 @@
 .header {
     box-sizing: border-box;
     background: var(--bg-green);
-    padding: 24px 32px;
+    padding: var(--border-radius) var(--padding);
     margin-bottom: var(--spacing);
     display: flex;
     justify-content: space-between;
@@ -11,7 +11,7 @@
 }
 
 .header > a {
-    font-size: 32px;
+    font-size: var(--padding);
 }
 
 .header nav {
@@ -27,7 +27,7 @@
     justify-content: center;
     align-items: center;
     border-radius: var(--border-radius);
-    padding: 8px 24px;
+    padding: var(--gap-size) var(--border-radius);
     background-color: var(--bg-green-dark);
     transition: background-color 0.15s ease;
 }
@@ -44,7 +44,7 @@
     .header nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: var(--gap-size)
     }
 
     .header nav > a#login {

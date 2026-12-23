@@ -8,7 +8,7 @@ header.nav, header.page {
 
 header.nav {
     background: var(--bg-green);
-    padding: var(--border-radius) 32px;
+    padding: var(--border-radius) var(--padding);
     margin-bottom: var(--spacing);
 
     flex-wrap: wrap;
@@ -16,7 +16,7 @@ header.nav {
 }
 
 header.nav > a#logo {
-    font-size: 32px;
+    font-size: var(--gap-size)
 }
 
 header.card > span {
@@ -27,5 +27,5 @@ header.popup {
     position: absolute;
     top: var(--spacing);
     right: var(--spacing);
-    gap: 8px;
+    gap: var(--gap-size);
 }

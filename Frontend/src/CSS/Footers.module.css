@@ -9,5 +9,5 @@ footer.form {
     bottom: var(--spacing);
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: var(--gap-size);
 }

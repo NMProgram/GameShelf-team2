@@ -1,6 +1,6 @@
 p.error {
     color: red;
-    text-shadow: black 0.5px 0.5px;
+    text-shadow: black calc(var(--spacing) / 32) calc(var(--spacing) / 32);
     text-align: center;
     text-wrap-mode: wrap;
     margin: auto;

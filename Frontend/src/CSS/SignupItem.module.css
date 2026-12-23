@@ -1,5 +1,5 @@
 li.signup {
-    margin-bottom: 6px;
+    margin-bottom: var(--gap-size);
     color: var(--popup-text-light);
 }
 

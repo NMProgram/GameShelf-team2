@@ -11,12 +11,12 @@
 }
 
 .cardBody figure {
-    margin: 0.2rem;
+    margin: calc(var(--spacing) / 5);
     text-align: center;
 }
 
 .cardBody figure > img {
-    border: 0.1rem solid black;
+    border: var(--border-size) solid black;
     background-color: white;
     width: 100%;
     height: 100%;

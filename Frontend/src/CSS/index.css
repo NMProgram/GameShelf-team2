@@ -1,9 +1,4 @@
 :root {
-    --box-gradient: linear-gradient(45deg, darkcyan, lime);
-    --border: 0.2rem solid black;
-    --box-bg-gradient: linear-gradient(darkgrey, grey);
-    --box-size: 15vw;
-
     --bg-green: #4B926B;
     --bg-green-light: #5BA97E;
     --bg-green-dark: #2F7050;
@@ -12,28 +7,24 @@
     --popup-input: #EAF1EC;
     --popup-highlight: #C2DBCD;
 
-    --spacing: 16px;
-    --border-radius: 24px;
+    --spacing: 1rem;
+
+    --padding: calc(var(--spacing) / 2);
+    --border-radius: calc(var(--spacing) * 1.5);
+    --border-size: calc(var(--spacing) / 10);
+    --gap-size: calc(var(--spacing) * 2);
+
+    --card-min-height: calc(var(--spacing) * 9);
 }
 
 body {
     background-color: #EBF4EF;
+    margin: 0;
 }
 
 a {
     color: white;
     text-decoration: none;
-}
-
-legend {
-    font-size: large;
-    border: 0.1rem solid black;
-    border-radius: 1rem;
-    background-image: var(--box-gradient);
-    text-align: center;
-    width: 100%;
-    min-width: min-content;
-    padding: 0;
 }
 
 p, h1, h2, h3, span, label, a, button, footer {
@@ -43,9 +34,9 @@ p, h1, h2, h3, span, label, a, button, footer {
 }
 
 p {
-    font-size: 14px;
+    font-size: calc(var(--spacing) - 0.1rem)
 }
 
 main {
-    padding: 32px
+    padding: var(--padding)
 }

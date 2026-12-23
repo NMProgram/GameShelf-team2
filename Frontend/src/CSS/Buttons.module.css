@@ -3,7 +3,7 @@ button {
     justify-content: center;
     align-items: center;
 
-    padding: 8px var(--spacing);
+    padding: var(--padding);
     border: none;
     border-radius: var(--border-radius);
     background: var(--popup-highlight);
@@ -26,8 +26,8 @@ button.delete, button.close {
 }
 
 button.action, button.close {
-    width: 28px;
-    height: 28px;
+    width: calc(var(--spacing) * 1.75);
+    height: calc(var(--spacing) * 1.75);
 }
 
 button.popup:hover {
@@ -35,8 +35,8 @@ button.popup:hover {
 }
 
 button.popup {
-    padding-left: calc(var(--spacing) + 8px);
-    padding-right: calc(var(--spacing) + 8px);
+    padding-left: var(--border-radius);
+    padding-right: var(--border-radius);
     background: var(--popup-text-light);
 }
 

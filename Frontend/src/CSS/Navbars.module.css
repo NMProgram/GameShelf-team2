@@ -7,7 +7,7 @@ nav.top {
 
 nav.top > a {
     border-radius: var(--border-radius);
-    padding: 8px var(--border-radius);
+    padding: var(--padding) var(--border-radius);
     background-color: var(--bg-green-dark);
 }
 
@@ -16,12 +16,12 @@ nav.top > a:hover {
 }
 
 nav.top > a#login {
-    margin-left: 10rem;
+    margin-left: calc(var(--spacing) * 10)
 }
 
 @media (max-width: 600px) {
     nav.top {
-        gap: 4px;
+        gap: calc(var(--gap-size) / 2)
     }
 
     nav.top > a#login {
