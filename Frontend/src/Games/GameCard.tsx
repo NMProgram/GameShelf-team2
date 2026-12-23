@@ -1,9 +1,6 @@
 import { type Game, getImgUrl } from "../Types/Game"
 import styles from "../CSS/GameBox.module.css"
 import Card from "../Cards/Card";
-import CardBody from "../Cards/CardBody";
-import { CardFooter } from "../Components/Footers";
-import { CardHeader } from "../Components/Headers"
 
 function PlayerIcon() {
     return (
@@ -14,17 +11,15 @@ function PlayerIcon() {
 }
 
 export default function GameCard(props: {game: Game}) {
+    const footer: string = props.game.genres.map(g => g.name).join(', ');
     const players: string = `${props.game.minPlayers}-${props.game.maxPlayers}`;
+    const aside = <><PlayerIcon />{players}</>;
 
     return (
-        <Card onOpen={() => {}}>
-            <CardHeader title={props.game.name}><PlayerIcon />{players}</CardHeader>
-            <CardBody>
-                <figure>
-                    <img src={getImgUrl(props.game)} alt={props.game.name} />
-                </figure>
-            </CardBody>
-            <CardFooter>{props.game.genres.map(g => g.name).join(', ')}</CardFooter>
+        <Card onOpen={() => {}} title={props.game.name} aside={aside} footer={footer}>
+            <figure>
+                <img src={getImgUrl(props.game)} alt={props.game.name} />
+            </figure>
         </Card>
     )
 }

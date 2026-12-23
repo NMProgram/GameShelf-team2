@@ -1,32 +1,33 @@
-import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
-import * as gameSessionsAPI from "../API/gameSessions"
+
 import type { GameSession } from "../Types/GameSession"
-import Card from "../Cards/Card"
-import CreateCard from "../Cards/CreateCard"
+
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
+
 import Page from "./Page";
+import useLoad from "../Hooks/useLoad";
+import { getAll } from "../API/gameSessions"
+
+import Card from "../Cards/Card"
+import CreateCard from "../Cards/CreateCard"
 import CardListing from "../Cards/CardListing";
-import CardBody from "../Cards/CardBody";
-import { CardFooter } from "../Components/Footers";
 import { CardButton } from "../Components/Buttons";
-import { CardHeader } from "../Components/Headers"
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
 }
 
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
+    const title = session.title;
+    const aside = session.place;
+    const footer: string = formatDate(session.startTime);
+
     return (
-        <Card onOpen={onOpen}>
-            <CardHeader title={session.title}>{session.place}</CardHeader>
-            <CardBody>
-                <p>{session.confirmedSeats}/{session.seatCapacity}</p>
-                <CardButton onClick={onSignup}>Sign Up</CardButton>
-            </CardBody>
-            <CardFooter>{formatDate(session.startTime)}</CardFooter>
+        <Card onOpen={onOpen} title={title} aside={aside} footer={footer}>
+            <p>{session.confirmedSeats}/{session.seatCapacity}</p>
+            <CardButton onClick={onSignup}>Sign Up</CardButton>
         </Card>
     )
 }
@@ -41,7 +42,7 @@ export default function Sessions() {
         value: gameSessions,
         error,
         loading,
-    } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
+    } = useLoad<GameSession[]>(getAll, [reloadCount])
 
     if (error) {
         return <p>{error}</p>
