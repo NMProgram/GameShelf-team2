@@ -27,5 +27,5 @@ header.popup {
     position: absolute;
     top: var(--spacing);
     right: var(--spacing);
-    gap: var(--gap-size);
+    gap: var(--spacing);
 }
