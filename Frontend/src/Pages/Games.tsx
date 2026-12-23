@@ -16,7 +16,7 @@ export default function Games() {
         value: games,
         loading,
         error
-    } = useLoad(GameAPI.getAll, [])
+    } = useLoad(GameAPI.getAll, [showCreate])
 
 
     if (loading) {

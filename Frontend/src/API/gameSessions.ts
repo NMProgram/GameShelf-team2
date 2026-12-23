@@ -1,5 +1,4 @@
 import type { GameSession, GameSessionDetail } from "../Types/GameSession";
-import type { Game } from "../Types/Game";
 import type { MemberResponse } from "./members";
 
 import { baseUrl } from "./http";
@@ -19,7 +18,7 @@ type GameSessionResponse = {
 
 type SignupRequest = {
     memberID: string,
-    broughtGame: Game | null,
+    broughtGameID: string | null;
 }
 
 export type CreateSessionRequest = {

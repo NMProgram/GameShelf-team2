@@ -9,12 +9,14 @@ import * as gameAPI from "../API/games"
 
 import PopupDialog from "../Components/Popup"
 import FormPopup from "../Components/FormPopup"
-import Field from "../FormComponents/Field"
+import { SelectField } from "../FormComponents/Field"
 
 
 export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId: string, onClose: () => void, onSignup: () => void }) {
     const { user } = useAuth()
-    const [broughtGame, setBroughtGame] = useState<Game | null>(null)
+    const [broughtGame, setBroughtGameID] = useState<{id: string | null}>({
+        id: null
+    })
     const [signedUp, setSignedUp] = useState(false)
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
@@ -26,12 +28,20 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
     // This should be changed later to only Get games that the member owns.
     const { value: memberGames } = useLoad<Game[]>(gameAPI.getAll)
 
-    const postSignup = (game: Game | null) => gameSessionsAPI.signUp(sessionId, {memberID: user!.id, broughtGame: game})
-    .then(() => {
-        setSignedUp(true) 
-        onSignup()
-    })
-    .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
+    if (!session) {
+        return (
+            <PopupDialog popup={{ onClose }}>
+                <p>{error ?? "Loading session..."}</p>
+            </PopupDialog>
+        )
+    }
+
+    const postSignup = (id: string | null) => gameSessionsAPI.signUp(sessionId, { memberID: user!.id, broughtGameID: id })
+        .then(() => {
+            setSignedUp(true)
+            onSignup()
+        })
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to signup"));
 
     function handleSubmit() {
         if (!user) {
@@ -40,32 +50,15 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
         }
 
         setRuntimeError(null)
-        postSignup(broughtGame)
+        postSignup(broughtGame.id)
     }
 
-    function selectGame(id: string) {
-        const game = (memberGames ?? []).find(g => g.id == id)
-        setBroughtGame(game ?? null)
-    }
-
-    const gameInput = (id: string) =>
-        <select
-            id={id}
-            name="broughtGame"
-            value={broughtGame?.id ?? ""}
-            onChange={e => selectGame(e.target.value)}
-        >
+    const gameInput = (
+        <SelectField label="What game will you bring?" get={() => broughtGame && broughtGame.id} set={setBroughtGameID}>
             <option value="">No Game</option>
             {(memberGames ?? []).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
-        </select>
-
-    if (!session) {
-        return (
-            <PopupDialog popup={{onClose}}>
-                <p>{error ?? "Loading session..."}</p>
-            </PopupDialog>
-        )
-    }
+        </SelectField>
+    )
 
     return (
         <FormPopup
@@ -75,7 +68,7 @@ export function SessionSignupPopup({ sessionId, onClose, onSignup }: { sessionId
             onSubmit={handleSubmit}
             onClose={onClose}
         >
-            <Field label="What game will you bring?">{gameInput}</Field>
+            {gameInput}
             {signedUp && <p>You've signed up!</p>}
         </FormPopup>
     )

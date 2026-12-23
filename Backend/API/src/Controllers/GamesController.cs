@@ -32,7 +32,7 @@ public class GamesController(IGameService service) : ControllerBase
         Result<GameResponse> created = await service.AddGame(req);
         return created.Match<IActionResult>(
             succ => CreatedAtAction(nameof(FindByName), succ, succ.Name),
-            failure: err => BadRequest(err.Message)
+            failure: BadRequest
         );
     }
 

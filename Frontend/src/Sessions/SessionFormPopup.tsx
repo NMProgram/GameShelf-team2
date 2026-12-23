@@ -3,72 +3,45 @@ import { useState } from "react";
 import type { UpdateSessionRequest } from "../API/gameSessions";
 import type { GameSession } from "../Types/GameSession";
 
-import handleSubmit from "../Handlers/sessions";
-import { handleChange } from "../Utilities/ReactUtils";
+import handleSubmit from "../Handlers/sessions"
 
 import FormPopup from "../Components/FormPopup";
-import Field from "../FormComponents/Field";
+
+import { InputField, type InputProps, type HTMLValidationProps } from "../FormComponents/Field";
 
 export function SessionFormPopup(props: { onClose: () => void, onSaved: () => void, existingSession?: GameSession }) {
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
-    const [session, setSession] = useState<UpdateSessionRequest> ({
+    const [session, setSession] = useState<UpdateSessionRequest>({
         title: props.existingSession?.title ?? "",
         startTime: props.existingSession?.startTime.slice(0, 16) ?? "",
         place: props.existingSession?.place ?? "",
         seatCapacity: props.existingSession?.seatCapacity ?? 2,
     })
 
-    const titleInput = (id: string) =>
-        <input
-            id={id}
-            name="title"
-            value={session.title}
-            required
-            onChange={handleChange(setSession)}
-        />
+    const titleInput: InputProps = { type: 'text', get: () => session.title };
+    const titleValidation: HTMLValidationProps = { required: true }
 
-    const placeInput = (id: string) =>
-        <input
-            id={id}
-            name="place"
-            value={session.place}
-            required
-            onChange={handleChange(setSession)}
-        />
+    const placeInput: InputProps = { type: 'text', get: () => session.place }
+    const placeValidation: HTMLValidationProps = { required: true }
 
-    const startTimeInput = (id: string) =>
-        <input
-            type="datetime-local"
-            id={id}
-            name="startTime"
-            value={session.startTime}
-            required
-            onChange={handleChange(setSession)}
-        />
+    const startTimeInput: InputProps = { type: 'datetime-local', get: () => session.startTime }
+    const startTimeValidation: HTMLValidationProps = { required: true }
 
-    const seatCapacityInput = (id: string) =>
-        <input
-            type="number"
-            id={id}
-            name="seatCapacity"
-            value={session.seatCapacity}
-            required
-            min={2}
-            onChange={handleChange(setSession)}
-        />
+    const seatCapacityInput: InputProps = { type: 'number', get: () => session.seatCapacity }
+    const seatCapacityValidation: HTMLValidationProps = { required: true, min: 2 }
 
     return (
         <FormPopup
             title={props.existingSession ? "Edit Session" : "Create Session"}
             buttonText={props.existingSession ? "Update" : "Create"}
             error={runtimeError}
-            onSubmit={handleSubmit({...props, session, setRuntimeError})}
+            onSubmit={handleSubmit({ ...props, session, setRuntimeError })}
             onClose={props.onClose}
         >
-            <Field label="Title: ">{titleInput}</Field>
-            <Field label="Place: ">{placeInput}</Field>
-            <Field label="Start Time: ">{startTimeInput}</Field>
-            <Field label="Seats: ">{seatCapacityInput}</Field>
+            <InputField setter={setSession} input={titleInput} validation={titleValidation}>Title: </InputField>
+            <InputField setter={setSession} input={placeInput} validation={placeValidation}>Place: </InputField>
+            <InputField setter={setSession} input={startTimeInput} validation={startTimeValidation}>Start Time: </InputField>
+            <InputField setter={setSession} input={seatCapacityInput} validation={seatCapacityValidation}>Seats: </InputField>
         </FormPopup>
     )
 }

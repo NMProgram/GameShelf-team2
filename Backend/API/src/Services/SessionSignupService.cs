@@ -41,7 +41,7 @@ public class SessionSignupService : ISessionSignupService
             return Result.Failure<SignupResult>("You're already signed up!");
         }
 
-        Game? game = request.BroughtGame is null ? null : await _games.FirstAsync(g => g.ID == request.BroughtGame.ID);
+        Game? game = request.BroughtGameID is null ? null : await _games.FirstAsync(g => g.ID == request.BroughtGameID);
 
         int signupCount = session.Signups.Count;
 
