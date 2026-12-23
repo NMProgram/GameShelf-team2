@@ -4,6 +4,7 @@ import type { UpdateSessionRequest } from "../API/gameSessions";
 import type { GameSession } from "../Types/GameSession";
 
 import handleSubmit from "../Handlers/sessions";
+import { handleChange } from "../Utilities/ReactUtils";
 
 import FormPopup from "../Components/FormPopup";
 import Field from "../FormComponents/Field";
@@ -23,7 +24,7 @@ export function SessionFormPopup(props: { onClose: () => void, onSaved: () => vo
             name="title"
             value={session.title}
             required
-            onChange={e => setSession({ ...session, title: e.target.value })}
+            onChange={handleChange(setSession)}
         />
 
     const placeInput = (id: string) =>
@@ -32,7 +33,7 @@ export function SessionFormPopup(props: { onClose: () => void, onSaved: () => vo
             name="place"
             value={session.place}
             required
-            onChange={e => setSession({ ...session, place: e.target.value })}
+            onChange={handleChange(setSession)}
         />
 
     const startTimeInput = (id: string) =>
@@ -42,7 +43,7 @@ export function SessionFormPopup(props: { onClose: () => void, onSaved: () => vo
             name="startTime"
             value={session.startTime}
             required
-            onChange={e => setSession({ ...session, startTime: e.target.value })}
+            onChange={handleChange(setSession)}
         />
 
     const seatCapacityInput = (id: string) =>
@@ -53,7 +54,7 @@ export function SessionFormPopup(props: { onClose: () => void, onSaved: () => vo
             value={session.seatCapacity}
             required
             min={2}
-            onChange={e => setSession({ ...session, seatCapacity: Number(e.target.value) })}
+            onChange={handleChange(setSession)}
         />
 
     return (
