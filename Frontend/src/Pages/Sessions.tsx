@@ -85,7 +85,7 @@ export default function Sessions() {
             </CardListing>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} onUpdate={refreshPage} />
+                <SessionPopup sessionId={selectedId} reloadState={[reloadCount, refreshPage]} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} />
             )}
 
             {selectedSignupId && (

@@ -14,9 +14,9 @@ import SessionAside from "./SessionAside";
 import SignupList from "./SignupList";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 
-export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
+export function SessionPopup({ sessionId, reloadState, onDelete, onClose, onSignup}: { sessionId: string, reloadState: [number, () => void], onDelete: () => void, onClose: () => void, onSignup: () => void }) {
     const { user } = useAuth()
-    const [reloadCount, setReloadCount] = useState(0)
+    const [reloadCount, refresh] = reloadState;
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [editing, setEditing] = useState(false)
 
@@ -45,17 +45,14 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
 
     function handleRemoveSignup() {
         gameSessionsAPI.removeSignup(sessionId, user!.id)
-            .then(() => {
-                setReloadCount(count => count + 1);
-                onRemoveSignup();
-            })
+            .then(refresh)
             .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
     }
 
     function handleDelete() {
         gameSessionsAPI.deleteSession(sessionId)
             .then(() => {
-                setReloadCount(count => count + 1);
+                refresh();
                 onDelete();
             })
             .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to delete session"))
@@ -70,8 +67,7 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
                 onClose={() => setEditing(false)}
                 onSaved={() => {
                     setEditing(false)
-                    setReloadCount(count => count + 1)
-                    onUpdate()
+                    refresh()
                 }}
             />
         )
