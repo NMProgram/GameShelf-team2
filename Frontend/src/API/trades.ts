@@ -8,3 +8,10 @@ export async function getAll(): Promise<TradeOffer[]> {
         async response => await response.json()
     )
 }
+
+export async function getByID(id: string): Promise<TradeOffer | null> {
+    return await fetchAPI(
+        `${baseUrl}/api/tradeOffers/${id}`,
+        async r => await r.json()
+    )
+}

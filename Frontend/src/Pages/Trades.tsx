@@ -9,9 +9,11 @@ import type { TradeOffer } from "../Types/TradeOffer";
 import TradeCard from "../Trades/TradeCard";
 
 import ErrorMessage from "../FormComponents/ErrorMessage";
+import { TradePopup } from "../Trades/TradePopup";
 
 export default function Trades() {
     const [refresh, setRefresh] = useState<number>(0);
+    const [selectedTrade, setSelectedTrade] = useState<string | null>(null);
     const { value: offers, error, loading } = useLoad(offerAPI.getAll, [refresh])
 
     if (loading) {
@@ -25,12 +27,19 @@ export default function Trades() {
     const handleRefresh = () => setRefresh(c => c + 1);
 
     const toCard = (offer: TradeOffer) => (
-        <TradeCard key={offer.sender.id} offer={offer} onOpen={handleRefresh} />
+        <TradeCard key={offer.sender.id} offer={offer} onOpen={() => setSelectedTrade(offer.id)} />
     )
 
     return (
         <Page header="Trades">
             <CardListing fallback="No Trades Found" items={offers ?? []} toCard={toCard} />
+            {selectedTrade && (
+                <TradePopup 
+                    tradeID={selectedTrade} 
+                    reloadState={[refresh, handleRefresh]} 
+                    onClose={() => setSelectedTrade(null)} 
+                />
+            )}
         </Page>
     )
 }
