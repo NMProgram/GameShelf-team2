@@ -10,13 +10,13 @@ function PlayerIcon() {
     );
 }
 
-export default function GameCard(props: {game: Game}) {
+export default function GameCard(props: {game: Game, onOpen: () => void}) {
     const footer: string = props.game.genres.map(g => g.name).join(', ');
     const players: string = `${props.game.minPlayers}-${props.game.maxPlayers}`;
     const aside = <><PlayerIcon />{players}</>;
 
     return (
-        <Card onOpen={() => {}} title={props.game.name} aside={aside} footer={footer}>
+        <Card onOpen={props.onOpen} title={props.game.name} aside={aside} footer={footer}>
             <figure>
                 <img src={getImgUrl(props.game)} alt={props.game.name} />
             </figure>

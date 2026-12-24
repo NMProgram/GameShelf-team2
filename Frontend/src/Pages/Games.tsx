@@ -8,15 +8,18 @@ import Page from "../Pages/Page";
 import ErrorMessage from "../FormComponents/ErrorMessage";
 import GameForm from "../Games/GameForm";
 import { useState } from "react";
+import { GamePopup } from "../Games/GamePopup";
 
 export default function Games() {
     const [showCreate, setShowCreate] = useState<boolean>(false);
+    const [selected, setSelected] = useState<Game | null>(null);
+    const [refresh, setRefresh] = useState<number>(0);
 
     const {
         value: games,
         loading,
         error
-    } = useLoad(GameAPI.getAll, [showCreate])
+    } = useLoad(GameAPI.getAll, [refresh])
 
 
     if (loading) {
@@ -27,7 +30,7 @@ export default function Games() {
         return <ErrorMessage value={error} />
     }
 
-    const toCard = (game: Game) => <GameCard key={game.id} game={game} />;
+    const toCard = (game: Game) => <GameCard key={game.id} game={game} onOpen={() => setSelected(game)} />;
 
     return (
         <Page header="Games">
@@ -35,7 +38,14 @@ export default function Games() {
                 <CreateCard text="New Game" buttonText="Create" onClick={() => setShowCreate(true)} />
             </CardListing>
 
-            {showCreate && <GameForm onClose={() => setShowCreate(false)} />}
+            {selected && <GamePopup
+                gameName={selected.name}
+                reloadState={[refresh, () => setRefresh(c => c + 1)]}
+                onDelete={() => setRefresh(c => c + 1)}
+                onClose={() => setSelected(null)}
+            />}
+
+            {showCreate && <GameForm onClose={() => { setShowCreate(false); setRefresh(c => c + 1); }} />}
         </Page>
     )
 }

@@ -83,3 +83,21 @@ export async function deleteGame(name: string): Promise<void>
         }
     );
 }
+
+export async function updateGame(game: GameRequest): Promise<Game> {
+
+    const options: RequestInit = {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(game)
+    }
+
+    return await fetchAPI(
+        `${baseUrl}/api/games/${encodeURIComponent(game.name)}`,
+        async response => {
+            const raw: GameResponse = await response.json();
+            return toGame(raw);
+        },
+        options
+    )
+}

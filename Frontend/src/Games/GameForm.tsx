@@ -12,19 +12,20 @@ import * as gameAPI from "../API/games"
 import { range } from "../Utilities/ArrayUtils";
 import FormPopup from "../Components/FormPopup";
 import { useAuth } from "../Hooks/useAuth";
+import type { Game } from "../Types/Game";
 
-export default function GameForm(props: { onClose: () => void }) {
+export default function GameForm(props: { current?: Game, onSaved?: () => void, onClose: () => void }) {
     const { user } = useAuth();
     const { value: genres } = useLoad<Genre[]>(genreAPI.getAll);
 
     const [game, setGame] = useState<GameRequest>({
-        name: "",
-        publisher: "",
-        releaseYear: 1900,
-        genres: [],
-        minPlayers: 1,
-        maxPlayers: 2,
-        description: null
+        name: props.current?.name ?? "",
+        publisher: props.current?.publisher ?? "",
+        releaseYear: props.current?.releaseYear ?? 1990,
+        genres: props.current?.genres.map(g => g.name) ?? [],
+        minPlayers: props.current?.minPlayers ?? 1,
+        maxPlayers: props.current?.maxPlayers ?? 2,
+        description: props.current?.description ?? ""
     })
 
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
@@ -46,8 +47,12 @@ export default function GameForm(props: { onClose: () => void }) {
     }
 
     const postGame = (game: GameRequest) => gameAPI.addGame(game)
-        .then(props.onClose)
+        .then(props.onSaved)
         .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to add game."));
+
+    const putGame = (game: GameRequest) => gameAPI.updateGame(game)
+        .then(props.onSaved)
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to update game."))
 
     function handleSubmit() {
         const runtimeError: string | null = getRuntimeError(game);
@@ -55,7 +60,13 @@ export default function GameForm(props: { onClose: () => void }) {
             setRuntimeError(runtimeError);
             return;
         }
-        postGame(game);
+
+        if (props.current) {
+            putGame(game);
+        }
+        else {
+            postGame(game);
+        }
     };
 
     const titleInput: InputProps = { type: 'text', get: () => game.name };

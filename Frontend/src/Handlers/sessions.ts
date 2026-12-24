@@ -1,11 +1,11 @@
 import type { UpdateSessionRequest } from "../API/gameSessions";
 import type { GameSession } from "../Types/GameSession";
 import type { MemberResponse } from "../API/members";
-import { useAuth } from "../Hooks/useAuth";
 import * as gameSessionAPI from "../API/gameSessions"
 
 type HandleSessionProps = {
     session: UpdateSessionRequest, 
+    user: MemberResponse | null,
     onSaved: () => void, 
     setRuntimeError: (err: string) => void, 
     existingSession?: GameSession | undefined
@@ -24,12 +24,10 @@ function getRuntimeError(props: HandleSessionProps & { user: MemberResponse | nu
 }
 
 const handleError = (setError: (err: string) => void) => 
-        (reason: any) => setError(reason instanceof Error ? reason.message : "Failed to process request.");
+        (reason: unknown) => setError(reason instanceof Error ? reason.message : "Failed to process request.");
 
 export default function handleSubmit(props: HandleSessionProps) {
-    const { user } = useAuth();
-
-    const postSession = (session: UpdateSessionRequest) => gameSessionAPI.create({...session, hostID: user!.id, })
+    const postSession = (session: UpdateSessionRequest) => gameSessionAPI.create({...session, hostID: props.user!.id, })
         .then(props.onSaved)
         .catch(handleError(props.setRuntimeError));
 
@@ -38,7 +36,7 @@ export default function handleSubmit(props: HandleSessionProps) {
         .catch(handleError(props.setRuntimeError));
 
     return function handleSubmit() {
-        const runtimeError = getRuntimeError({...props, user})
+        const runtimeError = getRuntimeError({...props, user: props.user})
         if (runtimeError) {
             props.setRuntimeError(runtimeError)
             return

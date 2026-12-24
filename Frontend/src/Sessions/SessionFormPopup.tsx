@@ -8,8 +8,10 @@ import handleSubmit from "../Handlers/sessions"
 import FormPopup from "../Components/FormPopup";
 
 import { InputField, type InputProps, type HTMLValidationProps } from "../FormComponents/Field";
+import { useAuth } from "../Hooks/useAuth";
 
 export function SessionFormPopup(props: { onClose: () => void, onSaved: () => void, existingSession?: GameSession }) {
+    const { user } = useAuth(); 
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [session, setSession] = useState<UpdateSessionRequest>({
         title: props.existingSession?.title ?? "",
@@ -35,7 +37,7 @@ export function SessionFormPopup(props: { onClose: () => void, onSaved: () => vo
             title={props.existingSession ? "Edit Session" : "Create Session"}
             buttonText={props.existingSession ? "Update" : "Create"}
             error={runtimeError}
-            onSubmit={handleSubmit({ ...props, session, setRuntimeError })}
+            onSubmit={handleSubmit({ ...props, session, setRuntimeError, user: user })}
             onClose={props.onClose}
         >
             <InputField setter={setSession} input={titleInput} validation={titleValidation}>Title: </InputField>
