@@ -6,6 +6,8 @@ using Backend.Models;
 using Backend.Repos;
 using Backend.Services;
 
+using Bogoware.Monads;
+
 using Moq;
 
 public class TradeOfferServiceTests
@@ -29,7 +31,7 @@ public class TradeOfferServiceTests
         ICollection<TradeOfferResponse> foundOffers = await service.GetAll();
 
         // Then
-        Assert.Equal(offers.Select(TradeConverter.ToOfferResponse), foundOffers);
+        Assert.Equal(offers.Select(TradeConverter.ToOfferResponse).ToArray(), foundOffers);
     }
 
     [Fact]
@@ -46,5 +48,48 @@ public class TradeOfferServiceTests
 
         // Then
         Assert.Empty(foundOffers);
+    }
+
+    [Fact]
+    public async Task GetByID_Found_ReturnsSuccessWithOffer()
+    {
+        // Setup
+        TradeOffer offer = TradeOfferFactory.TresZapToViva;
+        Guid id = offer.ID;
+
+        _mock.Setup(r => r.FirstAsync(o => o.ID == id, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame))
+            .ReturnsAsync(offer)
+            .Verifiable();
+
+        // Given
+        TradeOfferService service = new TradeOfferService(_mock.Object);
+
+        // When
+        Result<TradeOfferResponse> result = await service.GetByID(offer.ID);
+
+        // Then
+        _mock.Verify();
+        Assert.True(result.IsSuccess);
+        Assert.Equal(TradeConverter.ToOfferResponse(offer), result.Value);
+    }
+
+    [Fact]
+    public async Task GetByID_NotFound_ReturnsFailure()
+    {
+        // Setup
+        Guid id = default;
+        _mock.Setup(r => r.FirstAsync(o => o.ID == id, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame))
+            .ReturnsAsync(default(TradeOffer))
+            .Verifiable();
+
+        // Given
+        TradeOfferService service = new TradeOfferService(_mock.Object);
+
+        // When
+        Result<TradeOfferResponse> result = await service.GetByID(id);
+
+        // Then
+        _mock.Verify();
+        Assert.False(result.IsSuccess);
     }
 }
