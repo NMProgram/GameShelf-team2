@@ -7,7 +7,7 @@ div.popup {
     background-color: var(--bg-green);
     border-radius: var(--border-radius);
     text-align: left;
-    color: #A5A5A5;
+    color: #c6c6c6;
 }
 
 div.popup > aside {

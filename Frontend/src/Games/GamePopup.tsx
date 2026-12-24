@@ -78,8 +78,14 @@ export function GamePopup({ gameName, reloadState, onDelete, onClose }: { gameNa
             error={runtimeError}
             onClose={onClose}
         >
+            <h3>Released In</h3>
+            <p>{game.releaseYear}</p>
+
             <h3>Description</h3>
             <p>{game.description}</p>
+
+            <h3>Player Count</h3>
+            <p>{game.minPlayers} - {game.maxPlayers}</p>
         </CardPopup>
     )
 }
