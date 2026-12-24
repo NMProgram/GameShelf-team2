@@ -4,6 +4,7 @@ using Bogoware.Monads;
 
 using DTOs;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 using Services;
@@ -36,6 +37,7 @@ public class GamesController(IGameService service) : ControllerBase
         );
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{name}")]
     public async Task<IActionResult> DeleteByName(string name)
     {
@@ -43,6 +45,7 @@ public class GamesController(IGameService service) : ControllerBase
         return exists ? NoContent() : NotFound(Result.From($"Game `{name}` does not exist."));
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{name}")]
     public async Task<IActionResult> Update(string name, GameRequest req)
     {
