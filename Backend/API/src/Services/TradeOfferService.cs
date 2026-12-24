@@ -26,7 +26,7 @@ public class TradeOfferService : ITradeOfferService
     {
         Maybe<TradeOffer> offer = await _repo.FirstAsync(o => o.ID == id, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame);
         return offer.Match(
-            some => TradeConverter.ToOfferResponse(some), 
+            some => TradeConverter.ToOfferResponse(some),
             () => Result.Failure<TradeOfferResponse>("No Trade with ID {id} was found.")
         );
     }

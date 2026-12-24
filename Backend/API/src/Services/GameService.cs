@@ -60,7 +60,7 @@ public class GameService : IGameService
     {
         Maybe<Game> game = await _games.FirstAsync(Find(req.Name));
         ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.Name));
-        
+
         async Task<Result<GameResponse>> OnSome(Game some)
         {
             some.Name = req.Name;

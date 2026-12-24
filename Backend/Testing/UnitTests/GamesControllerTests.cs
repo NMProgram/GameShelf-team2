@@ -145,7 +145,7 @@ public class GamesControllerTests
         _service.Setup(s => s.FindByName(req.Name))
             .ReturnsAsync(response)
             .Verifiable();
-    
+
         _service.Setup(s => s.UpdateGame(req))
             .ReturnsAsync(response)
             .Verifiable();

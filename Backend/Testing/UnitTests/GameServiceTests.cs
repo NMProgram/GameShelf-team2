@@ -101,7 +101,7 @@ public class GameServiceTests
         _games.Setup(mock => mock.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower())))
             .ReturnsAsync(game)
             .Verifiable();
-        
+
         _genres.Setup(mock => mock.ManyAsync(g => req.Genres.Contains(g.Name))).ReturnsAsync([]);
 
         // Given
