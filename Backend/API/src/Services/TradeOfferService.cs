@@ -16,7 +16,7 @@ public class TradeOfferService : ITradeOfferService
 
     public async Task<ICollection<TradeOfferResponse>> GetAll()
     {
-        ICollection<TradeOffer> offers = await _repo.ManyAsync(_ => true);
+        ICollection<TradeOffer> offers = await _repo.ManyAsync(_ => true, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame);
         return [.. offers.Select(TradeConverter.ToOfferResponse)];
     }
 }

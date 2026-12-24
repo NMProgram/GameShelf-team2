@@ -16,7 +16,7 @@ public class GamesControllerTests
     private readonly Mock<IGameService> _service = new();
 
     [Fact]
-    public async Task FindByName_WhenFound_ReturnsOKResultWithGame()
+    public async Task FindByName_ReturnsOKResultWithGame()
     {
         // Setup
         GameResponse expResponse = new GameResponse() { Name = "ValidName" };
@@ -31,22 +31,6 @@ public class GamesControllerTests
         // Then
         OkObjectResult result = Assert.IsType<OkObjectResult>(response);
         Assert.Equal(expResponse, result.Value);
-    }
-
-    [Fact]
-    public async Task FindAll_NotFound_ReturnsNoContent()
-    {
-        // Setup
-        _service.Setup(s => s.GetAllGames()).ReturnsAsync([]);
-
-        // Given
-        GamesController ctr = new GamesController(_service.Object);
-
-        // When
-        IActionResult result = await ctr.FindAll();
-
-        // Then
-        Assert.IsType<NoContentResult>(result);
     }
 
     [Fact]
@@ -75,7 +59,7 @@ public class GamesControllerTests
     {
         // Setup
         string name = "lorem ipsum";
-        string error = "Some error";
+        Error error = new LogicError("Some error");
         _service.Setup(s => s.FindByName(name)).ReturnsAsync(Result.Failure<GameResponse>(error));
 
         // Given

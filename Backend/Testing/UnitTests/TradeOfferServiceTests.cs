@@ -17,10 +17,10 @@ public class TradeOfferServiceTests
     {
         // Setup
         TradeOffer[] offers = [
-            new TradeOffer { OfferGame = GameFactory.Cardguard, ReceiveGame = GameFactory.Viva, TimeOffered = DateTimeOffset.MaxValue },
-            new TradeOffer { OfferGame = GameFactory.TresZap, ReceiveGame = GameFactory.Cardguard, TimeOffered = DateTimeOffset.MinValue}
+            new TradeOffer { Sender = MemberFactory.Anna, OfferGame = GameFactory.Cardguard, ReceiveGame = GameFactory.Viva, TimeOffered = DateTimeOffset.MaxValue },
+            new TradeOffer { Sender = MemberFactory.John, OfferGame = GameFactory.TresZap, ReceiveGame = GameFactory.Cardguard, TimeOffered = DateTimeOffset.MinValue}
         ];
-        _mock.Setup(r => r.ManyAsync(_ => true)).ReturnsAsync(offers);
+        _mock.Setup(r => r.ManyAsync(_ => true, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame)).ReturnsAsync(offers);
 
         // Given
         TradeOfferService service = new TradeOfferService(_mock.Object);
@@ -36,7 +36,7 @@ public class TradeOfferServiceTests
     public async Task GetAll_Nothing_ReturnsEmptyArray()
     {
         // Setup
-        _mock.Setup(r => r.ManyAsync(_ => true)).ReturnsAsync([]);
+        _mock.Setup(r => r.ManyAsync(_ => true, t => t.Sender, t => t.OfferGame, t => t.ReceiveGame)).ReturnsAsync([]);
 
         // Given
         TradeOfferService service = new TradeOfferService(_mock.Object);

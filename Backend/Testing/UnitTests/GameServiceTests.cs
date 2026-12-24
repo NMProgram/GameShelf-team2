@@ -1,5 +1,6 @@
 ﻿namespace Testing;
 
+using Backend.Contexts.Factories;
 using Backend.DTOs;
 using Backend.Models;
 using Backend.Repos;
@@ -87,6 +88,47 @@ public class GameServiceTests
 
         // Then
         Assert.False(success);
+        _games.Verify(g => g.SaveAsync(), Times.Never());
+    }
+
+    [Fact]
+    public async Task UpdateGame_Found_ReturnsSuccessWithUpdatedGame()
+    {
+        // Setup
+        Game game = GameFactory.TresZap;
+        GameRequest req = new GameRequest { Name = game.Name };
+        string name = req.Name;
+        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()), g => g.Genres))
+            .ReturnsAsync(game)
+            .Verifiable();
+
+        // Given
+        GameService service = new GameService(_games.Object, _genres.Object);
+
+        // When
+        Result<GameResponse> result = await service.UpdateGame(req);
+
+        // Then
+        _games.Verify();
+        _games.Verify(g => g.SaveAsync(), Times.Once());
+        Assert.True(result.IsSuccess);
+    }
+
+    [Fact]
+    public async Task UpdateGame_NotFound_ReturnsFailure()
+    {
+        // Setup
+        string name = "Nothing";
+        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()))).ReturnsAsync(default(Game));
+
+        // Given
+        GameService service = new GameService(_games.Object, _genres.Object);
+
+        // When
+        Result<GameResponse> result = await service.UpdateGame(new GameRequest());
+
+        // Then
+        Assert.False(result.IsSuccess);
         _games.Verify(g => g.SaveAsync(), Times.Never());
     }
 }

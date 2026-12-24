@@ -9,7 +9,8 @@ public static class MemberFactory
         Name = "qiqi",
         Password = "JSKDDJKJIOJIOJIO",
         Email = "some@email.com",
-        RoleID = RoleFactory.Member.ID
+        RoleID = RoleFactory.Member.ID,
+        Role = RoleFactory.Member,
     };
 
     public static readonly Member John = new Member
@@ -17,7 +18,8 @@ public static class MemberFactory
         Name = "John",
         Password = "IHateThis",
         Email = "no@gmail.com",
-        RoleID = RoleFactory.Member.ID
+        RoleID = RoleFactory.Member.ID,
+        Role = RoleFactory.Member
     };
 
     public static readonly Member Anna = new Member
@@ -25,6 +27,7 @@ public static class MemberFactory
         Name = "Anna",
         Password = "Admin123",
         Email = "admin@gmail.com",
-        RoleID = RoleFactory.Admin.ID
+        RoleID = RoleFactory.Admin.ID,
+        Role = RoleFactory.Admin
     };
 }

@@ -16,14 +16,14 @@ public class GamesController(IGameService service) : ControllerBase
     public async Task<IActionResult> FindByName(string name)
     {
         Result<GameResponse> result = await service.FindByName(name);
-        return result.Match<IActionResult>(successful: Ok, failure: err => NotFound(err.Message));
+        return result.Match<IActionResult>(successful: Ok, failure: NotFound);
     }
 
     [HttpGet]
     public async Task<IActionResult> FindAll()
     {
         ICollection<GameResponse> games = await service.GetAllGames();
-        return games.Count == 0 ? NoContent() : Ok(games);
+        return Ok(games);
     }
 
     [HttpPost]
@@ -40,7 +40,7 @@ public class GamesController(IGameService service) : ControllerBase
     public async Task<IActionResult> DeleteByName(string name)
     {
         bool exists = await service.DeleteByName(name);
-        return exists ? NoContent() : NotFound($"Game `{name}` does not exist.");
+        return exists ? NoContent() : NotFound(Result.From($"Game `{name}` does not exist."));
     }
 
 }
