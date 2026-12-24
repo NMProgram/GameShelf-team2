@@ -5,15 +5,13 @@ import * as tradeAPI from "../API/trades"
 import PopupDialog from "../Components/Popup"
 import CardPopup from "../Cards/CardPopup"
 import type { TradeOffer } from "../Types/TradeOffer";
-import { formatTime } from "./TradeCard";
+import { formatTime } from "../Utilities/dateTimeUtils";
 
 export function TradePopup({ tradeID, reloadState, onClose }: { tradeID: string, reloadState: [number, () => void], onClose: () => void }) {
-    const [reloadCount, _] = reloadState;
-
     const {
         value: trade,
         error,
-    } = useLoad<TradeOffer | null>(() => tradeAPI.getByID(tradeID), [tradeID, reloadCount])
+    } = useLoad<TradeOffer | null>(() => tradeAPI.getByID(tradeID), [tradeID, reloadState[0]])
 
     if (error) {
         return (

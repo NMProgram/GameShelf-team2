@@ -1,8 +1,7 @@
 import type { TradeOffer } from "../Types/TradeOffer";
 
 import Card from "../Cards/Card";
-
-export const formatTime = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+import { formatTime } from "../Utilities/dateTimeUtils";
 
 export default function TradeCard(props: { offer: TradeOffer, onOpen: () => void }) {
     const title: string = `${props.offer.offerGame.name} → ${props.offer.receiveGame.name}`;
