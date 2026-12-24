@@ -98,9 +98,11 @@ public class GameServiceTests
         Game game = GameFactory.TresZap;
         GameRequest req = new GameRequest { Name = game.Name };
         string name = req.Name;
-        _games.Setup(g => g.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower()), g => g.Genres))
+        _games.Setup(mock => mock.FirstAsync(g => g.Name.ToLower().Equals(name.ToLower())))
             .ReturnsAsync(game)
             .Verifiable();
+        
+        _genres.Setup(mock => mock.ManyAsync(g => req.Genres.Contains(g.Name))).ReturnsAsync([]);
 
         // Given
         GameService service = new GameService(_games.Object, _genres.Object);

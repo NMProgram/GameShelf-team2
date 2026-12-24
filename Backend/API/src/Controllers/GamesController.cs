@@ -43,4 +43,17 @@ public class GamesController(IGameService service) : ControllerBase
         return exists ? NoContent() : NotFound(Result.From($"Game `{name}` does not exist."));
     }
 
+    [HttpPut("{name}")]
+    public async Task<IActionResult> Update(string name, GameRequest req)
+    {
+        Result<GameResponse> found = await service.FindByName(name);
+        if (found.IsFailure)
+        {
+            return await AddGame(req);
+        }
+
+        Result<GameResponse> updated = await service.UpdateGame(req);
+        return updated.Match<IActionResult>(Ok, BadRequest);
+    }
+
 }

@@ -58,7 +58,8 @@ public class GameService : IGameService
 
     public async Task<Result<GameResponse>> UpdateGame(GameRequest req)
     {
-        Maybe<Game> game = await _games.FirstAsync(Find(req.Name), g => g.Genres);
+        Maybe<Game> game = await _games.FirstAsync(Find(req.Name));
+        ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.Name));
         
         async Task<Result<GameResponse>> OnSome(Game some)
         {
@@ -68,12 +69,13 @@ public class GameService : IGameService
             some.MinPlayers = req.MinPlayers;
             some.MaxPlayers = req.MaxPlayers;
             some.Description = req.Description;
+            some.Genres = genres;
             await _games.SaveAsync();
 
             return Result.Success(ToResponse(some));
         }
 
-        Result<GameResponse> OnNone() => Result.Failure<GameResponse>($"No Game with the name `{req.Name}` was found.");
+        Result<GameResponse> OnNone() => Result.Failure<GameResponse>("The game must exist to be updated.");
 
         return await game.Match(OnSome, OnNone);
     }

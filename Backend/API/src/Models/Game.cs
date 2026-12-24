@@ -10,6 +10,6 @@ public class Game
     public int MaxPlayers { get; set; } = 1;
     public string? Description { get; set; }
 
-    public ICollection<Genre> Genres { get; init; } = [];
+    public ICollection<Genre> Genres { get; set; } = [];
     public ICollection<GameGenre> GameGenres { get; init; } = [];
 }
