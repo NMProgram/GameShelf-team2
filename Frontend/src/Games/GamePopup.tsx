@@ -35,7 +35,7 @@ export function GamePopup({ gameName, reloadState, onDelete, onClose }: { gameNa
     if (!game) {
         return (
             <PopupDialog popup={{ onClose }}>
-                <p>{"Loading session..."}</p>
+                <p>{"Loading game..."}</p>
             </PopupDialog>
         )
     }
