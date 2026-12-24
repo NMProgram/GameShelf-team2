@@ -1,5 +1,7 @@
 namespace Backend.Controllers;
 
+using Bogoware.Monads;
+
 using DTOs;
 
 using Microsoft.AspNetCore.Mvc;
@@ -22,5 +24,12 @@ public class TradeOffersController : ControllerBase
     {
         ICollection<TradeOfferResponse> response = await _service.GetAll();
         return response.Count == 0 ? NoContent() : Ok(response);
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetByID(Guid id)
+    {
+        Result<TradeOfferResponse> response = await _service.GetByID(id);
+        return response.Match<IActionResult>(Ok, NotFound);
     }
 }

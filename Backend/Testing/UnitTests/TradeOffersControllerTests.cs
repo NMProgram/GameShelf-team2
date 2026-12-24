@@ -5,6 +5,8 @@ using Backend.Controllers;
 using Backend.DTOs;
 using Backend.Services;
 
+using Bogoware.Monads;
+
 using Microsoft.AspNetCore.Mvc;
 
 using Moq;
@@ -48,5 +50,43 @@ public class TradeOffersControllerTests
 
         // Then
         Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public async Task GetByID_Found_ReturnsOK()
+    {
+        // Setup
+        TradeOfferResponse response = TradeConverter.ToOfferResponse(TradeOfferFactory.TresZapToViva);
+        _mock.Setup(s => s.GetByID(response.ID)).ReturnsAsync(response);
+
+        // Given
+        TradeOffersController ctr = new TradeOffersController(_mock.Object);
+
+        // When
+        IActionResult result = await ctr.GetByID(response.ID);
+
+        // Then
+        Assert.IsType<OkObjectResult>(result);
+    }
+
+    [Fact]
+    public async Task GetByID_NotFound_ReturnsNotFoundWithError()
+    {
+        // Setup
+        Error err = new LogicError("Error");
+        _mock.Setup(s => s.GetByID(It.IsAny<Guid>()))
+            .ReturnsAsync(Result.Failure<TradeOfferResponse>(err))
+            .Verifiable();
+
+        // Given
+        TradeOffersController ctr = new TradeOffersController(_mock.Object);
+
+        // When
+        IActionResult result = await ctr.GetByID(default);
+
+        // Then
+        _mock.Verify();
+        var response = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Equal(err, response.Value);
     }
 }
