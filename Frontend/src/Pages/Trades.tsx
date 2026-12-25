@@ -27,7 +27,7 @@ export default function Trades() {
     const handleRefresh = () => setRefresh(c => c + 1);
 
     const toCard = (offer: TradeOffer) => (
-        <TradeCard key={offer.sender.id} offer={offer} onOpen={() => setSelectedTrade(offer.id)} />
+        <TradeCard key={offer.id} offer={offer} onOpen={() => setSelectedTrade(offer.id)} />
     )
 
     return (
