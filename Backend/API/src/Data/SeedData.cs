@@ -34,13 +34,18 @@ public static class SeedData
             new GameGenre { GameID = tresZap.ID, GenreID = strategy.ID }
         ];
 
+        // Trades
+
+        TradeOffer offer1 = TradeOfferFactory.TresZapToViva;
+        TradeOffer offer2 = TradeOfferFactory.VivaToCardguard;
+
         // Members
 
-        Role member = new Role { Name = "Member" };
-        Role admin = new Role { Name = "Admin" };
-        Member qiqi = new Member { Name = "qiqi", Password = "JSKDDJKJIOJIOJIO", Email = "some@email.com", Role = member };
-        Member john = new Member { ID = Guid.Parse("c0000000-0000-0000-0000-000000000001"), Name = "John", Password = "IHateThis", Email = "no@gmail.com", Role = member };
-        Member anna = new Member { Name = "Anna", Password = "Admin123", Email = "admin@gmail.com", Role = admin };
+        Role member = RoleFactory.Member;
+        Role admin = RoleFactory.Admin;
+        Member qiqi = MemberFactory.Qiqi;
+        Member john = MemberFactory.John;
+        Member anna = MemberFactory.Anna;
         qiqi.Password = new PasswordHasher<Member>().HashPassword(qiqi, qiqi.Password);
         john.Password = new PasswordHasher<Member>().HashPassword(john, john.Password);
         anna.Password = new PasswordHasher<Member>().HashPassword(anna, anna.Password);
@@ -92,6 +97,7 @@ public static class SeedData
         await db.Set<Game>().AddRangeAsync(cardguard, viva, tresZap);
         await db.Set<Genre>().AddRangeAsync(strategy, family, action);
         await db.Set<GameGenre>().AddRangeAsync(gameGenres);
+        await db.Set<TradeOffer>().AddRangeAsync(offer1, offer2);
         await db.Set<GameSession>().AddRangeAsync(sessions);
         await db.Set<SessionSignup>().AddRangeAsync(signups);
 

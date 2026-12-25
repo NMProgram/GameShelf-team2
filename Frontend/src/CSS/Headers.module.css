@@ -1,0 +1,31 @@
+header.nav, header.page, header.popup {
+    display: flex;
+}
+
+header.nav, header.page {
+    justify-content: space-between;
+}
+
+header.nav {
+    background: var(--bg-green);
+    padding: var(--border-radius) var(--padding);
+    margin-bottom: var(--spacing);
+
+    flex-wrap: wrap;
+    gap: var(--spacing);
+}
+
+header.nav > a#logo {
+    font-size: var(--gap-size)
+}
+
+header.card > span {
+    color: var(--popup-highlight);
+}
+
+header.popup {
+    position: absolute;
+    top: var(--spacing);
+    right: var(--spacing);
+    gap: var(--spacing);
+}

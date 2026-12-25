@@ -1,0 +1,30 @@
+li.createCard {
+    grid-column: span 2;
+    background: linear-gradient(120deg, #4FA3B0 0%, #3771a1 35%, #4B926B 70%, #8FE36A 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--spacing);
+    min-height: var(--card-min-height);
+    border-radius: var(--border-radius);
+}
+
+li.createCard h2 {
+    margin: var(--spacing);
+    font-size: var(--gap-size);
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    li.createCard {
+        grid-column: span 1;
+    }
+
+    li.createCard h2 {
+        font-size: var(--border-radius)
+    }
+
+    li.createCardButton {
+        width: 100%;
+    }
+}

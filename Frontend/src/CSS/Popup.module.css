@@ -1,172 +1,28 @@
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: #00000099;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-}
-
-.popup {
+div.popup {
     position: relative;
-    width: 400px;
-    min-height: 100px;
-    padding: var(--card-spacing);
-    padding-bottom: 72px;
-    background-color: var(--card-green);
-    border-radius: var(--card-border-radius);
+    width: calc(var(--spacing) * 25);
+    min-height: calc(var(--spacing) * 5);
+    padding: var(--spacing);
+    padding-bottom: calc(var(--spacing) * 4.5);
+    background-color: var(--bg-green);
+    border-radius: var(--border-radius);
     text-align: left;
-    color: #A5A5A5;
+    color: #c6c6c6;
 }
 
-.popup p {
+div.popup > aside {
     color: var(--popup-text-light);
     font-weight: 500;
     margin: 0;
 }
 
-.popup h2 {
+div.popup h2 {
     color: #FFFFFF;
-    margin: 0 0 8px 0;
+    margin: 0 0 var(--gap-size) 0;
 }
 
-.popup h3 {
-    margin: var(--card-spacing) 0;
+div.popup h3 {
+    margin: var(--spacing) 0;
     font-weight: 500;
     color: #ffffff;
-}
-
-.info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-.info p {
-    color: var(--popup-text-light);
-    font-weight: 500;
-}
-
-.signupList {
-    margin: 0;
-    padding-left: var(--card-spacing);
-}
-
-.signupList li {
-    margin-bottom: 6px;
-    color: var(--popup-text-light);
-}
-
-.broughtGame {
-    font-weight: 400;
-}
-
-.cancelled {
-    color: red;
-}
-
-.popupActionButtons {
-    position: absolute;
-    top: var(--card-spacing);
-    right: var(--card-spacing);
-    display: flex;
-    gap: 8px;
-}
-
-.actionButton, .close {
-    width: 28px;
-    height: 28px;
-    border-radius: 20%;
-    border: none;
-    background-color: var(--popup-text-light);
-    font-size: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-}
-
-.actionButton:hover {
-    background-color: #FFFFFF;
-}
-
-.close {
-    background-color: #dc1414;
-    font-weight: 900;
-    font-size: 20px;
-}
-
-.close:hover {
-    cursor: pointer;
-    background-color: #ef2b2b;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.popupButtons {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    display: flex;
-    gap: 8px;
-}
-
-.popupButton {
-    border: none;
-    padding: 8px 24px;
-    border-radius: var(--card-border-radius);
-    background: var(--popup-text-light);
-    color: black;
-    cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.popupButton:hover {
-    transform: scale(1.15);
-    background: #FFFFFF;
-}
-
-
-.popup form div select {
-    margin-top: var(--card-spacing);
-    width: 100%;
-    padding: 12px var(--card-spacing);
-    border: 2px solid var(--popup-highlight);
-    border-radius: var(--card-border-radius);
-    background-color: var(--popup-input);
-    color: #111111;
-    cursor: pointer;
-}
-
-.popup form div select:focus,
-.popup form div input:focus {
-    outline: none;
-    border-color: #FFFFFF;
-    box-shadow: 0 0 0 3px #A8E6B8;
-}
-
-.popup form div {
-    display: block;
-    background-color: transparent;
-    border: none;
-    padding: 0;
-}
-
-.popup form div label {
-    display: block;
-    width: auto;
-    text-align: left;
-    color: var(--popup-text-light);
-}
-
-.popup form div input {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 4px;
-    padding: 12px var(--card-spacing);
-    border: 2px solid var(--popup-highlight);
-    border-radius: 12px;
-    background-color: var(--popup-input);;
-    color: #111111;
-    font-size: 16px;
 }

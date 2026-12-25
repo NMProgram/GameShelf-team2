@@ -94,6 +94,7 @@ static class Program
     .AddScoped<IGameService, GameService>()
     .AddScoped<IMemberService, MemberService>()
     .AddScoped<IGenreService, GenreService>()
+    .AddScoped<ITradeOfferService, TradeOfferService>()
     .AddScoped<IPasswordHasher<Member>, PasswordHasher<Member>>()
     .AddScoped<IGameSessionService, GameSessionService>()
     .AddScoped<ISessionSignupService, SessionSignupService>()

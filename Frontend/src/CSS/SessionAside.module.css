@@ -1,0 +1,10 @@
+aside.session {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+aside.session p {
+    color: var(--popup-text-light);
+    font-weight: 500;
+}

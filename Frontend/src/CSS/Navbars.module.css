@@ -1,0 +1,30 @@
+nav.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing);
+}
+
+nav.top > a {
+    border-radius: var(--border-radius);
+    padding: var(--padding) var(--border-radius);
+    background-color: var(--bg-green-dark);
+}
+
+nav.top > a:hover {
+    background-color: var(--bg-green-light)
+}
+
+nav.top > a#login {
+    margin-left: calc(var(--spacing) * 10)
+}
+
+@media (max-width: 600px) {
+    nav.top {
+        gap: calc(var(--gap-size) / 2)
+    }
+
+    nav.top > a#login {
+        margin-left: 0;
+    }
+}

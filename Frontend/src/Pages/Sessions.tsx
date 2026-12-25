@@ -1,30 +1,33 @@
-import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
-import * as gameSessionsAPI from "../API/gameSessions"
+
 import type { GameSession } from "../Types/GameSession"
-import Card from "../Components/Card"
-import CreateCard from "../Components/CreateCard"
+
 import { SessionPopup } from "../Sessions/SessionPopup"
 import { SessionSignupPopup } from "../Sessions/SessionSignupPopup"
 import { SessionFormPopup } from "../Sessions/SessionFormPopup"
-import styles from "../CSS/Cards.module.css"
+
+import Page from "./Page";
+import useLoad from "../Hooks/useLoad";
+import { getAll } from "../API/gameSessions"
+
+import Card from "../Cards/Card"
+import CreateCard from "../Cards/CreateCard"
+import CardListing from "../Cards/CardListing";
+import { CardButton } from "../Components/Buttons";
 
 function formatDate(iso: string) {
     return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
 }
 
 function SessionCard({ session, onOpen, onSignup }: { session: GameSession, onOpen: () => void, onSignup: () => void }) {
+    const title = session.title;
+    const aside = session.place;
+    const footer: string = formatDate(session.startTime);
+
     return (
-        <Card title={session.title} description={session.place} onOpen={onOpen}>
-            <div className={styles.cardFooter}>
-                <span className={styles.cardSeats}>
-                    <p>{session.confirmedSeats}/{session.seatCapacity}</p>
-                </span>
-                <button className={styles.cardButton} onClick={e => { e.stopPropagation(); onSignup() }}>
-                    Sign Up
-                </button>
-            </div>
-            <p className={styles.cardDate}>{formatDate(session.startTime)}</p>
+        <Card onOpen={onOpen} title={title} aside={aside} footer={footer}>
+            <p>{session.confirmedSeats}/{session.seatCapacity}</p>
+            <CardButton onClick={onSignup}>Sign Up</CardButton>
         </Card>
     )
 }
@@ -33,26 +36,25 @@ export default function Sessions() {
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [selectedSignupId, setSelectedSignupId] = useState<string | null>(null)
     const [showCreate, setShowCreate] = useState(false)
-    const [reloadCount, setReloadCount] = useState(0) 
+    const [reloadCount, setReloadCount] = useState(0)
 
-    const { 
-        value: gameSessions, 
-        error, 
-        loading, 
-    } = useLoad<GameSession[]>(() => gameSessionsAPI.getAll(), [reloadCount])
+    const {
+        value: gameSessions,
+        error,
+        loading,
+    } = useLoad<GameSession[]>(getAll, [reloadCount])
 
     if (error) {
         return <p>{error}</p>
     }
-    if (loading && !gameSessions)
-    {
+    if (loading && !gameSessions) {
         return <p>{"Loading Sessions.."}</p>
     }
 
     function refreshPage() {
         setReloadCount(count => count + 1)
     }
-    
+
     function handleCreated() {
         setShowCreate(false)
         refreshPage()
@@ -68,37 +70,32 @@ export default function Sessions() {
         setSelectedSignupId(id)
     }
 
-    return (
-        <div className={styles.cardsMain}>
-            <div className={styles.cardsHeading}>
-                <h2>Sessions</h2>
-                <p>Date</p>
-            </div>
+    const toCard = (session: GameSession) => (
+        <SessionCard
+            key={session.id}
+            session={session}
+            onOpen={() => setSelectedId(session.id)}
+            onSignup={() => setSelectedSignupId(session.id)}
+        />
+    )
 
-            <div className={styles.cardsContainer}>
-                <CreateCard title="New Session" buttonText="Create" onCreate={() => setShowCreate(true)}></CreateCard>
-                {gameSessions?.length === 0 && <p>No sessions yet</p>}
-                {gameSessions?.map(gameSession => (
-                    <SessionCard
-                        key={gameSession.id}
-                        session={gameSession}
-                        onOpen={() => setSelectedId(gameSession.id)}
-                        onSignup={() => setSelectedSignupId(gameSession.id)}
-                    />
-                ))}
-            </div>
+    return (
+        <Page header="Sessions" sidebar="Date">
+            <CardListing fallback="No sessions yet" items={gameSessions ?? []} toCard={toCard}>
+                <CreateCard text="New Session" buttonText="Create" onClick={() => setShowCreate(true)} />
+            </CardListing>
 
             {selectedId && (
-                <SessionPopup sessionId={selectedId} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} onRemoveSignup={refreshPage} onUpdate={refreshPage} />
+                <SessionPopup sessionId={selectedId} reloadState={[reloadCount, refreshPage]} onDelete={handleDelete} onClose={() => setSelectedId(null)} onSignup={() => openSignupPopup(selectedId)} />
             )}
 
             {selectedSignupId && (
-                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} onSignup={refreshPage}/>
+                <SessionSignupPopup sessionId={selectedSignupId} onClose={() => setSelectedSignupId(null)} onSignup={refreshPage} />
             )}
 
             {showCreate && (
                 <SessionFormPopup onClose={() => setShowCreate(false)} onSaved={handleCreated} />
             )}
-        </div>
+        </Page>
     )
 }

@@ -1,5 +1,7 @@
-import Popup from "./Popup"
-import styles from "../CSS/Popup.module.css"
+import PopupDialog from "./Popup"
+import { PopupButton } from "./Buttons"
+import type React from "react"
+import { FormFooter } from "./Footers"
 
 export default function FormPopup(props: {
     title: string,
@@ -17,17 +19,15 @@ export default function FormPopup(props: {
     }
 
     return (
-        <Popup error={props.error} onClose={props.onClose}>
+        <PopupDialog popup={props}>
             <h2>{props.title}</h2>
             <form onSubmit={handleSubmit}>
                 {props.children}
 
-                <div className={styles.popupButtons}>
-                    <button type="submit" className={styles.popupButton}>
-                        {props.buttonText}
-                    </button>
-                </div>
+                <FormFooter error={props.error}>
+                    <PopupButton onClick={() => { }}>{props.buttonText}</PopupButton>
+                </FormFooter>
             </form>
-        </Popup>
+        </PopupDialog>
     )
 }

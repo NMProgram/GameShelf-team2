@@ -1,55 +1,42 @@
 :root {
-    --box-gradient: linear-gradient(45deg, darkcyan, lime);
-    --border: 0.2rem solid black;
-    --box-bg-gradient: linear-gradient(darkgrey, grey);
-    --box-size: 15vw;
-
-    --card-green: #4B926B;
-    --card-green-highlight: #5BA97E;
-    --card-light: #C2DBCD;
-    --card-spacing: 16px;
-    --card-border-radius: 24px;
+    --bg-green: #4B926B;
+    --bg-green-light: #5BA97E;
+    --bg-green-dark: #2F7050;
 
     --popup-text-light: #AFCBB5;
     --popup-input: #EAF1EC;
     --popup-highlight: #C2DBCD;
+
+    --spacing: 1rem;
+
+    --padding: calc(var(--spacing) / 2);
+    --border-radius: calc(var(--spacing) * 1.5);
+    --border-size: calc(var(--spacing) / 10);
+    --gap-size: calc(var(--spacing) * 2);
+
+    --card-min-height: calc(var(--spacing) * 9);
 }
 
 body {
     background-color: #EBF4EF;
+    margin: 0;
 }
 
-body * {
-    font-family: nunitoFont;
+a {
+    color: white;
+    text-decoration: none;
 }
 
-legend {
-    font-size: large;
-    border: 0.1rem solid black;
-    border-radius: 1rem;
-    background-image: var(--box-gradient);
-    text-align: center;
-    width: 100%;
-    min-width: min-content;
-    padding: 0;
-}
-
-button {
-    background: none;
-    border: none;
-    padding: 0;
-}
-
-button:hover {
-    cursor: pointer;
-}
-
-p, h1, h2, h3, span, label, select button {
+p, h1, h2, h3, span, label, a, button, footer {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
     margin: 0;
 }
 
 p {
-    font-size: 14px;
+    font-size: calc(var(--spacing) - 0.1rem)
+}
+
+main {
+    padding: var(--padding)
 }

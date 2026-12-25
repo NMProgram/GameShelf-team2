@@ -1,30 +1,37 @@
-import { Route, Routes } from "react-router"
-import Game from "./Games/GamePage.tsx"
-import GameListing from "./Games/GameListing.tsx"
-import GameForm from "./Games/GameForm.tsx"
+import { Route, Routes, Outlet } from "react-router"
+import Games from "./Pages/Games.tsx"
 import Sessions from './Pages/Sessions.tsx'
 import FrontPage from "./Pages/Frontpage.tsx"
-import HeaderNav from "./Pages/HeaderNav.tsx"
 import NotFound from "./Pages/NotFound.tsx"
 import Signup from './Pages/Signup';
 import Login from './Pages/Login.tsx';
 import "./CSS/index.css"
+import Trades from "./Pages/Trades.tsx"
+import { NavHeader } from "./Components/Headers.tsx"
 
-function App() {
+function PageLayout() {
+    return (
+        <>
+            <NavHeader />
+            <main>
+                <Outlet />
+            </main>
+        </>
+    )
+}
+
+export default function App() {
 	return (
 		<Routes>
-			<Route path="/" element={<HeaderNav />}>
+			<Route path="/" element={<PageLayout />}>
 				<Route index element={<FrontPage />} />
 				<Route path="login" element={<Login />}/>
 				<Route path="signup" element={<Signup />}/>
-				<Route path="games" element={<GameListing />}/>
-				<Route path="games/view/:name" element={<Game/>}/>
-				<Route path="games/new" element={<GameForm/>}/>
-				<Route path="/sessions" element={<Sessions />} />
+				<Route path="games" element={<Games />}/>
+				<Route path="sessions" element={<Sessions />} />
+				<Route path="trades" element={<Trades />} />
 				<Route path="*" element={<NotFound />}/>
 			</Route>
 		</Routes>
 	)
 }
-
-export default App

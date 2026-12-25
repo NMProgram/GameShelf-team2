@@ -2,42 +2,21 @@ import useLoad from "../Hooks/useLoad";
 import { useState } from "react";
 import { useAuth } from "../Hooks/useAuth";
 
-import type { GameSessionDetail, Signup } from "../Types/GameSession"
+import type { GameSessionDetail } from "../Types/GameSession"
 import { SessionFormPopup } from "./SessionFormPopup"
 import * as gameSessionsAPI from "../API/gameSessions"
 
-import Popup from "../Components/Popup"
-import CardPopup from "../Components/CardPopup"
-import styles from "../CSS/Popup.module.css"
+import { CloseButton, EditButton, PopupButton } from "../Components/Buttons";
 
-function formatDateTime(iso: string) {
-    return new Date(iso).toLocaleString('en-GB', {
-        weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
-    })
-}
+import PopupDialog from "../Components/Popup"
+import CardPopup from "../Cards/CardPopup"
+import SessionAside from "./SessionAside";
+import SignupList from "./SignupList";
+import ErrorMessage from "../FormComponents/ErrorMessage";
 
-function SignupList({ signups }: { signups: Signup[] }) {
-    if (signups.length === 0) {
-        return <p>No signups yet</p>
-    }
-
-    return (
-        <ol className={styles.signupList}>
-            {signups.map(signup => (
-                <li key={signup.member.id}>
-                    <span>{signup.member.name}</span>
-                    {signup.broughtGame && (
-                        <span className={styles.broughtGame}> ({signup.broughtGame.name})</span>
-                    )}
-                </li>
-            ))}
-        </ol>
-    )
-}
-
-export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveSignup, onUpdate}: { sessionId: string, onDelete: () => void, onClose: () => void, onSignup: () => void, onRemoveSignup: () => void, onUpdate: () => void }) {
+export function SessionPopup({ sessionId, reloadState, onDelete, onClose, onSignup}: { sessionId: string, reloadState: [number, () => void], onDelete: () => void, onClose: () => void, onSignup: () => void }) {
     const { user } = useAuth()
-    const [reloadCount, setReloadCount] = useState(0)
+    const [reloadCount, refresh] = reloadState;
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
     const [editing, setEditing] = useState(false)
 
@@ -50,33 +29,30 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
 
     if (error) {
         return (
-            <Popup onClose={onClose}>
+            <PopupDialog popup={{onClose}}>
                 <p>{error}</p>
-            </Popup>
+            </PopupDialog>
         )
     }
 
     if (!session) {
         return (
-            <Popup onClose={onClose}>
+            <PopupDialog popup={{onClose}}>
                 <p>{"Loading session..."}</p>
-            </Popup>
+            </PopupDialog>
         )
     }
 
     function handleRemoveSignup() {
         gameSessionsAPI.removeSignup(sessionId, user!.id)
-            .then(() => {
-                setReloadCount(count => count + 1);
-                onRemoveSignup();
-            })
+            .then(refresh)
             .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to remove signup"))
     }
 
     function handleDelete() {
         gameSessionsAPI.deleteSession(sessionId)
             .then(() => {
-                setReloadCount(count => count + 1);
+                refresh();
                 onDelete();
             })
             .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to delete session"))
@@ -91,40 +67,35 @@ export function SessionPopup({ sessionId, onDelete, onClose, onSignup, onRemoveS
                 onClose={() => setEditing(false)}
                 onSaved={() => {
                     setEditing(false)
-                    setReloadCount(count => count + 1)
-                    onUpdate()
+                    refresh()
                 }}
             />
         )
     }
 
+    const signupButton = isSignedUp 
+        ? <PopupButton onClick={handleRemoveSignup}>Remove Signup</PopupButton> 
+        : <PopupButton onClick={onSignup}>Sign up</PopupButton>;
+    
+    const actions = isAdmin && (
+        <>
+            <EditButton onClick={() => setEditing(true)} />
+            <CloseButton onClick={handleDelete}>🗑️</CloseButton>
+        </>
+    )
+
     return (
         <CardPopup
             title={session.title}
-            buttons={
-                <>
-                    {isSignedUp && (
-                        <button className={styles.popupButton} onClick={handleRemoveSignup}>Remove Signup</button>
-                    )}
-                    <button className={styles.popupButton} onClick={onSignup}>Sign up</button>
-                </>
-            }
-            actionButtons={ isAdmin && (
-                <>
-                    <button className={styles.actionButton} onClick={() => setEditing(true)}>✏️</button>
-                    <button className={styles.close} onClick={handleDelete}>🗑️</button>
-                </>
-            )}
+            buttons={signupButton}
+            actionButtons={actions}
             error={runtimeError}
             onClose={onClose}
         >
 
-            {session.isCancelled && <p className={styles.cancelled}>Cancelled</p>}
+            <SessionAside place={session.place} time={session.startTime} />
 
-            <div className={styles.info}>
-                <p>{session.place}</p>
-                <p>{formatDateTime(session.startTime)}</p>
-            </div>
+            {session.isCancelled && <ErrorMessage value="Cancelled" />}
 
             <h3>Signed up ({session.confirmed.length}/{session.seatCapacity})</h3>
             <SignupList signups={session.confirmed} />

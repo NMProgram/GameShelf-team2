@@ -83,7 +83,7 @@ public record GameSessionDetailResponse : GameSessionResponse
 public record SignupRequest
 {
     public Guid MemberID { get; init; }
-    public GameResponse? BroughtGame { get; init; }
+    public Guid? BroughtGameID { get; init; }
 }
 
 public enum SignupResult

@@ -1,18 +1,25 @@
 import styles from "../CSS/Popup.module.css"
-import ErrorMessage from "../FormComponents/ErrorMessage"
+import Overlay from "./Overlay"
+import { PopupHeader } from "./Headers"
 
-export default function Popup(props: {error?: string | null, actionButtons?: React.ReactNode, onClose: () => void, children: React.ReactNode }) {
+export type PopupProps = {
+    actionButtons?: React.ReactNode,
+    onClose: () => void
+}
+
+export default function PopupDialog(props: { popup: PopupProps, children: React.ReactNode }) {
     return (
-        <div className={styles.overlay} onClick={props.onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
-                <div className={styles.popupActionButtons}>
-                    {props.actionButtons}
-                    <button className={styles.close} onClick={props.onClose}>X</button>
-                </div>
-                {props.children}
+        <Overlay onClose={props.popup.onClose}>
+            <Popup popup={props.popup} children={props.children} />
+        </Overlay>
+    )
+}
 
-                <ErrorMessage value={props.error ?? null} />
-            </div>
+function Popup(props: { popup: PopupProps, children: React.ReactNode }) {
+    return (
+        <div className={styles.popup} onClick={e => e.stopPropagation()}>
+            <PopupHeader actionButtons={props.popup.actionButtons} onClose={props.popup.onClose} />
+            {props.children}
         </div>
     )
 }

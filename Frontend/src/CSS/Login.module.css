@@ -1,8 +1,3 @@
-@font-face {
-    font-family: nunitoFont;
-    src: url(Nunito-VariableFont_wght.ttf);
-}
-
 .borderA {
     display: flex;
     flex-direction: column;

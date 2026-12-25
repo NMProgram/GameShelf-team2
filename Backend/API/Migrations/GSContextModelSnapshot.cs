@@ -188,6 +188,38 @@ namespace Backend.Migrations
                     b.ToTable("SessionSignups");
                 });
 
+            modelBuilder.Entity("Backend.Models.TradeOffer", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("OfferGameID")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ReceiveGameID")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SenderID")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("TimeOffered")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("OfferGameID");
+
+                    b.HasIndex("ReceiveGameID");
+
+                    b.HasIndex("SenderID");
+
+                    b.ToTable("TradeOffers");
+                });
+
             modelBuilder.Entity("Backend.Models.GameGenre", b =>
                 {
                     b.HasOne("Backend.Models.Game", "Game")
@@ -251,6 +283,33 @@ namespace Backend.Migrations
                     b.Navigation("BroughtGame");
 
                     b.Navigation("Member");
+                });
+
+            modelBuilder.Entity("Backend.Models.TradeOffer", b =>
+                {
+                    b.HasOne("Backend.Models.Game", "OfferGame")
+                        .WithMany()
+                        .HasForeignKey("OfferGameID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Backend.Models.Game", "ReceiveGame")
+                        .WithMany()
+                        .HasForeignKey("ReceiveGameID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Backend.Models.Member", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OfferGame");
+
+                    b.Navigation("ReceiveGame");
+
+                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Backend.Models.Game", b =>

@@ -11,6 +11,5 @@ export async function fetchAPI<T>(url: string, transform: (response: Response) =
     if (!response.ok) {
         throw await toError(response);
     }
-
     return await transform(response);
 }

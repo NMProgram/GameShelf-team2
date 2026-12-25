@@ -33,8 +33,6 @@ public class GameService : IGameService
         );
     }
 
-    static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
-
     public async Task<ICollection<GameResponse>> GetAllGames()
     {
         ICollection<Game> games = await _games.ManyAsync(_ => true, g => g.Genres);
@@ -58,6 +56,30 @@ public class GameService : IGameService
         return ToResponse(game);
     }
 
+    public async Task<Result<GameResponse>> UpdateGame(GameRequest req)
+    {
+        Maybe<Game> game = await _games.FirstAsync(Find(req.Name));
+        ICollection<Genre> genres = await _genres.ManyAsync(g => req.Genres.Contains(g.Name));
+
+        async Task<Result<GameResponse>> OnSome(Game some)
+        {
+            some.Name = req.Name;
+            some.Publisher = req.Publisher;
+            some.ReleaseYear = req.ReleaseYear;
+            some.MinPlayers = req.MinPlayers;
+            some.MaxPlayers = req.MaxPlayers;
+            some.Description = req.Description;
+            some.Genres = genres;
+            await _games.SaveAsync();
+
+            return Result.Success(ToResponse(some));
+        }
+
+        Result<GameResponse> OnNone() => Result.Failure<GameResponse>("The game must exist to be updated.");
+
+        return await game.Match(OnSome, OnNone);
+    }
+
     public async Task<bool> DeleteByName(string name)
     {
         async Task<bool> HandleDelete(Game game)
@@ -73,4 +95,6 @@ public class GameService : IGameService
             none: () => false
         );
     }
+
+    static Expression<Func<Game, bool>> Find(string name) => game => game.Name.ToLower().Equals(name.ToLower());
 }

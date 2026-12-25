@@ -1,118 +1,14 @@
-.cardsMain {
-    padding: 32px;
-}
-
-.cardsHeading {
-    display: flex;
-    justify-content: space-between;
-}
-
-.cardDescription {
-    color: var(--card-light);
-}
-
-.cardsContainer {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    flex-direction: row;
-    gap: var(--card-spacing);
-}
-
-.card {
+li.card {
     box-sizing: border-box;
-    background-color: var(--card-green);
+    background-color: var(--bg-green);
     display: flex;
     flex-direction: column;
-    padding: var(--card-spacing);
-    width: 100%;
-    min-height: 150px;
-    border-radius: var(--card-border-radius);
+    padding: var(--spacing);
+    min-height: var(--card-min-height);
+    border-radius: var(--border-radius);
 }
 
-.card:hover {
-    background: var(--card-green-highlight);
+li.card:hover {
+    background: var(--bg-green-light);
     cursor: pointer;
-}
-
-.cardFooter {
-    margin-top: auto;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-}
-
-.cardSeats p {
-    color: white;
-}
-
-.cardButton {
-	padding: 8px var(--card-spacing);;
-	border: none;
-	border-radius: var(--card-border-radius);
-	background: var(--card-light);
-    color: black;
-	cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.cardButton:hover {
-    transform: scale(1.15);
-    background: #FFFFFF;
-}
-
-.cardDate {
-    margin-top: var(--card-spacing);
-    text-align: center;
-}
-
-.createCard {
-    grid-column: span 2;
-    background: linear-gradient(120deg, #4FA3B0 0%, #3771a1 35%, #4B926B 70%, #8FE36A 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: var(--card-spacing);
-    min-height: 150px;
-    border-radius: var(--card-border-radius);
-}
-
-.createCard h2 {
-    margin: var(--card-spacing);
-    font-size: 32px;
-    color: #FFFFFF;
-}
-
-.createCardButton {
-	padding: 8px var(--card-spacing);;
-	border: none;
-	border-radius: var(--card-border-radius);
-	background: var(--card-light);
-    color: black;
-	cursor: pointer;
-    width: 50%;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-@media (max-width: 600px) {
-.cardsMain {
-    padding: 32px;
-}
-
-.cardsContainer {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-}
-
-.createCard {
-    grid-column: span 1;
-}
-
-.createCard h2 {
-    font-size: 24px;
-}
-
-.createCardButton {
-    width: 100%;
-}
-
 }

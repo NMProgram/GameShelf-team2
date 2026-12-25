@@ -1,0 +1,65 @@
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: var(--padding);
+    border: none;
+    border-radius: var(--border-radius);
+    background: var(--popup-highlight);
+
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.15);
+    background: #FFFFFF;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.createCard {
+    width: 50%
+}
+
+button.delete, button.close {  
+    background: red;
+}
+
+button.action, button.close {
+    width: calc(var(--spacing) * 1.75);
+    height: calc(var(--spacing) * 1.75);
+}
+
+button.popup:hover {
+    background: #FFFFFF;
+}
+
+button.popup {
+    padding-left: var(--border-radius);
+    padding-right: var(--border-radius);
+    background: var(--popup-text-light);
+}
+
+button.action {
+    background-color: var(--popup-text-light);
+}
+
+button.action:hover {
+    background-color: #FFFFFF;
+}
+
+button.close {
+    background-color: #dc1414;
+    font-weight: 900;
+    font-size: large;
+}
+
+button.close:hover {
+    background-color: #ef2b2b;
+}
+
+@media (max-width: 600px) {
+    button.createCard {
+        width: 100%
+    }
+}

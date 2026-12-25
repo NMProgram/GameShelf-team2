@@ -1,0 +1,13 @@
+footer.card {
+    margin-top: var(--spacing);
+    text-align: center;
+}
+
+footer.form {
+    position: absolute;
+    right: var(--spacing);
+    bottom: var(--spacing);
+    display: flex;
+    justify-content: center;
+    gap: var(--gap-size);
+}

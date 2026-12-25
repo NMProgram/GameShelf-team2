@@ -1,49 +1,40 @@
 import type { Genre } from "../Types/Genre";
 import type { GameRequest } from "../API/games";
 
-import { useState } from "react"
-import { useNavigate } from "react-router"
+import React, { useState } from "react"
 import useLoad from "../Hooks/useLoad";
 
-import Field from "../FormComponents/Field"
-import ErrorMessage from "../FormComponents/ErrorMessage";
-import Multiselect from "../FormComponents/Multiselect";
-import SubmitButton from "../FormComponents/SubmitButton";
-import GameHeader from "./GameHeader";
+import Field, { InputField, SelectField, type HTMLValidationProps, type InputProps } from "../FormComponents/Field"
 
 import * as genreAPI from "../API/genres";
 import * as gameAPI from "../API/games"
 
 import { range } from "../Utilities/ArrayUtils";
-import styles from "../CSS/GameForm.module.css"
+import FormPopup from "../Components/FormPopup";
+import { useAuth } from "../Hooks/useAuth";
+import type { Game } from "../Types/Game";
 
-export default function GameForm() {
-    const { value: genres } = useLoad<Genre[]>(genreAPI.getAll)
-
-    const toURL = useNavigate();
+export default function GameForm(props: { current?: Game, onSaved?: () => void, onClose: () => void }) {
+    const { user } = useAuth();
+    const { value: genres } = useLoad<Genre[]>(genreAPI.getAll);
 
     const [game, setGame] = useState<GameRequest>({
-        name: "",
-        publisher: "",
-        releaseYear: 1900,
-        genres: [],
-        minPlayers: 1,
-        maxPlayers: 2,
-        description: null
+        name: props.current?.name ?? "",
+        publisher: props.current?.publisher ?? "",
+        releaseYear: props.current?.releaseYear ?? 1990,
+        genres: props.current?.genres.map(g => g.name) ?? [],
+        minPlayers: props.current?.minPlayers ?? 1,
+        maxPlayers: props.current?.maxPlayers ?? 2,
+        description: props.current?.description ?? ""
     })
 
     const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
-    const handleCheckbox = (genre: string) => (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (event.target.checked) {
-            setGame({ ...game, genres: [...game.genres, genre] })
-        }
-        else {
-            setGame({ ...game, genres: game.genres.filter(g => g !== genre) })
-        }
-    }
-
     function getRuntimeError(game: GameRequest) {
+        if (!user) {
+            return "You must be logged in to create a game!"
+        }
+
         if (game.minPlayers > game.maxPlayers) {
             return `Minimum player count cannot be greater than the maximum.`;
         }
@@ -56,98 +47,85 @@ export default function GameForm() {
     }
 
     const postGame = (game: GameRequest) => gameAPI.addGame(game)
-        .then(name => toURL(`/games/view/${name}`))
+        .then(props.onSaved)
         .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to add game."));
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
+    const putGame = (game: GameRequest) => gameAPI.updateGame(game)
+        .then(props.onSaved)
+        .catch(reason => setRuntimeError(reason instanceof Error ? reason.message : "Failed to update game."))
+
+    function handleSubmit() {
         const runtimeError: string | null = getRuntimeError(game);
         if (runtimeError) {
             setRuntimeError(runtimeError);
             return;
         }
-        postGame(game);
+
+        if (props.current) {
+            putGame(game);
+        }
+        else {
+            postGame(game);
+        }
     };
 
-    const titleInput = (id: string) =>
-        <input
-            id={id}
-            name="title"
-            value={game.name}
-            minLength={3}
-            maxLength={30}
-            required
-            onChange={(e) => setGame({ ...game, name: e.target.value })}
-        />
+    const titleInput: InputProps = { type: 'text', get: () => game.name };
+    const titleValidation: HTMLValidationProps = { required: true, minLength: 3, maxLength: 30 }
 
-    const publisherInput = (id: string) =>
-        <input
-            id={id}
-            name="publisher"
-            value={game.publisher}
-            minLength={3}
-            maxLength={256}
-            required
-            onChange={(e) => setGame({ ...game, publisher: e.target.value })}
-        />
+    const publisherInput: InputProps = { type: 'text', get: () => game.publisher };
+    const publisherValidation: HTMLValidationProps = { required: true, minLength: 3, maxLength: 256 };
 
-    const select = (e: React.ChangeEvent<HTMLSelectElement>) => setGame({ ...game, releaseYear: Number(e.target.value) })
-
-    const releaseYearSelect = (id: string) =>
-        <select id={id} name='releaseYear' value={game.releaseYear} onChange={select}>
+    const releaseYearSelect = (
+        <SelectField label="Release Year: " get={() => game.releaseYear} set={setGame}>
             {range(1900, new Date().getFullYear()).map(year => <option key={year} value={year}>{year}</option>)}
-        </select>
+        </SelectField>
+    );
 
-    const minPlayersInput = (id: string) =>
-        <input
-            type="number"
-            id={id}
-            name="minPlayers"
-            value={game.minPlayers}
-            min={1}
-            onChange={e => setGame({ ...game, minPlayers: Number(e.target.value) })}
-        />
+    const minPlayersInput: InputProps = { type: 'number', get: () => game.minPlayers }
+    const minPlayersValidation: HTMLValidationProps = { min: 1 }
 
-    const maxPlayersInput = (id: string) =>
-        <input
-            type="number"
-            id={id}
-            name="maxPlayers"
-            value={game.maxPlayers}
-            min={2}
-            onChange={e => setGame({ ...game, maxPlayers: Number(e.target.value) })}
-        />
+    const maxPlayersInput: InputProps = { type: 'number', get: () => game.maxPlayers }
+    const maxPlayersValidation: HTMLValidationProps = { min: 2 }
 
-    const descriptionInput = (id: string) =>
-        <textarea
-            id={id}
-            name="description"
-            value={game.description ?? ""}
-            onChange={e => setGame({ ...game, description: e.target.value })}
-        />
+    const descriptionInput: InputProps = { type: 'text', get: () => game.description };
 
-    const genreSelect = (id: string, genre: string) =>
-        <input
-            type='checkbox'
-            id={id}
-            name={genre}
-            onChange={handleCheckbox(genre)}
-        />
+    const handleSelect = (e: React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) => {
+        const name: string = e.target.value;
+        const found: boolean = game.genres.some(n => n == name);
+        if (found) {
+            setGame({ ...game, genres: game.genres.filter(n => n !== name) })
+        }
+        else {
+            setGame({ ...game, genres: [...game.genres, name] });
+        }
+    }
+
+    const genreSelect = (
+        <Field label={`Genres: ${game.genres.join(', ')}`}>
+            {(id: string) => (
+                <select id={id} value="" onChange={handleSelect}>
+                    <option value="">--Select--</option>
+                    {(genres ?? []).map(g => <option key={g.name} value={g.name}>{g.name}</option>)}
+                </select>
+            )}
+        </Field>
+    )
 
     return (
-        <form className={styles.addGame} onSubmit={handleSubmit}>
-            <fieldset>
-                <GameHeader legend="Add Game"/>
-                <Field label="Title: ">{titleInput}</Field>
-                <Field label="Publisher: ">{publisherInput}</Field>
-                <Field label="Release Year: ">{releaseYearSelect}</Field>
-                <Field label="Min. Players: ">{minPlayersInput}</Field>
-                <Field label="Max. Players: ">{maxPlayersInput}</Field>
-                <Field label="Description: ">{descriptionInput}</Field>
-                <Multiselect legend="Genres: " options={(genres ?? []).map(g => g.name)}>{genreSelect}</Multiselect>
-            </fieldset>
-            <SubmitButton />
-            <ErrorMessage value={runtimeError} />
-        </form>
+        <FormPopup
+            title="Create Game"
+            buttonText="Create"
+            error={runtimeError}
+            onSubmit={handleSubmit}
+            onClose={props.onClose}
+        >
+            <InputField setter={setGame} input={titleInput} validation={titleValidation}>Title: </InputField>
+            <InputField setter={setGame} input={publisherInput} validation={publisherValidation}>Publisher: </InputField>
+            {releaseYearSelect}
+            <InputField setter={setGame} input={minPlayersInput} validation={minPlayersValidation}>Min. Players: </InputField>
+            <InputField setter={setGame} input={maxPlayersInput} validation={maxPlayersValidation}>Max. Players: </InputField>
+            <InputField setter={setGame} input={descriptionInput}>Description: </InputField>
+            {genreSelect}
+        </FormPopup>
     )
 }
