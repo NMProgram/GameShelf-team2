@@ -37,22 +37,6 @@ public class TradeOffersControllerTests
     }
 
     [Fact]
-    public async Task GetAll_NoOffers_ReturnsNoContent()
-    {
-        // Setup
-        _mock.Setup(s => s.GetAll()).ReturnsAsync([]);
-
-        // Given
-        TradeOffersController ctr = new TradeOffersController(_mock.Object);
-
-        // When
-        IActionResult result = await ctr.GetAll();
-
-        // Then
-        Assert.IsType<NoContentResult>(result);
-    }
-
-    [Fact]
     public async Task GetByID_Found_ReturnsOK()
     {
         // Setup

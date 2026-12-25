@@ -23,7 +23,7 @@ public class TradeOffersController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         ICollection<TradeOfferResponse> response = await _service.GetAll();
-        return response.Count == 0 ? NoContent() : Ok(response);
+        return Ok(response);
     }
 
     [HttpGet("{id:guid}")]
